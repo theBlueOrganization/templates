@@ -137,8 +137,8 @@ const adaptiveLandingPointers = [
   { slug: "geomdan-centreville-educity", subdomain: "검단센트레빌에듀시티", template: "adaptive-landing" },
   // 의정부역 펠리스타워 양우내안愛(2026-11-10) — 한글도메인 양우펠리스타워.addupapt.kr
   { slug: "uijeongbu-feliztower-yangwoo", subdomain: "양우펠리스타워", template: "adaptive-landing" },
-  // 남성역 헤르니티(2026-11-10) — 한글도메인 남성역헤르니티.addupapt.kr
-  { slug: "namseong-hernity", subdomain: "남성역헤르니티", template: "adaptive-landing" },
+  // 남성역 헤머튼(2026-11-10, 2026-11-30 남성역 헤르니티에서 현장명·한글도메인 변경) — 한글도메인 남성역헤머튼.addupapt.kr
+  { slug: "namseong-hernity", subdomain: "남성역헤머튼", template: "adaptive-landing" },
   // 여월 중앙하이츠 아르비채(2026-11-16) — 한글도메인 여월중앙하이츠아르비채.addupapt.kr
   { slug: "yeowol-jungang-heights-arbiche", subdomain: "여월중앙하이츠아르비채", template: "adaptive-landing" },
   // 서초 PH1603(2026-11-17) — 한글도메인 서초ph1603.addupapt.kr

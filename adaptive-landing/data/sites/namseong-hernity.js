@@ -1,4 +1,4 @@
-// 남성역 헤르니티 — 서울특별시 동작구 솔밭로 98(사업지). 지하 4층~지상 최고 37층 7개 동(101~107동), 총 1,210세대(59·84·106㎡).
+// 남성역 헤머튼(2026-11-30 '남성역 헤르니티'에서 현장명 변경, 도메인 남성역헤르니티.addupapt.kr·slug는 유지) — 서울특별시 동작구 솔밭로 98(사업지). 지하 4층~지상 최고 37층 7개 동(101~107동), 총 1,210세대(59·84·106㎡).
 // 지역주택조합 조합원 모집 사업(「주택법 시행규칙」 제11조의5 조합원 모집 광고 고지 필수 — 푸터 disclaimers).
 // 출처: 참고 홈페이지(https://ledgold.co.kr/) 본문 — 사업개요·입지(교통/교육/생활/자연)·프리미엄 6·커뮤니티 문구.
 // 이미지: 2026-11-10 사용자 제공 CG 4장(광역 조감도·투시도·조감도·단지배치도) + 2차 5장(광역 조감도2 — 단지안내, 드랍존·메인광장·보행통로·상가 —
@@ -7,14 +7,14 @@
 //   모바일 히어로(hero-m)는 같은 투시도 세로 크롭 + 위쪽 하늘 띠를 늘려 타워를 아래로(짧은 폰에서 문구·타워 겹침 방지, 2026-11-10).
 // 3차 참고 페이지(https://www.bunyangtop.kr/namseong-hernity_main, 2026-11-10 사용자 요청) 이미지 — 평면(59A·84A·106A, 타입별 세대수)·위치도·
 //   커뮤니티 평면(시설 면적)·인테리어를 크롭/webp 변환, 타입별 가격대(59 7억대·84 8억대·106 10억대)·사업 진행(지구단위계획·교통영향평가 완료) 문구 반영.
-//   로고는 이미지가 없어 'HERNITY / 남성역 헤르니티' 텍스트 워드마크로 제작.
+//   로고는 이미지가 없어 텍스트 워드마크로 제작 — 2026-11-30 현장명 변경으로 'HAMMERTON / 남성역 헤머튼'으로 재제작(영문 표기는 사용자 지정).
 // 대표번호 1522-6440, 상담 접수 알림 010-2499-4200 — 2026-11-10 사용자 전달값(참고 홈페이지 번호 1668-2474·1588-8328 아님).
 const config = {
   slug: 'namseong-hernity',
   // 남성역헤르니티.addupapt.kr → /apt/namseong-hernity (middleware.js)
   subdomain: '남성역헤르니티',
-  projectName: '남성역 헤르니티',
-  shortName: '남성역 헤르니티',
+  projectName: '남성역 헤머튼',
+  shortName: '남성역 헤머튼',
   telNumber: '1522-6440',
   ogImage: 'https://adaptive-landing-ochre.vercel.app/apt/namseong-hernity/og.jpg',
   // 상담신청 알림 수신번호
@@ -63,7 +63,7 @@ const config = {
     header: {
       logo: {
         src: '/apt/namseong-hernity/logo-white.png',
-        alt: '남성역 헤르니티',
+        alt: '남성역 헤머튼',
         width: 1252,
         height: 308,
       },
@@ -75,7 +75,7 @@ const config = {
       transparentDark: false,
       logoDark: {
         src: '/apt/namseong-hernity/logo-navy.png',
-        alt: '남성역 헤르니티',
+        alt: '남성역 헤머튼',
         width: 1252,
         height: 308,
       },
@@ -103,7 +103,7 @@ const config = {
       menuLabel: 'MENU',
       menuBg: '#1d2b3f',
       ctaTargetId: 'vip-reservation',
-      deskText: '남성역 헤르니티\n상담을 도와드립니다.',
+      deskText: '남성역 헤머튼\n상담을 도와드립니다.',
       address: '서울특별시 동작구 솔밭로 98',
       tagline: '7호선 남성역 1,210세대 대단지',
       items: [
@@ -120,7 +120,7 @@ const config = {
     // 인트로(2026-11-11 요청) — 원 2개 드로잉 → 로고 → 원이 화면 전체로 열리며 히어로 (SignatureCircleIntro)
     //   배경은 히어로와 같은 투시도라 열린 뒤 히어로로 그대로 이어짐
     circleIntro: {
-      logo: { src: '/apt/namseong-hernity/logo-white.png', alt: '남성역 헤르니티', width: 1252, height: 308 },
+      logo: { src: '/apt/namseong-hernity/logo-white.png', alt: '남성역 헤머튼', width: 1252, height: 308 },
       bgImage: '/apt/namseong-hernity/hero.webp',
       bgImageMobile: '/apt/namseong-hernity/hero-m.webp',
     },
@@ -135,18 +135,18 @@ const config = {
       },
       bgImage: {
         src: '/apt/namseong-hernity/hero.webp',
-        alt: '남성역 헤르니티 투시도',
+        alt: '남성역 헤머튼 투시도',
       },
       bgImageMobile: {
         src: '/apt/namseong-hernity/hero-m.webp',
-        alt: '남성역 헤르니티 투시도',
+        alt: '남성역 헤머튼 투시도',
       },
       estCopy: {
         color: '#ffffff',
         shadow: '0 2px 18px rgba(0, 0, 0, 0.45)',
         brand: '7호선 남성역 1,210세대 대단지',
         lines: [{ light: '강남생활권 ', strong: '랜드마크', dots: 0 }],
-        name: '남성역 헤르니티',
+        name: '남성역 헤머튼',
         badge: '남성역 도보 4분 · 최고 37층 · 선착순 모집중',
         badgeBox: true,
         ctaBadge: {
@@ -156,7 +156,7 @@ const config = {
       },
       mobileBar: {
         announcements: [
-          { badge: '안내', textStrong: '남성역 헤르니티', textLight: ' 선착순 조합원 모집중' },
+          { badge: '안내', textStrong: '남성역 헤머튼', textLight: ' 선착순 조합원 모집중' },
           { badge: '가격', textStrong: '59㎡ 7억대 · 84㎡ 8억대', textLight: ' · 106㎡ 10억대' },
           { badge: '혜택', textStrong: '발코니 확장 · 가전 풀옵션', textLight: ' 무상 제공' },
         ],
@@ -175,11 +175,11 @@ const config = {
       title: 'overview',
       photo: {
         src: '/apt/namseong-hernity/overview-photo.webp',
-        alt: '남성역 헤르니티 조감도',
+        alt: '남성역 헤머튼 조감도',
       },
       notice: '※ 상기 사업개요의 계획상 수치는 인·허가 과정에서 변경될 수 있습니다.',
       specItems: [
-        { label: '단지명', value: '남성역 헤르니티' },
+        { label: '단지명', value: '남성역 헤머튼' },
         { label: '대지위치', value: '서울특별시 동작구 솔밭로 98' },
         { label: '건축규모', value: '지하 4층 ~ 지상 최고 37층, 7개 동' },
         { label: '세대수', value: '총 1,210세대' },
@@ -203,7 +203,7 @@ const config = {
         desc: '7호선 남성역 초역세권에 이수역 4·7호선 더블 역세권, 서리풀터널로 서초·강남까지 빠르게 연결되는 준강남 입지',
         mapImage: {
           src: '/apt/namseong-hernity/location-map2.webp',
-          alt: '남성역 헤르니티 위치도 — 7호선 남성역·이수역·사당역·내방역, 까치산공원, 행림초, 국립서울현충원, 서리풀터널, 남부순환로, GTX-D(예정), 서부선(예정), 사당·이수 지구단위계획구역',
+          alt: '남성역 헤머튼 위치도 — 7호선 남성역·이수역·사당역·내방역, 까치산공원, 행림초, 국립서울현충원, 서리풀터널, 남부순환로, GTX-D(예정), 서부선(예정), 사당·이수 지구단위계획구역',
         },
         mapCaption: '지역도는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있으며, 노선 및 시설의 예정·계획 표기는 관계기관 계획에 따라 변경될 수 있습니다.',
         items: [
@@ -227,17 +227,17 @@ const config = {
       ],
       bgImage: {
         src: '/apt/namseong-hernity/premium-split.webp',
-        alt: '남성역 헤르니티 투시도',
+        alt: '남성역 헤머튼 투시도',
       },
     },
 
-    // 프리미엄 — 참고 홈페이지 '헤르니티가 선보이는 프리미엄 6'(cardStyle 'zigzag')
+    // 프리미엄 — 참고 홈페이지 '헤머튼이 선보이는 프리미엄 6'(cardStyle 'zigzag')
     premiumValue: {
       id: 'premium-value',
       navLabel: '프리미엄가치',
       cardStyle: 'zigzag',
       eyebrow: 'HERNITY',
-      titlePlain: '헤르니티가 선보이는 ',
+      titlePlain: '헤머튼이 선보이는 ',
       titleAccent: 'PREMIUM',
       titleNumber: '6',
       colors: {
@@ -252,7 +252,7 @@ const config = {
         premium('02', '단지 옆 녹지 조감도', '까치산공원 공세권', ['까치산공원 바로 앞, 총 144만㎡ 국립서울현충원 인접,', '반포한강공원·관악산까지 차량 10분대']),
         premium('03', '단지 내 상가 투시도', '풍부한 생활 인프라', ['약 1,898평 단지 내 근린생활시설과 이수역 이마트·메가박스,', '사당·서초·강남 생활권을 가깝게']),
         premium('04', '드롭존·맘스테이션 투시도', '안심 교육 환경', ['도보 3분 행림초(배정 예상), 사당중·동작고 인접,', '드롭존·맘스테이션으로 안전한 등하원']),
-        premium('05', '남성역 헤르니티 조감도', '1,210세대 대단지', ['최고 37층, 남향 위주 배치와 넓은 통경축,', '메인 광장과 공공 보행 통로']),
+        premium('05', '남성역 헤머튼 조감도', '1,210세대 대단지', ['최고 37층, 남향 위주 배치와 넓은 통경축,', '메인 광장과 공공 보행 통로']),
         premium('06', '메인광장·어린이놀이터 투시도', '품격 있는 커뮤니티', ['피트니스·GX룸·골프연습장·사우나·카페테리아,', '작은 도서관·독서실·어린이집·돌봄센터·시니어존']),
       ],
     },
@@ -268,13 +268,13 @@ const config = {
       titleAccent: '안내',
       categories: [
         complexTab('단지배치도', 'siteplan', [
-          ['complex-siteplan', 1600, 1133, '남성역 헤르니티 단지배치도 — 101~107동, 중앙광장, 어린이놀이터, 주민운동시설, 작은도서관, 카페테리아, 어린이집, 근린생활시설', '단지배치도'],
+          ['complex-siteplan', 1600, 1133, '남성역 헤머튼 단지배치도 — 101~107동, 중앙광장, 어린이놀이터, 주민운동시설, 작은도서관, 카페테리아, 어린이집, 근린생활시설', '단지배치도'],
         ]),
         complexTab('조감도·투시도', 'cg', [
-          ['complex-bird', 1600, 1133, '남성역 헤르니티 조감도', '조감도'],
-          ['complex-street', 1600, 1133, '남성역 헤르니티 투시도', '투시도'],
-          ['complex-aerial2', 1600, 800, '남성역 헤르니티 광역 조감도 — 한강·남산 방향', '광역 조감도'],
-          ['location-map', 1600, 800, '남성역 헤르니티 광역 조감도 — 남성역·이수역·사당역 주변', '광역 조감도 2'],
+          ['complex-bird', 1600, 1133, '남성역 헤머튼 조감도', '조감도'],
+          ['complex-street', 1600, 1133, '남성역 헤머튼 투시도', '투시도'],
+          ['complex-aerial2', 1600, 800, '남성역 헤머튼 광역 조감도 — 한강·남산 방향', '광역 조감도'],
+          ['location-map', 1600, 800, '남성역 헤머튼 광역 조감도 — 남성역·이수역·사당역 주변', '광역 조감도 2'],
         ]),
         complexTab('단지 특화', 'special', [
           ['complex-plaza', 1600, 1010, '메인광장 투시도 — 수경시설·데크 광장과 어린이놀이터', '메인광장'],
@@ -314,7 +314,7 @@ const config = {
     vipForm: {
       id: 'vip-reservation',
       eyebrow: 'VISIT RESERVATION',
-      titleLine1: '남성역 헤르니티',
+      titleLine1: '남성역 헤머튼',
       titleLine2: '방문예약상담',
       desc: '원활한 관람을 위해 홍보관은 방문예약제로 운영됩니다. 간단한 정보를 남겨주시면 방문 예약과 상담 일정을 가장 빠르게 안내해 드립니다.',
       serviceOptions: ['홍보관 방문예약', '원하는시간 전화예약'],
@@ -330,13 +330,13 @@ const config = {
     footer: {
       logo: {
         src: '/apt/namseong-hernity/logo-white.png',
-        alt: '남성역 헤르니티',
+        alt: '남성역 헤머튼',
         width: 1252,
         height: 308,
       },
       logoAlign: 'center',
       logoWidth: 170,
-      highlightText: '7호선 남성역 1,210세대 대단지\n남성역 헤르니티',
+      highlightText: '7호선 남성역 1,210세대 대단지\n남성역 헤머튼',
       agencySlogan: '분양완판 전문가 그룹, (주) 더블루파트너스',
       companyLines: [
         { label: '현장', value: '서울특별시 동작구 솔밭로 98' },

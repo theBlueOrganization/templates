@@ -42,6 +42,7 @@ import SignatureClubSimple from '../../../components/sections/SignatureClubSimpl
 import SignatureClubZones from '../../../components/sections/SignatureClubZones'
 import SignatureClubFloors from '../../../components/sections/SignatureClubFloors'
 import SignatureVipForm from '../../../components/sections/SignatureVipForm'
+import SignatureContactUs from '../../../components/sections/SignatureContactUs'
 import SignatureHeaderGeomdan from '../../../components/ui/SignatureHeaderGeomdan'
 import SignatureFooterGeomdan from '../../../components/ui/SignatureFooterGeomdan'
 import SignatureHeroGeomdan from '../../../components/sections/SignatureHeroGeomdan'
@@ -525,7 +526,14 @@ export default async function AptPage({ params }) {
           <SignatureNewsImage id={sig.eventImage.id} image={sig.eventImage} title={sig.eventImage.title} maxWidth={sig.eventImage.maxWidth} />
         )}
         {/* site.applyForm — 관심고객등록 섹션을 카드형 "방문예약 신청" 폼(청약자 구분 포함)으로. 예: cheongna-arkone-prugio-3 */}
-        {site.applyForm ? <ArkoneApplySection config={site} /> : <SignatureVipForm config={site} />}
+        {/* vipForm.layout === 'contact' — 'CONTACT US' 디자인(배경 이미지 + 폼 카드 + 홍보관/사업지 카드). 예: namseong-hernity */}
+        {site.applyForm ? (
+          <ArkoneApplySection config={site} />
+        ) : sig.vipForm.layout === 'contact' ? (
+          <SignatureContactUs config={site} />
+        ) : (
+          <SignatureVipForm config={site} />
+        )}
       </main>
       <SignatureFooter
         footer={sig.footer}

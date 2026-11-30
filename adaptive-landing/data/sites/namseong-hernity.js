@@ -1,4 +1,11 @@
-// 남성역 헤머튼(2026-11-30 '남성역 헤르니티'에서 현장명 변경, 한글도메인도 남성역헤머튼.addupapt.kr로 변경, slug는 유지) — 서울특별시 동작구 솔밭로 98(사업지). 지하 4층~지상 최고 37층 7개 동(101~107동), 총 1,210세대(59·84·106㎡).
+// 남성역 헤머튼(HEMATEN) — 2026-11-30 '남성역 헤르니티'에서 현장명·한글도메인(남성역헤머튼.addupapt.kr) 변경, slug는 유지.
+// 2026-11-30 사업개요 변경 반영 — 출처: 교육자료 '남성역헤머튼교육(11.05)' — 서울 동작구 사당동 277-1번지 일원, 지하 4층~지상 최고 39층 6개 동,
+//   총 934세대(59A 338·59B 140·84A 386·84B 70, 임대 포함), 기준층(10~14층) 조합원 모집가 59㎡ 6억 7,850만·84㎡ 8억 1,850만(업무대행비 포함), 중도금 60% 무이자.
+//   교육자료에서 공식 로고(엠블럼+HEMATEN+남성역 헤머튼)를 크롭, 위치도(location-map2)의 HERNITY 배지를 공식 로고로 덮음.
+//   CG: 교육자료 9쪽 투시도(남성역 사인) → 히어로·투시도·프리미엄 인트로, 10쪽 조감도 → 사업개요·단지안내 조감도·OG.
+//   공식 홈페이지(https://남성역헤머튼.com/ — 사업개요·단지배치도·설계특화·PREMIUM 4·커뮤니티·인테리어·평면 이미지) 기준으로
+//   연면적 161,630.55㎡·건폐율 33.67%·주차 1,252대, 홍보관 서울 서초구 서초동 1499-5 반영(교육자료 수치와 다르면 홈페이지 우선).
+//   ※ 아래 이전 메모(솔밭로 98·37층·1,210세대·106㎡·참고 홈페이지 CG)는 변경 전 기준.
 // 지역주택조합 조합원 모집 사업(「주택법 시행규칙」 제11조의5 조합원 모집 광고 고지 필수 — 푸터 disclaimers).
 // 출처: 참고 홈페이지(https://ledgold.co.kr/) 본문 — 사업개요·입지(교통/교육/생활/자연)·프리미엄 6·커뮤니티 문구.
 // 이미지: 2026-11-10 사용자 제공 CG 4장(광역 조감도·투시도·조감도·단지배치도) + 2차 5장(광역 조감도2 — 단지안내, 드랍존·메인광장·보행통로·상가 —
@@ -7,7 +14,7 @@
 //   모바일 히어로(hero-m)는 같은 투시도 세로 크롭 + 위쪽 하늘 띠를 늘려 타워를 아래로(짧은 폰에서 문구·타워 겹침 방지, 2026-11-10).
 // 3차 참고 페이지(https://www.bunyangtop.kr/namseong-hernity_main, 2026-11-10 사용자 요청) 이미지 — 평면(59A·84A·106A, 타입별 세대수)·위치도·
 //   커뮤니티 평면(시설 면적)·인테리어를 크롭/webp 변환, 타입별 가격대(59 7억대·84 8억대·106 10억대)·사업 진행(지구단위계획·교통영향평가 완료) 문구 반영.
-//   로고는 이미지가 없어 텍스트 워드마크로 제작 — 2026-11-30 현장명 변경으로 'HAMMERTON / 남성역 헤머튼'으로 재제작(영문 표기는 사용자 지정).
+//   로고는 이미지가 없어 텍스트 워드마크로 제작했었음 — 2026-11-30 교육자료의 공식 HEMATEN 로고로 교체.
 // 대표번호 1522-6440, 상담 접수 알림 010-2499-4200 — 2026-11-10 사용자 전달값(참고 홈페이지 번호 1668-2474·1588-8328 아님).
 const config = {
   slug: 'namseong-hernity',
@@ -96,7 +103,7 @@ const config = {
 
     // PC(1024px 이상) 전용 우측 고정 사이드 퀵메뉴
     quickMenu: {
-      brand: 'HAMMERTON',
+      brand: 'HEMATEN',
       phoneLabel: '대표문의',
       phone: '1522-6440',
       favoriteLabel: '방문예약',
@@ -104,8 +111,8 @@ const config = {
       menuBg: '#1d2b3f',
       ctaTargetId: 'vip-reservation',
       deskText: '남성역 헤머튼\n상담을 도와드립니다.',
-      address: '서울특별시 동작구 솔밭로 98',
-      tagline: '7호선 남성역 1,210세대 대단지',
+      address: '서울특별시 동작구 사당동 277-1번지 일원',
+      tagline: '7호선 남성역 934세대 대단지',
       items: [
         { num: '01', label: 'MAIN', sub: '메인페이지', targetId: 'hero' },
         { num: '02', label: 'OVERVIEW', sub: '사업안내', targetId: 'overview' },
@@ -144,20 +151,21 @@ const config = {
       estCopy: {
         color: '#ffffff',
         shadow: '0 2px 18px rgba(0, 0, 0, 0.45)',
-        brand: '7호선 남성역 1,210세대 대단지',
+        brand: '7호선 남성역 934세대 대단지',
         lines: [{ light: '강남생활권 ', strong: '랜드마크', dots: 0 }],
         name: '남성역 헤머튼',
-        badge: '남성역 도보 4분 · 최고 37층 · 선착순 모집중',
+        badge: '남성역 도보 5분 · 최고 39층 · 선착순 모집중',
         badgeBox: true,
         ctaBadge: {
-          ringText: 'HAMMERTON · VISIT RESERVATION · ',
+          ringText: 'HEMATEN · VISIT RESERVATION · ',
           label: ['방문예약', '상담'],
         },
       },
       mobileBar: {
         announcements: [
           { badge: '안내', textStrong: '남성역 헤머튼', textLight: ' 선착순 조합원 모집중' },
-          { badge: '가격', textStrong: '59㎡ 7억대 · 84㎡ 8억대', textLight: ' · 106㎡ 10억대' },
+          { badge: '가격', textStrong: '59㎡ 6억대 · 84㎡ 8억대', textLight: ' (기준층)' },
+          { badge: '혜택', textStrong: '중도금 60% 무이자', textLight: '' },
           { badge: '혜택', textStrong: '발코니 확장 · 가전 풀옵션', textLight: ' 무상 제공' },
         ],
         announceBg: '#1d2b3f',
@@ -180,14 +188,16 @@ const config = {
       notice: '※ 상기 사업개요의 계획상 수치는 인·허가 과정에서 변경될 수 있습니다.',
       specItems: [
         { label: '단지명', value: '남성역 헤머튼' },
-        { label: '대지위치', value: '서울특별시 동작구 솔밭로 98' },
-        { label: '건축규모', value: '지하 4층 ~ 지상 최고 37층, 7개 동' },
-        { label: '세대수', value: '총 1,210세대' },
-        { label: '주택형', value: ['59㎡ · 84㎡ · 106㎡', '(59A 502세대 · 84A 198세대 · 106A 42세대 등)'] },
-        { label: '타입별 가격대', value: '59㎡ 7억대 · 84㎡ 8억대 · 106㎡ 10억대' },
-        { label: '사업 진행', value: ['지구단위계획 완료(2024년 12월)', '교통영향평가 완료(2025년 12월)'] },
-        { label: '대지/연면적', value: '31,856.80㎡ / 199,162.94㎡' },
-        { label: '주차대수', value: '1,616대 (세대당 약 1.34대)' },
+        { label: '대지위치', value: '서울특별시 동작구 사당동 277-1번지 일원' },
+        { label: '용도지역', value: '준주거지역(지구단위계획구역)' },
+        { label: '건축규모', value: '지하 4층 ~ 지상 최고 39층, 6개 동' },
+        { label: '세대수', value: '총 934세대 (임대 포함)' },
+        { label: '주택형', value: ['59㎡ · 84㎡', '(59A 338세대 · 59B 140세대 · 84A 386세대 · 84B 70세대)'] },
+        { label: '조합원 모집가', value: ['기준층 59㎡ 6억 7,850만원 · 84㎡ 8억 1,850만원', '(업무대행비 포함, 중도금 60% 무이자)'] },
+        { label: '사업 진행', value: ['조합원 모집신고 필증(2025.09.30)', '2028년 상반기 사업계획승인 예정'] },
+        { label: '대지/연면적', value: '26,387.50㎡ / 161,630.55㎡' },
+        { label: '건폐율/용적률', value: '33.67% / 499.82%' },
+        { label: '주차대수', value: '총 1,252대 (법정대비 1.36대)' },
       ],
     },
 
@@ -197,7 +207,7 @@ const config = {
       navLabel: '위치안내',
       variant: 'infrastructure',
       infrastructure: {
-        eyebrow: 'HAMMERTON LOCATION',
+        eyebrow: 'HEMATEN LOCATION',
         titlePlain: '강남은 가깝게,',
         titleAccent: '자연은 완벽하게',
         desc: '7호선 남성역 초역세권에 이수역 4·7호선 더블 역세권, 서리풀터널로 서초·강남까지 빠르게 연결되는 준강남 입지',
@@ -207,8 +217,8 @@ const config = {
         },
         mapCaption: '지역도는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있으며, 노선 및 시설의 예정·계획 표기는 관계기관 계획에 따라 변경될 수 있습니다.',
         items: [
-          { num: '01', category: '교통', title: '7호선 남성역 초역세권', desc: '남성역 도보 4분, 이수역 4·7호선 더블 역세권, 서리풀터널로 서초 직통' },
-          { num: '02', category: '교육', title: '행림초 도보 통학', desc: '도보 3분 행림초(배정 예상)·병설유치원, 사당중·동작고 인접, 중앙대·숭실대·총신대' },
+          { num: '01', category: '교통', title: '7호선 남성역 초역세권', desc: '남성역 도보 5분, 이수역 4·7호선 더블 역세권, 서리풀터널로 서초 직통' },
+          { num: '02', category: '교육', title: '행림초 도보 통학', desc: '행림초(배정 예정)·병설유치원과 1km 내 상급학교, 중앙대·숭실대·총신대 등 명문대학 인접' },
           { num: '03', category: '생활', title: '이수~사당 생활권', desc: '이수역 이마트·메가박스 등 이수역~사당역 상권과 단지 내 근린생활시설' },
           { num: '04', category: '자연', title: '까치산공원 공세권', desc: '까치산공원 바로 앞, 국립서울현충원 인접, 반포한강공원·관악산 차량 10분대' },
         ],
@@ -219,10 +229,10 @@ const config = {
     // 프리미엄 인트로 — 왼쪽 투시도 + 오른쪽 카피(참고 홈페이지 메인 카피)
     premiumIntro: {
       split: true,
-      eyebrow: 'HAMMERTON',
+      eyebrow: 'HEMATEN',
       titleLine1: '자연과 도심의 완벽한 조화',
       paragraphs: [
-        ['7호선 남성역 1,210세대 대단지,', '그 중심에 당신을 초대합니다'],
+        ['7호선 남성역 934세대 대단지,', '그 중심에 당신을 초대합니다'],
         ['일상의 여유에 삶의 품격을 더하는', '강남생활권 핵심입지의 새로운 랜드마크'],
       ],
       bgImage: {
@@ -236,10 +246,10 @@ const config = {
       id: 'premium-value',
       navLabel: '프리미엄가치',
       cardStyle: 'zigzag',
-      eyebrow: 'HAMMERTON',
+      eyebrow: 'HEMATEN',
       titlePlain: '헤머튼이 선보이는 ',
       titleAccent: 'PREMIUM',
-      titleNumber: '6',
+      titleNumber: '4',
       colors: {
         bg: 'linear-gradient(135deg, #4a6383 0%, #3c5370 55%, #2c3f57 100%)',
         head: '#e8dcc4',
@@ -248,12 +258,11 @@ const config = {
         line: '#5a6f8a',
       },
       cards: [
-        premium('01', '남성역·이수역·사당역 주변 광역 조감도', '서울 전역을 잇는 교통망', ['도보 4분 남성역 초역세권에 서리풀터널·강남순환도시고속도로,', 'GTX-D 노선 사업·사당복합환승센터 조성 추진']),
-        premium('02', '단지 옆 녹지 조감도', '까치산공원 공세권', ['까치산공원 바로 앞, 총 144만㎡ 국립서울현충원 인접,', '반포한강공원·관악산까지 차량 10분대']),
-        premium('03', '단지 내 상가 투시도', '풍부한 생활 인프라', ['약 1,898평 단지 내 근린생활시설과 이수역 이마트·메가박스,', '사당·서초·강남 생활권을 가깝게']),
-        premium('04', '드롭존·맘스테이션 투시도', '안심 교육 환경', ['도보 3분 행림초(배정 예상), 사당중·동작고 인접,', '드롭존·맘스테이션으로 안전한 등하원']),
-        premium('05', '남성역 헤머튼 조감도', '1,210세대 대단지', ['최고 37층, 남향 위주 배치와 넓은 통경축,', '메인 광장과 공공 보행 통로']),
-        premium('06', '메인광장·어린이놀이터 투시도', '품격 있는 커뮤니티', ['피트니스·GX룸·골프연습장·사우나·카페테리아,', '작은 도서관·독서실·어린이집·돌봄센터·시니어존']),
+        // 2026-11-30 공식 홈페이지 'PREMIUM 4' 문구·이미지컷
+        premium('01', '남향위주 배치 이미지컷', '남향위주 배치', ['일조권과 통풍성을 극대화한', '남향위주 배치로 쾌적한 단지 조성']),
+        premium('02', '넓은 통경축 설계 이미지컷', '넓은 통경축 설계', ['단지 안팎을 이어주는 넓은 통경축 설계로', '개방감 및 조망권 확보']),
+        premium('03', '선호도 높은 특화평면 이미지컷', '선호도 높은 특화평면', ['선호도 높은 59㎡·84㎡ 중소형 평면으로', '934세대 대단지 구성']),
+        premium('04', '맘스테이션 & 드랍존 이미지컷', '맘스테이션 & 드랍존', ['차량의 이동과 도보를 분리하여', '안전하게 통학할 수 있는 공간']),
       ],
     },
 
@@ -268,25 +277,22 @@ const config = {
       titleAccent: '안내',
       categories: [
         complexTab('단지배치도', 'siteplan', [
-          ['complex-siteplan', 1600, 1133, '남성역 헤머튼 단지배치도 — 101~107동, 중앙광장, 어린이놀이터, 주민운동시설, 작은도서관, 카페테리아, 어린이집, 근린생활시설', '단지배치도'],
+          ['complex-siteplan', 1202, 1170, '남성역 헤머튼 단지배치도 — 101~106동, 중앙광장, 어린이놀이터, 근린생활시설, 맘스테이션·드롭존, 59A 338·59B 140·84A 386·84B 70세대(총 934세대, 장기전세주택 포함)', '단지배치도'],
         ]),
         complexTab('조감도·투시도', 'cg', [
           ['complex-bird', 1600, 1133, '남성역 헤머튼 조감도', '조감도'],
           ['complex-street', 1600, 1133, '남성역 헤머튼 투시도', '투시도'],
-          ['complex-aerial2', 1600, 800, '남성역 헤머튼 광역 조감도 — 한강·남산 방향', '광역 조감도'],
-          ['location-map', 1600, 800, '남성역 헤머튼 광역 조감도 — 남성역·이수역·사당역 주변', '광역 조감도 2'],
         ]),
         complexTab('단지 특화', 'special', [
-          ['complex-plaza', 1600, 1010, '메인광장 투시도 — 수경시설·데크 광장과 어린이놀이터', '메인광장'],
-          ['complex-walk', 1600, 1010, '공공 보행통로 투시도', '보행통로'],
-          ['complex-drop', 1600, 1010, '드롭존·맘스테이션 투시도 — 차량 동선과 보행로를 분리한 안전한 등하원', '드롭존'],
-          ['complex-retail', 1600, 1010, '단지 내 상가(근린생활시설) 투시도', '상가'],
+          ['complex-gate', 1201, 872, '단지 게이트와 중앙 보행로 투시도 — 차별화된 특화 설계', '특화 설계'],
+          ['complex-special', 1202, 257, '맘스테이션·중앙광장·어린이놀이터 투시도', '맘스테이션·광장'],
         ]),
         complexTab('커뮤니티', 'community', [
-          ['complex-community', 1300, 2974, '프리미엄 커뮤니티 — 피트니스센터 640.54㎡·골프연습장 572.20㎡(GX룸·스트레칭룸·스크린골프·사우나), 어린이집 400.74㎡·다함께 돌봄센터 69.38㎡, 경로당 350.83㎡·작은도서관 164.79㎡'],
+          ['complex-community', 1195, 2826, '남성역 헤머튼 커뮤니티 평면'],
         ]),
         complexTab('인테리어', 'interior', [
-          ['complex-interior', 1200, 3580, '인테리어 이미지 — 거실, 주방, 침실1, 침실2, 서재, 화장실, 드레스룸'],
+          ['complex-interior', 1202, 2709, '남성역 헤머튼 인테리어 이미지 A', '인테리어 A'],
+          ['complex-interior-b', 1202, 2710, '남성역 헤머튼 인테리어 이미지 B', '인테리어 B'],
         ]),
       ],
       disclaimer:
@@ -300,19 +306,41 @@ const config = {
       variant: 'imageTabs',
       titlePlain: 'UNIT ',
       titleAccent: 'PLAN',
-      subtitle: '선호도 높은 59·84·106타입으로 구성된 총 1,210세대 — 머물수록 깊어지는 일상의 품격',
-      tabColumns: 3,
-      tabColumnsMobile: 3,
+      subtitle: '선호도 높은 59·84타입으로 구성된 총 934세대 — 3Bay·4Bay 판상형 평면 설계',
+      tabColumns: 4,
+      tabColumnsMobile: 4,
       zoomLightbox: true,
+      // 2026-11-30 공식 홈페이지 평면 이미지 — 세대수는 임대(장기전세) 포함
       tabs: [
-        { label: '59A', image: { src: '/apt/namseong-hernity/unit-59a.webp', alt: '59A 타입(59㎡, 25평형 확장형) 평면 — 총 1,210세대 중 502세대', width: 1100, height: 714 } },
-        { label: '84A', image: { src: '/apt/namseong-hernity/unit-84a.webp', alt: '84A 타입(84㎡, 36평형 확장형) 평면 — 총 1,210세대 중 198세대', width: 1100, height: 719 } },
-        { label: '106A', image: { src: '/apt/namseong-hernity/unit-106a.webp', alt: '106A 타입(106㎡, 45평형 확장형) 평면 — 총 1,210세대 중 42세대', width: 1100, height: 741 } },
+        { label: '59A', image: { src: '/apt/namseong-hernity/unit-59a.webp', alt: '59A 타입 평면 — 338세대, 3Bay 판상형, 주거전용 59.98㎡·공급 90.75㎡·계약 138.13㎡', width: 1200, height: 1362 } },
+        { label: '59B', image: { src: '/apt/namseong-hernity/unit-59b.webp', alt: '59B 타입 평면 — 140세대, 2면통풍 4Bay, 주거전용 59.93㎡·공급 91.14㎡·계약 138.48㎡', width: 1200, height: 1334 } },
+        { label: '84A', image: { src: '/apt/namseong-hernity/unit-84a.webp', alt: '84A 타입 평면 — 386세대, 4Bay 판상형, 주거전용 84.92㎡·공급 127.00㎡·계약 194.07㎡', width: 1200, height: 1806 } },
+        { label: '84B', image: { src: '/apt/namseong-hernity/unit-84b.webp', alt: '84B 타입 평면 — 70세대, 2면통풍 4Bay, 주거전용 84.95㎡·공급 126.68㎡·계약 193.78㎡', width: 1200, height: 1799 } },
       ],
     },
 
     vipForm: {
       id: 'vip-reservation',
+      // 2026-11-30 요청 — 마지막 방문예약 섹션을 'CONTACT US' 디자인(SignatureContactUs)으로
+      layout: 'contact',
+      contact: {
+        bg: { src: '/apt/namseong-hernity/complex-bird.webp' },
+        sub: '홍보관 방문은 예약제로 운영됩니다.\n간단한 정보를 남겨주시면 방문 예약과 상담 일정을 가장 빠르게 안내해 드립니다.',
+        formTitle: '방문예약상담',
+        formDesc: '연락처를 남겨주시면 담당자가 확인 후 순차적으로 연락드립니다.',
+        places: [
+          { label: '홍보관', addr: '서울특별시 서초구 서초동 1499-5' },
+          { label: '사업지', addr: '서울특별시 동작구 사당동 277-1번지 일원' },
+        ],
+        hours: '10:00 ~ 18:00 (방문 전 예약 권장)',
+        colors: {
+          accent: '#3c5370',
+          accentDark: '#1d2b3f',
+          label: '#d4c09a',
+          overlay: 'linear-gradient(180deg, rgba(17, 26, 40, 0.74), rgba(17, 26, 40, 0.9))',
+        },
+      },
+      submitLabel: '방문예약 신청하기',
       eyebrow: 'VISIT RESERVATION',
       titleLine1: '남성역 헤머튼',
       titleLine2: '방문예약상담',
@@ -336,10 +364,11 @@ const config = {
       },
       logoAlign: 'center',
       logoWidth: 170,
-      highlightText: '7호선 남성역 1,210세대 대단지\n남성역 헤머튼',
+      highlightText: '7호선 남성역 934세대 대단지\n남성역 헤머튼',
       agencySlogan: '분양완판 전문가 그룹, (주) 더블루파트너스',
       companyLines: [
-        { label: '현장', value: '서울특별시 동작구 솔밭로 98' },
+        { label: '현장', value: '서울특별시 동작구 사당동 277-1번지 일원' },
+        { label: '홍보관', value: '서울특별시 서초구 서초동 1499-5' },
         { label: '광고 운영·관리 대행사', value: '더블루파트너스', dividerBefore: true },
         { label: '전화번호', value: '1666-1755' },
         { label: '사업자등록번호', value: '789-81-03093' },
@@ -375,7 +404,7 @@ function complexTab(label, thumb, images) {
     thumb: `/apt/namseong-hernity/complex-thumb-${thumb}.webp`,
     title: label,
     blocks: images.map(([file, width, height, alt, blockLabel]) => ({
-      label: blockLabel ?? 'HAMMERTON',
+      label: blockLabel ?? 'HEMATEN',
       image: { src: `/apt/namseong-hernity/${file}.webp`, alt, width, height },
     })),
   }

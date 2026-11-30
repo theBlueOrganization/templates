@@ -545,11 +545,11 @@ const config = {
         posterByTel: {
           '1666-1050': '/apt/cheongna-arkone-prugio-3-2/popup2.png',
           '1800-2261': '/apt/cheongna-arkone-prugio-3-2/popup2.png',
-          // 담당자별 추가 링크(A~E)도 같은 전단
-          '032-320-2982': '/apt/cheongna-arkone-prugio-3-2/popup2.png',
-          '032-860-2956': '/apt/cheongna-arkone-prugio-3-2/popup2.png',
-          '032-860-2955': '/apt/cheongna-arkone-prugio-3-2/popup2.png',
-          '032-860-2943': '/apt/cheongna-arkone-prugio-3-2/popup2.png',
+          // 담당자별 추가 링크 A~D는 popup1(요청 반영 2026-11-30), E는 popup2
+          '032-320-2982': '/apt/cheongna-arkone-prugio-3-2/popup1.png',
+          '032-860-2956': '/apt/cheongna-arkone-prugio-3-2/popup1.png',
+          '032-860-2955': '/apt/cheongna-arkone-prugio-3-2/popup1.png',
+          '032-860-2943': '/apt/cheongna-arkone-prugio-3-2/popup1.png',
           '032-290-5478': '/apt/cheongna-arkone-prugio-3-2/popup2.png',
         },
         // 요청 반영(2026-11-25) — 전단 하단 "사전 방문 예약 / 청약 상담 문의" 버튼 영역(이미지 대비 %)을 누르면

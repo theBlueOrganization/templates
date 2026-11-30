@@ -321,6 +321,26 @@ const config = {
 
     vipForm: {
       id: 'vip-reservation',
+      // 2026-11-30 요청 — 마지막 방문예약 섹션을 'CONTACT US' 디자인(SignatureContactUs)으로
+      layout: 'contact',
+      contact: {
+        bg: { src: '/apt/namseong-hernity/complex-bird.webp' },
+        sub: '홍보관 방문은 예약제로 운영됩니다.\n간단한 정보를 남겨주시면 방문 예약과 상담 일정을 가장 빠르게 안내해 드립니다.',
+        formTitle: '방문예약상담',
+        formDesc: '연락처를 남겨주시면 담당자가 확인 후 순차적으로 연락드립니다.',
+        places: [
+          { label: '홍보관', addr: '서울특별시 서초구 서초동 1499-5' },
+          { label: '사업지', addr: '서울특별시 동작구 사당동 277-1번지 일원' },
+        ],
+        hours: '10:00 ~ 18:00 (방문 전 예약 권장)',
+        colors: {
+          accent: '#3c5370',
+          accentDark: '#1d2b3f',
+          label: '#d4c09a',
+          overlay: 'linear-gradient(180deg, rgba(17, 26, 40, 0.74), rgba(17, 26, 40, 0.9))',
+        },
+      },
+      submitLabel: '방문예약 신청하기',
       eyebrow: 'VISIT RESERVATION',
       titleLine1: '남성역 헤머튼',
       titleLine2: '방문예약상담',

@@ -96,7 +96,7 @@ const config = {
 
     // PC(1024px 이상) 전용 우측 고정 사이드 퀵메뉴
     quickMenu: {
-      brand: 'HERNITY',
+      brand: 'HAMMERTON',
       phoneLabel: '대표문의',
       phone: '1522-6440',
       favoriteLabel: '방문예약',
@@ -150,7 +150,7 @@ const config = {
         badge: '남성역 도보 4분 · 최고 37층 · 선착순 모집중',
         badgeBox: true,
         ctaBadge: {
-          ringText: 'HERNITY · VISIT RESERVATION · ',
+          ringText: 'HAMMERTON · VISIT RESERVATION · ',
           label: ['방문예약', '상담'],
         },
       },
@@ -197,7 +197,7 @@ const config = {
       navLabel: '위치안내',
       variant: 'infrastructure',
       infrastructure: {
-        eyebrow: 'HERNITY LOCATION',
+        eyebrow: 'HAMMERTON LOCATION',
         titlePlain: '강남은 가깝게,',
         titleAccent: '자연은 완벽하게',
         desc: '7호선 남성역 초역세권에 이수역 4·7호선 더블 역세권, 서리풀터널로 서초·강남까지 빠르게 연결되는 준강남 입지',
@@ -219,7 +219,7 @@ const config = {
     // 프리미엄 인트로 — 왼쪽 투시도 + 오른쪽 카피(참고 홈페이지 메인 카피)
     premiumIntro: {
       split: true,
-      eyebrow: 'HERNITY',
+      eyebrow: 'HAMMERTON',
       titleLine1: '자연과 도심의 완벽한 조화',
       paragraphs: [
         ['7호선 남성역 1,210세대 대단지,', '그 중심에 당신을 초대합니다'],
@@ -236,7 +236,7 @@ const config = {
       id: 'premium-value',
       navLabel: '프리미엄가치',
       cardStyle: 'zigzag',
-      eyebrow: 'HERNITY',
+      eyebrow: 'HAMMERTON',
       titlePlain: '헤머튼이 선보이는 ',
       titleAccent: 'PREMIUM',
       titleNumber: '6',
@@ -375,7 +375,7 @@ function complexTab(label, thumb, images) {
     thumb: `/apt/namseong-hernity/complex-thumb-${thumb}.webp`,
     title: label,
     blocks: images.map(([file, width, height, alt, blockLabel]) => ({
-      label: blockLabel ?? 'HERNITY',
+      label: blockLabel ?? 'HAMMERTON',
       image: { src: `/apt/namseong-hernity/${file}.webp`, alt, width, height },
     })),
   }

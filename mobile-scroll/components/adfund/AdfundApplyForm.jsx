@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { DOCS, MAX_FILE_BYTES, readBase64, readDoc, toFormValues } from "../../lib/adfund/docs";
 import { digits, fmtBiz, fmtNum, fmtTel, josa, splitList, splitVat, won } from "../../lib/adfund/format";
 import DropBox from "./AdfundDropBox";
@@ -34,6 +34,15 @@ export default function AdfundApplyForm({ site }) {
   const [pop, setPop] = useState(null);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(null);
+
+  // ?preview=done — 신청하지 않고 완료 화면만 확인(예시 접수번호, 아무것도 저장하지 않음).
+  // 정적 생성(SSG)을 유지하려고 useSearchParams(Suspense 필요) 대신 마운트 후 location.search를 읽음
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("preview") === "done") {
+      const ymd = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+      setDone({ receiptNo: `${ymd}-000`, name: "미리보기" });
+    }
+  }, []);
   const [copied, setCopied] = useState(false);
   const [ocrSt, setOcrSt] = useState({}); // 파일칸별 판독 상태
   const [autoKeys, setAutoKeys] = useState([]); // 자동으로 채워진 칸

@@ -341,11 +341,15 @@
 }
 
 .doneBox {
-  text-align: left;
+  text-align: center;
   background: #f6f7f9;
   border-radius: 12px;
-  padding: 14px;
+  padding: 16px 14px;
   margin: 16px 0;
+}
+
+.doneBox .dropAct {
+  justify-content: center;
 }
 
 .receipt {

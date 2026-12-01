@@ -235,11 +235,13 @@ export default function AdfundApplyForm({ site }) {
             </div>
             {site.contactTel && (
               <div className={s.contact}>
-                <span>문의처</span>
-                <a className={s.contactTel} href={`tel:${digits(site.contactTel)}`}>
-                  {site.contactTel}
-                </a>
-                <a className={`${s.btn} ${s.dark}`} href={`tel:${digits(site.contactTel)}`}>
+                <div className={s.contactRow}>
+                  <span>문의처</span>
+                  <a className={s.contactTel} href={`tel:${digits(site.contactTel)}`}>
+                    {site.contactTel}
+                  </a>
+                </div>
+                <a className={`${s.btn} ${s.dark} ${s.callBtn}`} href={`tel:${digits(site.contactTel)}`}>
                   전화 문의
                 </a>
               </div>

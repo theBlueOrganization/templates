@@ -68,12 +68,12 @@
 
 - **페이지**: `app/adfund/[slug]/page.jsx` → `components/adfund/AdfundApplyForm.jsx`(폼), `AdfundDropBox.jsx`(첨부칸). 공용 헬퍼 `lib/adfund/format.js`(포맷·조사), `lib/adfund/docs.js`(서류 인코딩·자동 판독 호출·판독값→칸 변환)
 - **데이터**: `data/adfund/[slug].js` + `data/adfund/index.js`(등록부, 필드 설명, 공용 `ADFUND_GAS_URL`)
-- **접수·저장·판독**: `gas/adfund-apply.gs`(Apps Script 웹앱, 모든 현장 공용). 드라이브 `광고비 신청 관리/[현장 폴더]/{광고비 신청 관리 시트, 첨부서류}` 구조를 폴더 이름으로 찾음 — 현장 추가 시 스크립트 수정 없음. 배포·운영은 `gas/README.md`
+- **접수·저장·판독**: `gas/adfund-apply.gs`(Apps Script 웹앱, 모든 현장 공용). 드라이브 `광고비 신청/{광고비신청관리_공용템플릿, [현장 폴더]/{[현장 폴더]_광고비신청관리 시트, 첨부서류}}` 구조를 이름으로 찾음(현장 시트가 없으면 공용템플릿 복사, `신청내역` 탭에 헤더 이름으로 맞춰 기록) — 현장 추가 시 스크립트 수정 없음. 배포·운영은 `gas/README.md`
 - **자동 입력 엔진**(`autoFill`): `"google"`(기본, Apps Script의 구글 드라이브 OCR, 무료) | `"claude"`(`app/api/adfund-ocr`, `ANTHROPIC_API_KEY`, 유료) | `false`
 - 서류 판독 규칙(`parseBiz_`/`parseBank_`/`parseQuote_`)을 고치면 Apps Script를 새 버전으로 다시 배포해야 반영됨
 
 **새 현장 추가**
-1. 드라이브 `광고비 신청 관리` 아래에 현장 폴더 생성(시트·첨부서류는 첫 접수 때 자동 생성)
+1. 드라이브 `광고비 신청` 아래에 현장 폴더 생성(현장 시트는 첫 접수 때 공용템플릿을 복사해 자동 생성, 첨부서류 폴더도 자동)
 2. `data/adfund/hyangnam-grove-switzen.js`를 복사해 `data/adfund/[slug].js` 작성 — `driveFolder`는 1의 폴더 이름과 철자까지 같게 → `data/adfund/index.js`의 `adfundSites`에 추가
 3. push → `https://www.addupapt.kr/adfund/[slug]`
 

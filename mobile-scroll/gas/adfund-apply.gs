@@ -197,6 +197,8 @@ function getSheet_(site, info) {
 // 설정 탭(I열 항목명 / J열 값): 주어진 값 채우기 + 비어 있는 "집계 시작월"을 이번 달 1일로
 // (엑셀 원본을 구글 시트로 변환하면 이 날짜 칸이 비어 월별 집계가 엉뚱한 연도로 나옴)
 function prepareSettings_(ss, values) {
+  // 엑셀에서 변환한 시트는 시간대가 미국으로 잡혀 접수일시·월 집계가 하루 밀림 → 한국 시간으로 고정
+  if (ss.getSpreadsheetTimeZone() !== TZ) ss.setSpreadsheetTimeZone(TZ);
   var st = ss.getSheetByName(CONFIG.SETTINGS_TAB);
   if (!st) return;
   var last = Math.min(st.getLastRow(), 60);
@@ -207,8 +209,8 @@ function prepareSettings_(ss, values) {
     var cell = st.getRange(r + 1, 10);
     if (values[label]) cell.setValue(values[label]);
     if (label === '집계 시작월' && labels[r][1] === '') {
-      var now = new Date();
-      cell.setValue(new Date(now.getFullYear(), now.getMonth(), 1)).setNumberFormat('yyyy-mm');
+      // 한국 날짜 기준 이번 달 1일 — 문자열로 넣어 시트(한국 시간대)가 날짜로 해석하게 함
+      cell.setValue(Utilities.formatDate(new Date(), TZ, 'yyyy-MM') + '-01').setNumberFormat('yyyy-mm');
     }
   }
 }

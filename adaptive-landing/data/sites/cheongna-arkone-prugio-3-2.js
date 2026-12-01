@@ -37,7 +37,7 @@ const config = {
     lotteon2: '1800-2261',
     // 담당자별 추가 링크(2026-11-25) — ?utm_source=A~E, 화면 번호 5개 모두 아톡(인터넷전화) 번호
     A: '032-320-2982', // 임동주
-    B: '1666-1500', // 이수지 (요청 반영 2026-12-01, 기존 032-860-2956)
+    B: '1666-1050', // 이수지 (요청 반영 2026-12-01, 기존 032-860-2956 → 1666-1500 → 1666-1050)
     C: '032-860-2955', // 최현정
     D: '032-860-2943', // 김태금
     E: '032-290-5478', // 김소현
@@ -547,10 +547,13 @@ const config = {
           '1800-2261': '/apt/cheongna-arkone-prugio-3-2/popup2.png',
           // 담당자별 추가 링크 A~D는 popup1(요청 반영 2026-11-30), E는 popup2
           '032-320-2982': '/apt/cheongna-arkone-prugio-3-2/popup1.png',
-          '1666-1500': '/apt/cheongna-arkone-prugio-3-2/popup1.png', // B(이수지)
           '032-860-2955': '/apt/cheongna-arkone-prugio-3-2/popup1.png',
           '032-860-2943': '/apt/cheongna-arkone-prugio-3-2/popup1.png',
           '032-290-5478': '/apt/cheongna-arkone-prugio-3-2/popup2.png',
+        },
+        // B(이수지)는 기본 대표번호 1666-1050과 번호가 같아 번호로는 구분이 안 되므로 utm으로 popup1 지정(2026-12-01)
+        posterByUtm: {
+          B: '/apt/cheongna-arkone-prugio-3-2/popup1.png',
         },
         // 요청 반영(2026-11-25) — 전단 하단 "사전 방문 예약 / 청약 상담 문의" 버튼 영역(이미지 대비 %)을 누르면
         // 전단을 닫고 관심고객등록(방문예약) 팝업으로 연결

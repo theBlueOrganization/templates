@@ -266,9 +266,10 @@ export function SignatureArkonePopups({ popups, config }) {
   const visitRef = useRef(null)
   const { notice } = popups
   // notice.posterByTel — 안내 카드 대신 유입경로 번호(telNumberByUtm)에 맞는 전단 이미지 한 장을 띄움
+  // notice.posterByUtm — 번호가 같은 유입경로끼리 전단을 다르게 할 때 utm_source로 직접 지정(posterByTel보다 우선)
   const utmSource = useUtmSource()
   const telNumber = config.telNumberByUtm?.[utmSource] ?? config.telNumber
-  const posterSrc = notice.posterByTel?.[telNumber]
+  const posterSrc = notice.posterByUtm?.[utmSource] ?? notice.posterByTel?.[telNumber]
 
   useEffect(() => {
     const t = setTimeout(() => setNoticeOpen(true), notice.openDelayMs ?? 700)

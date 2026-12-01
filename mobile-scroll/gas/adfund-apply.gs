@@ -101,14 +101,14 @@ function apply_(data) {
     });
 
     var amt = Number(data.amt) || 0;
-    var supply = Math.round(amt / 1.1);
+    var sv = splitVat_(amt, data.vatIncluded !== false);
     var row = {
       '접수번호': receiptNo,
       '접수일시': Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss'),
       '본부': data.bon, '팀': data.team, '신청자': data.who,
       '업체 담당자': data.staff, '담당자 연락처': text_(data.tel),
       '매체': (data.medias || []).join(', '), '패키지명': data.pkg || '', '구성 매체': data.pkgMedias || '',
-      '신청 금액': amt, '공급가': supply, '부가세': amt - supply, '지원 금액': Math.round(amt * (Number(data.rate) || 0)),
+      '신청 금액': amt, '공급가': sv.supply, '부가세': sv.vat, '지원 금액': Math.round(amt * (Number(data.rate) || 0)),
       '업체명': data.name, '대표자': data.ceo, '사업자번호': text_(data.bizno),
       '은행': data.bankName, '예금주': data.bankHolder, '계좌번호': text_(data.bankAcct),
       '견적서': links['견적서'], '사업자등록증': links['사업자등록증'], '통장사본': links['통장사본'],
@@ -186,6 +186,13 @@ function nextReceiptNo_(sheet, headers, now) {
     });
   }
   return prefix + ('00' + (max + 1)).slice(-3);
+}
+
+// 신청 금액 → 공급가·부가세. VAT 별도면 금액 자체가 공급가 (lib/adfund/format.js splitVat 과 같은 규칙)
+function splitVat_(amt, vatIncluded) {
+  if (!vatIncluded) return { supply: amt, vat: Math.round(amt * 0.1) };
+  var supply = Math.round(amt / 1.1);
+  return { supply: supply, vat: amt - supply };
 }
 
 function getOrCreate_(parent, name) {

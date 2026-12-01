@@ -32,3 +32,14 @@ export const splitList = (v) =>
     .split(/[,·/]+/)
     .map((x) => x.trim())
     .filter(Boolean);
+
+// 신청 금액 → 공급가·부가세. vatIncluded=false("VAT 별도")면 금액 자체가 공급가
+// (gas/adfund-apply.gs 의 splitVat_ 과 같은 규칙 — 함께 고칠 것)
+export const splitVat = (amt, vatIncluded) => {
+  if (vatIncluded === false) {
+    const vat = Math.round(amt * 0.1);
+    return { supply: amt, vat, total: amt + vat };
+  }
+  const supply = Math.round(amt / 1.1);
+  return { supply, vat: amt - supply, total: amt };
+};

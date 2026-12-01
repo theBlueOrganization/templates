@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { DOCS, MAX_FILE_BYTES, readBase64, readDoc, toFormValues } from "../../lib/adfund/docs";
-import { digits, fmtBiz, fmtNum, fmtTel, josa, splitList, won } from "../../lib/adfund/format";
+import { digits, fmtTel, josa, splitList, splitVat, won } from "../../lib/adfund/format";
 import DropBox from "./AdfundDropBox";
 import s from "./AdfundApplyForm.module.css";
 
@@ -100,7 +100,7 @@ export default function AdfundApplyForm({ site }) {
   const isErr = (k) => shown.includes(k) && miss.includes(k);
 
   const amt = Number(digits(v.amt));
-  const supply = Math.round(amt / 1.1);
+  const { supply, vat } = splitVat(amt, site.vatIncluded);
 
   const popLine = (k) => {
     if (k in files) return josa(F[k], "을", "를") + " 올려 주세요";
@@ -150,7 +150,7 @@ export default function AdfundApplyForm({ site }) {
         folder: site.driveFolder,
         bon: v.bon, team: v.team, who: v.who.trim(), staff: v.staff.trim(), tel: v.tel.trim(),
         medias: finalMedias, pkg: pk ? v.pkN.trim() : "", pkgMedias: pk ? splitList(v.pkM).join(", ") : "",
-        amt, rate: site.rate,
+        amt, rate: site.rate, vatIncluded: site.vatIncluded !== false,
         name: v.name.trim(), ceo: v.ceo.trim(), bizno: v.biz,
         bankName: v.bB.trim(), bankHolder: v.bH.trim(), bankAcct: v.bA.trim(),
         files: enc,
@@ -338,14 +338,14 @@ export default function AdfundApplyForm({ site }) {
               </div>
               <div>
                 <span>부가세 (10%)</span>
-                <b>{won(amt - supply)}</b>
+                <b>{won(vat)}</b>
               </div>
               <div>
                 <span>지원 금액</span>
                 <b className={s.ok}>{won(amt * site.rate)}</b>
               </div>
               <small>
-                세금계산서 합계가 이 금액과 같아야 해요 · 지원 금액은 신청 금액({vatLabel})의 {Math.round(site.rate * 100)}%
+                세금계산서 {site.vatIncluded === false ? "공급가액이" : "합계가"} 이 금액과 같아야 해요 · 지원 금액은 신청 금액({vatLabel})의 {Math.round(site.rate * 100)}%
               </small>
             </div>
           )}

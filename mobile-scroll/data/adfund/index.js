@@ -16,7 +16,8 @@
 import hyangnamGroveSwitzen from "./hyangnam-grove-switzen";
 
 // 광고비 신청 접수 웹앱(mobile-scroll/gas/adfund-apply.gs) — 모든 현장 공용, 배포 URL(…/exec)
-export const ADFUND_GAS_URL = "";
+export const ADFUND_GAS_URL =
+  "https://script.google.com/macros/s/AKfycbyUX1fEuTnXPwxgw8bH1C4uMUhvraLh3e3L64bhfcvj0ak4tZwI8qeo3zXkHk39BD2U/exec";
 
 const adfundSites = [hyangnamGroveSwitzen];
 

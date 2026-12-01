@@ -229,6 +229,22 @@ function LuxeVideo({ video }) {
   )
 }
 
+// luxe.paradigm 배경 영상 — LuxeVideo와 같이 화면에 보일 때만 재생, 섹션 전체를 덮음(object-fit: cover)
+function ParadigmVideo({ video }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {})
+      else v.pause()
+    }, { threshold: 0.2 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  return <video ref={ref} className={styles.paradigmVideo} src={video.src} poster={video.poster} muted loop playsInline preload="none" aria-hidden="true" />
+}
+
 export default function SignatureLuxeOfficial({ site, holdForIntro = false }) {
   const luxe = site.luxe
   const footer = site.footer
@@ -409,6 +425,27 @@ export default function SignatureLuxeOfficial({ site, holdForIntro = false }) {
             </div>
           </div>
         </section>
+
+        {/* luxe.paradigm — 브랜드 소개 다음 전체 화면 배경(영상 mp4 또는 이미지 천천히 확대) 위 큰 영문 타이틀 + 필기체 부제 + 카피.
+            공식 홈페이지 'New Paradigm of Yeouido' 섹션 구성. 예: theclav60 */}
+        {luxe.paradigm && (
+          <section id="paradigm" className={styles.paradigm}>
+            {luxe.paradigm.video ? (
+              <ParadigmVideo video={luxe.paradigm.video} />
+            ) : (
+              <Image className={styles.paradigmBg} src={luxe.paradigm.bg.src} alt="" fill sizes="100vw" aria-hidden="true" />
+            )}
+            <div className={cn(styles.paradigmInner, styles.reveal)}>
+              <h2 className={styles.paradigmTitle}>
+                {luxe.paradigm.title}
+                {luxe.paradigm.script && <span className={styles.paradigmScript}>{luxe.paradigm.script}</span>}
+              </h2>
+              <p className={styles.paradigmLead}><Lines text={luxe.paradigm.lead} /></p>
+              <span className={styles.paradigmLine} aria-hidden="true" />
+              <p className={styles.paradigmDesc}><Lines text={luxe.paradigm.desc} /></p>
+            </div>
+          </section>
+        )}
 
         {/* luxe.video — 브랜드 소개 다음 전체폭 영상(화면에 보일 때만 재생, 소리 없음) */}
         {luxe.video && (

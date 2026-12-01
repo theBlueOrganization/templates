@@ -16,6 +16,10 @@ const config = {
   ogImage: 'https://adaptive-landing-ochre.vercel.app/apt/yeowol-jungang-heights-arbiche/og.jpg',
   // 상담신청 알림 수신번호
   adminPhones: ['01029183185'],
+  // 추가 링크(2026-12-01) — ?utm_source=1533 으로 들어오면 화면 번호 1533-5303, 상담 접수 알림(카카오)은 010-3077-1933으로만
+  telNumberByUtm: { 1533: '1533-5303' },
+  smsProjectNameByUtm: { 1533: '1533-5303' },
+  adminPhonesByUtm: { 1533: ['01030771933'] },
   sheetId: '',
   sheetTab: '여월중앙하이츠아르비채',
   showUtmInSms: true,
@@ -95,6 +99,16 @@ const config = {
           hotspots: [
             { link: 'tel:18773569', label: '상담 문의하기 1877-3569 전화 연결', left: 3, top: 91, width: 94, height: 8 },
           ],
+          // 추가 링크(?utm_source=1533) — 하단 번호만 1533-5303으로 바꾼 전단
+          byUtm: {
+            1533: {
+              src: '/apt/yeowol-jungang-heights-arbiche/popup-1533.png',
+              alt: '중앙하이츠 아르비채 — 부천역세권 신축 아파트, 25평 마지막 4억대~, 주변 신축 대비 최대 1억 저렴. 즉시입주, 계약금 5%, 선착순 특별지원(5천만원 상당 지원·15가지 옵션 무상제공). 상담 문의하기 1533-5303',
+              hotspots: [
+                { link: 'tel:15335303', label: '상담 문의하기 1533-5303 전화 연결', left: 3, top: 91, width: 94, height: 8 },
+              ],
+            },
+          },
         },
       ],
       visitForm: {

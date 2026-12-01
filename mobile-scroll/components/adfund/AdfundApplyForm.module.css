@@ -342,6 +342,7 @@
 
 .doneBox {
   text-align: center;
+  word-break: keep-all;
   background: #f6f7f9;
   border-radius: 12px;
   padding: 16px 14px;
@@ -360,12 +361,6 @@
   letter-spacing: 0.02em;
   color: inherit;
   text-decoration: none;
-}
-
-.inlineNo {
-  color: #1d2330;
-  font-weight: 700;
-  white-space: nowrap;
 }
 
 a.btn {

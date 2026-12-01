@@ -228,12 +228,13 @@ export default function AdfundApplyForm({ site }) {
           <h2 className={s.q} style={{ marginTop: 10 }}>신청 완료</h2>
           <p className={s.sub}>관리자 화면에 바로 올라가요</p>
           {site.contactTel ? (
-            // 문의처가 있는 현장: 문의처를 크게, 접수번호는 안내 문장 안에
+            // 문의처가 있는 현장: 전화 문의만 안내(접수번호는 시트·서류 폴더에만 기록)
             <div className={s.doneBox}>
               <b>문의처</b>
               <div className={s.siteinfo} style={{ margin: "2px 0 8px" }}>
-                서류 3개(견적서 · 사업자등록증 · 통장사본) 제출 완료. 문의 시 접수번호(<b className={s.inlineNo}>{done.receiptNo}</b>)를 함께
-                전달해 주시면 보다 빠른 응대가 가능합니다.
+                서류 3개(견적서 · 사업자등록증 · 통장사본) 제출 완료.
+                <br />
+                문의 사항은 아래 번호로 연락 주세요.
               </div>
               <a className={s.receipt} href={`tel:${digits(site.contactTel)}`}>
                 {site.contactTel}
@@ -242,16 +243,6 @@ export default function AdfundApplyForm({ site }) {
                 <a className={`${s.btn} ${s.dark}`} href={`tel:${digits(site.contactTel)}`}>
                   전화 문의
                 </a>
-                <button
-                  type="button"
-                  className={s.btn}
-                  onClick={() => {
-                    const t = `${done.name} 광고비 신청 접수번호 ${done.receiptNo}`;
-                    navigator.clipboard?.writeText(t).then(() => setCopied(true), () => setCopied(false));
-                  }}
-                >
-                  {copied ? "복사했어요" : "접수번호 복사"}
-                </button>
               </div>
             </div>
           ) : (

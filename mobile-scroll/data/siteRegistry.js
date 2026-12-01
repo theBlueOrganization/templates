@@ -151,6 +151,8 @@ const adaptiveLandingPointers = [
   { slug: "jeil-gwangju-foredu", subdomain: "제일풍경채광주포에듀", template: "adaptive-landing" },
   // 이안 강서(2026-11-25) — 한글도메인 이안강서.addupapt.kr
   { slug: "iaan-gangseo", subdomain: "이안강서", template: "adaptive-landing" },
+  // 더 클라브 60(2026-12-01) — 한글도메인 더클라브60.addupapt.kr
+  { slug: "theclav60", subdomain: "더클라브60", template: "adaptive-landing" },
 ];
 
 const allSites = [...sites, ...adaptiveLandingPointers];

@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { DOCS, MAX_FILE_BYTES, readBase64, readDoc, toFormValues } from "../../lib/adfund/docs";
-import { digits, fmtTel, josa, splitList, splitVat, won } from "../../lib/adfund/format";
+import { digits, fmtBiz, fmtNum, fmtTel, josa, splitList, splitVat, won } from "../../lib/adfund/format";
 import DropBox from "./AdfundDropBox";
 import s from "./AdfundApplyForm.module.css";
 
@@ -13,6 +13,8 @@ const F = {
 };
 // 서류로 자동 입력되는 업체 정보 칸
 const AUTO = ["name", "ceo", "biz", "bB", "bH", "bA"];
+// 서류별로 읽혀야 하는 칸 — 하나도 못 읽으면 다시 첨부 알림창, 일부만 못 읽으면 칸 아래 안내
+const OCR_EXPECT = { fQ: ["amt"], fBiz: ["name", "ceo", "biz"], fBank: ["bB", "bH", "bA"] };
 
 export default function AdfundApplyForm({ site }) {
   // 서류를 올리면 읽어서 빈 칸을 채움(직접 고친 칸은 덮어쓰지 않음). 엔진은 lib/adfund/docs.js 참고
@@ -32,7 +34,15 @@ export default function AdfundApplyForm({ site }) {
   const [pop, setPop] = useState(null);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(null);
-  const [copied, setCopied] = useState(false);
+
+  // ?preview=done — 신청하지 않고 완료 화면만 확인(예시 접수번호, 아무것도 저장하지 않음).
+  // 정적 생성(SSG)을 유지하려고 useSearchParams(Suspense 필요) 대신 마운트 후 location.search를 읽음
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("preview") === "done") {
+      const ymd = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+      setDone({ receiptNo: `${ymd}-000`, name: "미리보기" });
+    }
+  }, []);
   const [ocrSt, setOcrSt] = useState({}); // 파일칸별 판독 상태
   const [autoKeys, setAutoKeys] = useState([]); // 자동으로 채워진 칸
   const touched = useRef(new Set()); // 사람이 직접 고친 칸 — 자동 입력이 덮어쓰지 않음
@@ -64,15 +74,34 @@ export default function AdfundApplyForm({ site }) {
       const vals = toFormValues(k, fields, site);
       if (k === "fQ" && nameFromBiz.current) delete vals.name;
       if (k === "fBiz" && vals.name) nameFromBiz.current = true;
-      const n = applyAuto(vals);
+      applyAuto(vals);
+      const missing = (OCR_EXPECT[k] || []).filter((x) => !vals[x]);
+      if (missing.length === (OCR_EXPECT[k] || []).length) {
+        failOcr(k, "읽을 값을 찾지 못했어요");
+        return;
+      }
       setOcrSt((p) => ({
         ...p,
-        [k]: n ? { text: "✓ 자동 입력됨 · 내용이 맞는지 확인해 주세요" } : { text: "읽을 값을 찾지 못했어요. 직접 입력해 주세요", err: true },
+        [k]: missing.length
+          ? { text: `${josa(missing.map((x) => F[x]).join(" · "), "은", "는")} 읽지 못했어요. 직접 입력하거나 더 선명한 이미지로 다시 올려 주세요`, err: true }
+          : { text: "✓ 자동 입력됨 · 내용이 맞는지 확인해 주세요" },
       }));
     } catch (e) {
       if (ocrSeq.current[k] !== seq) return;
-      setOcrSt((p) => ({ ...p, [k]: { text: e.message, err: true } }));
+      failOcr(k, e.message);
     }
+  }
+
+  // 서류를 전혀 못 읽었을 때: 칸 아래 상태 + 다시 첨부를 권하는 알림창
+  function failOcr(k, reason) {
+    const doc = DOCS.find((x) => x.k === k);
+    setOcrSt((p) => ({ ...p, [k]: { text: `${reason} · 더 선명한 이미지로 다시 올리거나 직접 입력해 주세요`, err: true } }));
+    setPop({
+      title: `${josa(doc.t, "을", "를")} 읽지 못했어요`,
+      lines: ["서류 전체가 화면에 들어오게", "밝은 곳에서 흔들림 없이", "글자가 또렷하게 보이도록"],
+      sub: "위처럼 다시 찍은 이미지나 원본 PDF로 다시 첨부해 주세요. 그래도 안 되면 아래 칸에 직접 입력하시면 신청할 수 있어요.",
+      action: { label: "다시 첨부하기", onClick: () => document.getElementById(k)?.click() },
+    });
   }
 
   const filled = (k) => {
@@ -196,25 +225,27 @@ export default function AdfundApplyForm({ site }) {
         <div className={`${s.card} ${s.form} ${s.done}`}>
           <div className={s.big}>✓</div>
           <h2 className={s.q} style={{ marginTop: 10 }}>신청 완료</h2>
-          <p className={s.sub}>관리자 화면에 바로 올라가요</p>
           <div className={s.doneBox}>
             <b>접수번호</b>
-            <div className={s.siteinfo} style={{ margin: "2px 0 8px" }}>
-              서류 3개(견적서 · 사업자등록증 · 통장사본) 제출 완료. 문의할 때 이 접수번호를 알려 주세요. 꼭 저장해 두세요
-            </div>
             <div className={s.receipt}>{done.receiptNo}</div>
-            <div className={s.dropAct} style={{ marginTop: 10 }}>
-              <button
-                type="button"
-                className={`${s.btn} ${s.dark}`}
-                onClick={() => {
-                  const t = `${done.name} 광고비 신청 접수번호 ${done.receiptNo}`;
-                  navigator.clipboard?.writeText(t).then(() => setCopied(true), () => setCopied(false));
-                }}
-              >
-                {copied ? "복사했어요" : "접수번호 복사"}
-              </button>
+            <div className={s.siteinfo}>
+              서류 3개(견적서 · 사업자등록증 · 통장사본) 제출 완료.
+              <br />
+              문의 시 접수번호를 공유해 주시면 빠른 응대가 가능합니다.
             </div>
+            {site.contactTel && (
+              <div className={s.contact}>
+                <div className={s.contactRow}>
+                  <span>문의처</span>
+                  <a className={s.contactTel} href={`tel:${digits(site.contactTel)}`}>
+                    {site.contactTel}
+                  </a>
+                </div>
+                <a className={`${s.btn} ${s.dark} ${s.callBtn}`} href={`tel:${digits(site.contactTel)}`}>
+                  전화 문의
+                </a>
+              </div>
+            )}
           </div>
           <button type="button" className={s.btn} onClick={() => location.reload()}>
             하나 더 신청하기
@@ -287,6 +318,13 @@ export default function AdfundApplyForm({ site }) {
           <div className={s.stepn}>
             3. 서류 올리기 <small className={s.siteinfo}>3개 필수</small>
           </div>
+          {ocr && (
+            <div className={s.guide}>
+              <b>📷 선명한 이미지를 올려 주세요</b>
+              서류 전체가 보이도록 밝은 곳에서 흔들림 없이 찍은 이미지나 원본 PDF를 올리면 아래 칸이 정확하게 자동 입력돼요.
+              흐리거나 기울어진 사진은 인식이 안 될 수 있어요.
+            </div>
+          )}
           {DOCS.map((f, i) => (
             <div key={f.k}>
               <label>{"①②③"[i]} {f.t}</label>
@@ -401,9 +439,27 @@ export default function AdfundApplyForm({ site }) {
               ))}
             </ul>
             {pop.sub && <div className={s.mpS}>{pop.sub}</div>}
-            <button type="button" className={`${s.btn} ${s.dark} ${s.full}`} onClick={() => setPop(null)}>
-              확인
-            </button>
+            {pop.action ? (
+              <div className={s.mpAct}>
+                <button type="button" className={s.btn} onClick={() => setPop(null)}>
+                  직접 입력할게요
+                </button>
+                <button
+                  type="button"
+                  className={`${s.btn} ${s.dark}`}
+                  onClick={() => {
+                    setPop(null);
+                    pop.action.onClick();
+                  }}
+                >
+                  {pop.action.label}
+                </button>
+              </div>
+            ) : (
+              <button type="button" className={`${s.btn} ${s.dark} ${s.full}`} onClick={() => setPop(null)}>
+                확인
+              </button>
+            )}
           </div>
         </div>
       )}

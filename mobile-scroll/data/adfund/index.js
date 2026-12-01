@@ -5,7 +5,7 @@
  * 현장 파일 필드 (data/adfund/[slug].js)
  *  slug         URL 경로 (/adfund/[slug])
  *  projectName  화면에 표시되는 현장명
- *  driveFolder  드라이브 "광고비 신청 관리" 아래 현장 폴더 이름 — 철자까지 같아야 함(폴더가 먼저 있어야 접수됨)
+ *  driveFolder  드라이브 "광고비 신청" 아래 현장 폴더 이름 — 철자까지 같아야 함(폴더가 먼저 있어야 접수됨)
  *  rate         지원 비율 (0.5 = 신청 금액의 50%)
  *  vatIncluded  신청 금액 기준 — false면 "VAT 별도"(견적서 공급가액으로 자동 입력)
  *  org          { 본부: [팀, ...] } — 신청자 조직 선택지

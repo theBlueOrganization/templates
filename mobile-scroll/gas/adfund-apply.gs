@@ -3,10 +3,11 @@
  *
  * 모든 현장이 웹앱 하나를 같이 씀. 드라이브 구조:
  *
- *   광고비 신청 관리            ← ROOT_FOLDER_ID
- *   ├─ 향남그로브스위첸          ← 현장 폴더 (신청 페이지 데이터의 driveFolder 와 이름이 같아야 함)
- *   │  ├─ 광고비 신청 관리       ← 시트 (없으면 자동 생성)
- *   │  └─ 첨부서류              ← (없으면 자동 생성) / 연도 / 월 / 접수번호_업체명
+ *   광고비 신청                              ← ROOT_FOLDER_ID
+ *   ├─ 광고비신청관리_공용템플릿              ← 구글 시트(신청내역·월별 집계·설정 탭)
+ *   ├─ 향남그로브스위첸                       ← 현장 폴더 (신청 페이지 데이터의 driveFolder 와 이름이 같아야 함)
+ *   │  ├─ 향남그로브스위첸_광고비신청관리     ← 구글 시트 (없으면 공용템플릿을 복사해 자동 생성)
+ *   │  └─ 첨부서류                          ← (없으면 자동 생성) / 연도 / 월 / 접수번호_업체명
  *   └─ 다른 현장 …
  *
  * 새 현장은 드라이브에 현장 폴더만 만들면 됨 — 이 스크립트는 고치지 않음.
@@ -30,21 +31,23 @@
 
 // ─── 설정 ────────────────────────────────────────────────
 var CONFIG = {
-  // 최상위 "광고비 신청 관리" 폴더 (URL의 /folders/ 뒤 문자열)
-  // 테스트: sungmiblue 드라이브. 은지 선임님 공용 폴더가 오면 그 ID로 교체
+  // 최상위 "광고비 신청" 폴더 (URL의 /folders/ 뒤 문자열)
   ROOT_FOLDER_ID: '1SrIlscmyE9nx7RR0KR1-DuDfDZB-kqNU',
-  SHEET_NAME: '광고비 신청 관리',
+  TEMPLATE_NAME: '광고비신청관리_공용템플릿',
+  SHEET_SUFFIX: '_광고비신청관리', // 현장 시트 이름 = 현장 폴더 이름 + 이 값
+  APPLY_TAB: '신청내역',
+  SETTINGS_TAB: '설정',
   DOCS_FOLDER_NAME: '첨부서류',
   MAX_FILE_BYTES: 10 * 1024 * 1024,
 };
 
-// 시트 헤더 — 시트 1행이 비어 있으면 이 순서로 만들고, 이미 있으면 헤더 이름으로 맞춰 기록
-// (열 순서를 바꾸거나 열을 추가해도 이름만 같으면 그대로 동작)
+// 신청내역 1행이 비어 있을 때만 쓰는 기본 헤더(공용템플릿과 같은 순서).
+// 헤더가 있으면 이름으로 맞춰 기록 — 띄어쓰기·괄호·"링크"는 무시하고 비교하므로
+// "신청금액(VAT 별도)" = "신청 금액", "견적서 링크" = "견적서". 시트에 없는 항목은 기록하지 않음.
 var HEADERS = [
-  '접수번호', '접수일시', '본부', '팀', '신청자', '업체 담당자', '담당자 연락처',
-  '매체', '패키지명', '구성 매체', '신청 금액', '공급가', '부가세', '지원 금액',
+  '접수번호', '접수일시', '본부', '팀', '신청자', '업체 담당자', '담당자 연락처', '매체', '신청금액(VAT 별도)',
   '업체명', '대표자', '사업자번호', '은행', '예금주', '계좌번호',
-  '견적서', '사업자등록증', '통장사본', '서류 폴더', '처리 상태',
+  '견적서 링크', '사업자등록증 링크', '통장사본 링크', '서류 폴더 링크', '처리 상태', '관리자 메모', '정산일',
 ];
 
 var DOCS = [
@@ -81,7 +84,7 @@ function apply_(data) {
 
     lock.waitLock(30000);
 
-    var sheet = getSheet_(site.folder);
+    var sheet = getSheet_(site, data);
     var headers = ensureHeaders_(sheet);
     var now = new Date();
     var receiptNo = nextReceiptNo_(sheet, headers, now);
@@ -102,19 +105,25 @@ function apply_(data) {
 
     var amt = Number(data.amt) || 0;
     var sv = splitVat_(amt, data.vatIncluded !== false);
+    var keys = headers.map(hkey_);
+    var media = (data.medias || []).join(', ');
+    // 패키지 전용 열이 없는 양식이면 매체 칸에 함께 기록
+    if (data.pkg && keys.indexOf('패키지명') < 0) media += (media ? ' / ' : '') + '패키지: ' + data.pkg;
     var row = {
       '접수번호': receiptNo,
-      '접수일시': Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss'),
+      '접수일시': now, // 날짜 값 — 월별 집계 수식이 이 값으로 월을 셈
       '본부': data.bon, '팀': data.team, '신청자': data.who,
-      '업체 담당자': data.staff, '담당자 연락처': text_(data.tel),
-      '매체': (data.medias || []).join(', '), '패키지명': data.pkg || '', '구성 매체': data.pkgMedias || '',
-      '신청 금액': amt, '공급가': sv.supply, '부가세': sv.vat, '지원 금액': Math.round(amt * (Number(data.rate) || 0)),
+      '업체담당자': data.staff, '담당자연락처': text_(data.tel),
+      '매체': media, '패키지명': data.pkg || '', '구성매체': data.pkgMedias || '',
+      '신청금액': amt, '공급가': sv.supply, '부가세': sv.vat, '지원금액': Math.round(amt * (Number(data.rate) || 0)),
       '업체명': data.name, '대표자': data.ceo, '사업자번호': text_(data.bizno),
       '은행': data.bankName, '예금주': data.bankHolder, '계좌번호': text_(data.bankAcct),
       '견적서': links['견적서'], '사업자등록증': links['사업자등록증'], '통장사본': links['통장사본'],
-      '서류 폴더': folder.getUrl(), '처리 상태': '접수',
+      '서류폴더': folder.getUrl(), '처리상태': '접수',
     };
-    sheet.appendRow(headers.map(function (h) { return row.hasOwnProperty(h) ? row[h] : ''; }));
+    sheet.appendRow(keys.map(function (k) { return row.hasOwnProperty(k) ? row[k] : ''; }));
+    var dateCol = keys.indexOf('접수일시') + 1;
+    if (dateCol > 0) sheet.getRange(sheet.getLastRow(), dateCol).setNumberFormat('yyyy-mm-dd hh:mm');
     SpreadsheetApp.flush();
 
     return json_({ ok: true, receiptNo: receiptNo, folderUrl: folder.getUrl() });
@@ -150,16 +159,58 @@ function resolveSite_(name) {
   return it.hasNext() ? { name: name, folder: it.next() } : null;
 }
 
-// 현장 폴더 안 "광고비 신청 관리" 시트의 첫 번째 탭 (시트가 없으면 만들어서 폴더로 옮김)
-function getSheet_(siteFolder) {
-  var it = siteFolder.getFilesByName(CONFIG.SHEET_NAME);
+// 헤더 비교용 키: 띄어쓰기·괄호 내용·끝의 "링크" 제거 ("신청금액(VAT 별도)" → "신청금액")
+function hkey_(h) {
+  return String(h || '').replace(/\([^)]*\)/g, '').replace(/\s+/g, '').replace(/링크$/, '');
+}
+
+function findSheetFile_(folder, name) {
+  var it = folder.getFilesByName(name);
   while (it.hasNext()) {
     var f = it.next();
-    if (f.getMimeType() === MimeType.GOOGLE_SHEETS) return SpreadsheetApp.open(f).getSheets()[0];
+    if (f.getMimeType() === MimeType.GOOGLE_SHEETS) return f;
   }
-  var ss = SpreadsheetApp.create(CONFIG.SHEET_NAME);
-  DriveApp.getFileById(ss.getId()).moveTo(siteFolder);
-  return ss.getSheets()[0];
+  return null;
+}
+
+// 현장 시트([현장폴더]_광고비신청관리)의 신청내역 탭.
+// 없으면 공용템플릿을 복사해 만들고 설정 탭에 현장명·현장 코드를 채움(공용템플릿도 없으면 빈 시트)
+function getSheet_(site, info) {
+  var name = site.name + CONFIG.SHEET_SUFFIX;
+  var file = findSheetFile_(site.folder, name);
+  var created = false;
+  if (!file) {
+    var tpl = findSheetFile_(DriveApp.getFolderById(CONFIG.ROOT_FOLDER_ID), CONFIG.TEMPLATE_NAME);
+    if (tpl) {
+      file = tpl.makeCopy(name, site.folder);
+    } else {
+      file = DriveApp.getFileById(SpreadsheetApp.create(name).getId());
+      file.moveTo(site.folder);
+    }
+    created = true;
+  }
+  var ss = SpreadsheetApp.open(file);
+  prepareSettings_(ss, created ? { '현장명': info && info.projectName, '현장 코드': info && info.site } : {});
+  return ss.getSheetByName(CONFIG.APPLY_TAB) || ss.getSheets()[0];
+}
+
+// 설정 탭(I열 항목명 / J열 값): 주어진 값 채우기 + 비어 있는 "집계 시작월"을 이번 달 1일로
+// (엑셀 원본을 구글 시트로 변환하면 이 날짜 칸이 비어 월별 집계가 엉뚱한 연도로 나옴)
+function prepareSettings_(ss, values) {
+  var st = ss.getSheetByName(CONFIG.SETTINGS_TAB);
+  if (!st) return;
+  var last = Math.min(st.getLastRow(), 60);
+  if (last < 1) return;
+  var labels = st.getRange(1, 9, last, 2).getValues();
+  for (var r = 0; r < labels.length; r++) {
+    var label = String(labels[r][0]).trim();
+    var cell = st.getRange(r + 1, 10);
+    if (values[label]) cell.setValue(values[label]);
+    if (label === '집계 시작월' && labels[r][1] === '') {
+      var now = new Date();
+      cell.setValue(new Date(now.getFullYear(), now.getMonth(), 1)).setNumberFormat('yyyy-mm');
+    }
+  }
 }
 
 function ensureHeaders_(sheet) {
@@ -430,11 +481,16 @@ function authorize() {
   UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/about?fields=user', {
     headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
   });
-  var it = DriveApp.getFolderById(CONFIG.ROOT_FOLDER_ID).getFolders();
+  var root = DriveApp.getFolderById(CONFIG.ROOT_FOLDER_ID);
+  var tpl = findSheetFile_(root, CONFIG.TEMPLATE_NAME);
+  if (tpl) prepareSettings_(SpreadsheetApp.open(tpl), {});
+  Logger.log(tpl ? '공용템플릿 OK' : '공용템플릿 없음 — 새 현장 시트는 빈 시트로 만들어짐');
+  var it = root.getFolders();
   while (it.hasNext()) {
     var folder = it.next();
     getOrCreate_(folder, CONFIG.DOCS_FOLDER_NAME);
-    var cols = ensureHeaders_(getSheet_(folder)).length;
-    Logger.log(folder.getName() + ' OK — 시트 열 ' + cols + '개, 첨부서류 폴더 확인');
+    var sheet = getSheet_({ name: folder.getName(), folder: folder }, null);
+    var cols = ensureHeaders_(sheet).length;
+    Logger.log(folder.getName() + ' OK — ' + sheet.getParent().getName() + ' / ' + sheet.getName() + ' 탭, 열 ' + cols + '개, 첨부서류 폴더 확인');
   }
 }

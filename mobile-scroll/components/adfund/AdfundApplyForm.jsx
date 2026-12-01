@@ -147,6 +147,7 @@ export default function AdfundApplyForm({ site }) {
       }
       const body = {
         site: site.slug,
+        folder: site.driveFolder,
         bon: v.bon, team: v.team, who: v.who.trim(), staff: v.staff.trim(), tel: v.tel.trim(),
         medias: finalMedias, pkg: pk ? v.pkN.trim() : "", pkgMedias: pk ? splitList(v.pkM).join(", ") : "",
         amt, rate: site.rate,

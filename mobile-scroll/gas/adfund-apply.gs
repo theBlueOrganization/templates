@@ -1,8 +1,16 @@
 /**
  * 광고비 신청 접수 — Google Apps Script 웹앱
  *
- * 모든 현장이 웹앱 하나를 같이 씀. 신청 페이지(/adfund/[slug])가 보내는 site(slug)로
- * 아래 SITES에서 그 현장의 시트·첨부서류 폴더를 찾음.
+ * 모든 현장이 웹앱 하나를 같이 씀. 드라이브 구조:
+ *
+ *   광고비 신청 관리            ← ROOT_FOLDER_ID
+ *   ├─ 향남그로브스위첸          ← 현장 폴더 (신청 페이지 데이터의 driveFolder 와 이름이 같아야 함)
+ *   │  ├─ 광고비 신청 관리       ← 시트 (없으면 자동 생성)
+ *   │  └─ 첨부서류              ← (없으면 자동 생성) / 연도 / 월 / 접수번호_업체명
+ *   └─ 다른 현장 …
+ *
+ * 새 현장은 드라이브에 현장 폴더만 만들면 됨 — 이 스크립트는 고치지 않음.
+ * 현장 폴더는 스크립트가 만들지 않고, 미리 만들어진 것만 인정(아무 이름으로 폴더가 생기는 것 방지).
  *
  * 접수(action 없음)
  *  1) 접수번호 발급: YYYYMMDD-NNN (그날 순번, 동시 접수는 LockService로 직렬화)
@@ -20,20 +28,12 @@
  * 배포·현장 추가 방법: gas/README.md
  */
 
-// ─── 현장 등록 — 새 현장은 여기에 한 줄 추가 ───────────────────
-// key: 신청 페이지 slug (data/adfund/[slug].js 의 slug 와 같아야 함)
-// sheetId: 광고비 신청 관리 시트 (URL의 /d/ 뒤 문자열)
-// docsFolderId: [현장]_광고비 관리 > 첨부서류 폴더 (URL의 /folders/ 뒤 문자열)
-// sheetTab: 기록할 시트 탭 이름 (없으면 자동 생성)
-var SITES = {
-  'hyangnam-grove-switzen': {
-    sheetId: '14LeKjvB9NlbGscGdL_Si952zlSex3s0hZMsFcqabkvw',
-    docsFolderId: '1Pd-yBLJxZ1RA_09fsRXP3J8OAPFre69o',
-    sheetTab: '광고비신청',
-  },
-};
-
+// ─── 설정 ────────────────────────────────────────────────
 var CONFIG = {
+  // 최상위 "광고비 신청 관리" 폴더 (URL의 /folders/ 뒤 문자열)
+  ROOT_FOLDER_ID: '',
+  SHEET_NAME: '광고비 신청 관리',
+  DOCS_FOLDER_NAME: '첨부서류',
   MAX_FILE_BYTES: 10 * 1024 * 1024,
 };
 
@@ -73,21 +73,21 @@ function doPost(e) {
 function apply_(data) {
   var lock = LockService.getScriptLock();
   try {
-    var site = SITES[data && data.site];
-    if (!site) return json_({ ok: false, error: '등록되지 않은 현장이에요' });
+    var site = resolveSite_(data && data.folder);
+    if (!site) return json_({ ok: false, error: '드라이브에 현장 폴더가 없어요. 관리자에게 문의해 주세요' });
     var err = validate_(data);
     if (err) return json_({ ok: false, error: err });
 
     lock.waitLock(30000);
 
-    var sheet = getSheet_(site);
+    var sheet = getSheet_(site.folder);
     var headers = ensureHeaders_(sheet);
     var now = new Date();
     var receiptNo = nextReceiptNo_(sheet, headers, now);
     var company = safeName_(data.name);
 
     var folder = getOrCreate_(
-      getOrCreate_(getOrCreate_(DriveApp.getFolderById(site.docsFolderId), Utilities.formatDate(now, TZ, 'yyyy') + '년'),
+      getOrCreate_(getOrCreate_(getOrCreate_(site.folder, CONFIG.DOCS_FOLDER_NAME), Utilities.formatDate(now, TZ, 'yyyy') + '년'),
         Number(Utilities.formatDate(now, TZ, 'M')) + '월'),
       receiptNo + '_' + company);
 
@@ -141,10 +141,24 @@ function validate_(d) {
   return '';
 }
 
-function getSheet_(site) {
-  var tab = site.sheetTab || '광고비신청';
-  var ss = SpreadsheetApp.openById(site.sheetId);
-  return ss.getSheetByName(tab) || ss.insertSheet(tab);
+// 최상위 폴더 바로 아래의 현장 폴더(이미 있는 것만)
+function resolveSite_(name) {
+  name = String(name || '').trim();
+  if (!name || /[\/]/.test(name)) return null;
+  var it = DriveApp.getFolderById(CONFIG.ROOT_FOLDER_ID).getFoldersByName(name);
+  return it.hasNext() ? { name: name, folder: it.next() } : null;
+}
+
+// 현장 폴더 안 "광고비 신청 관리" 시트의 첫 번째 탭 (시트가 없으면 만들어서 폴더로 옮김)
+function getSheet_(siteFolder) {
+  var it = siteFolder.getFilesByName(CONFIG.SHEET_NAME);
+  while (it.hasNext()) {
+    var f = it.next();
+    if (f.getMimeType() === MimeType.GOOGLE_SHEETS) return SpreadsheetApp.open(f).getSheets()[0];
+  }
+  var ss = SpreadsheetApp.create(CONFIG.SHEET_NAME);
+  DriveApp.getFileById(ss.getId()).moveTo(siteFolder);
+  return ss.getSheets()[0];
 }
 
 function ensureHeaders_(sheet) {
@@ -207,7 +221,7 @@ var OCR_TYPES = { 'application/pdf': 1, 'image/jpeg': 1, 'image/png': 1, 'image/
 
 function ocr_(d) {
   try {
-    if (!d || !SITES[d.site]) return { ok: false, error: '등록되지 않은 현장이에요' };
+    if (!d || !resolveSite_(d.folder)) return { ok: false, error: '드라이브에 현장 폴더가 없어요' };
     if (!PARSERS[d.kind]) return { ok: false, error: '읽을 수 없는 서류예요' };
     if (!OCR_TYPES[d.type] || !d.data) return { ok: false, error: '이 형식은 자동으로 읽지 못해요. 직접 입력해 주세요' };
     if (d.data.length * 0.75 > CONFIG.MAX_FILE_BYTES) return { ok: false, error: '파일이 10MB를 넘어요' };
@@ -372,15 +386,16 @@ function parseQuote_(t) {
 var PARSERS = { quote: parseQuote_, biz: parseBiz_, bank: parseBank_ };
 
 // 권한 승인용 — 편집기에서 한 번 실행하면 드라이브·시트 권한 요청 창이 뜸
-// 등록된 모든 현장의 폴더·시트 접근도 함께 확인(실행 로그에 현장별 결과 출력)
+// 최상위 폴더 아래 모든 현장 폴더의 시트·첨부서류 폴더도 확인·준비(실행 로그에 현장별 결과)
 function authorize() {
   UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/about?fields=user', {
     headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
   });
-  Object.keys(SITES).forEach(function (slug) {
-    var site = SITES[slug];
-    var folder = DriveApp.getFolderById(site.docsFolderId).getName();
-    var sheet = ensureHeaders_(getSheet_(site)).length;
-    Logger.log(slug + ' OK — 첨부서류 폴더: ' + folder + ', 시트 열 ' + sheet + '개');
-  });
+  var it = DriveApp.getFolderById(CONFIG.ROOT_FOLDER_ID).getFolders();
+  while (it.hasNext()) {
+    var folder = it.next();
+    getOrCreate_(folder, CONFIG.DOCS_FOLDER_NAME);
+    var cols = ensureHeaders_(getSheet_(folder)).length;
+    Logger.log(folder.getName() + ' OK — 시트 열 ' + cols + '개, 첨부서류 폴더 확인');
+  }
 }

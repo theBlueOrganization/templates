@@ -2,6 +2,7 @@
 const hyangnamGroveSwitzen = {
   slug: "hyangnam-grove-switzen",
   projectName: "향남역 그로브 스위첸",
+  driveFolder: "향남그로브스위첸",
   rate: 0.5,
   vatIncluded: false,
   autoFill: "google",

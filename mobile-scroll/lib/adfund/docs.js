@@ -78,7 +78,7 @@ export async function readDoc({ engine, site, kind, file }) {
     res = await fetch(site.gasUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "ocr", site: site.slug, kind, ...payload }),
+      body: JSON.stringify({ action: "ocr", folder: site.driveFolder, kind, ...payload }),
     });
   }
   const out = await res.json().catch(() => ({}));

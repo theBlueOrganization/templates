@@ -62,6 +62,22 @@
 
 **상담 접수 데이터 흐름**: `ContactForm` 제출 → `/api/sms` → ① `adminPhones`로 SMS(또는 카카오) 발송 ② 구글시트에 행 추가. 시트 컬럼 순서: `신청시간, 현장명, 이름, 연락처, 방문예약일, 방문예약시간, 사은품등록, 개인정보동의, 유입매체, 접수오피스`(10번째, `offices` 없는 현장은 빈 값). 전체 현장 시트를 한 곳에 모으는 "통합DB" 탭은 스프레드시트에 바인딩된 Apps Script(`mergeAllSheets`, 확장 프로그램 > Apps Script)가 담당 — 시트 컬럼 개수를 바꾸면 이 스크립트의 하드코딩된 컬럼 수(A~J = 10)도 같이 맞춰야 함.
 
+## 광고비 신청 페이지 (`/adfund/[slug]`) — 분양 랜딩과 별개
+
+공식광고사가 광고비 지원을 신청하는 폼(신청자 조직·업체 담당자·견적서/사업자등록증/통장사본 첨부·매체·금액·업체 계좌). 현장별 차이는 데이터 파일에만 둠.
+
+- **페이지**: `app/adfund/[slug]/page.jsx` → `components/adfund/AdfundApplyForm.jsx`(폼), `AdfundDropBox.jsx`(첨부칸). 공용 헬퍼 `lib/adfund/format.js`(포맷·조사), `lib/adfund/docs.js`(서류 인코딩·자동 판독 호출·판독값→칸 변환)
+- **데이터**: `data/adfund/[slug].js` + `data/adfund/index.js`(등록부, 필드 설명, 공용 `ADFUND_GAS_URL`)
+- **접수·저장·판독**: `gas/adfund-apply.gs`(Apps Script 웹앱, 모든 현장 공용 — 상단 `SITES`에 현장별 시트·첨부서류 폴더). 배포·운영은 `gas/README.md`
+- **자동 입력 엔진**(`autoFill`): `"google"`(기본, Apps Script의 구글 드라이브 OCR, 무료) | `"claude"`(`app/api/adfund-ocr`, `ANTHROPIC_API_KEY`, 유료) | `false`
+- 서류 판독 규칙(`parseBiz_`/`parseBank_`/`parseQuote_`)을 고치면 Apps Script를 새 버전으로 다시 배포해야 반영됨
+
+**새 현장 추가**
+1. 드라이브에 `[현장명]_광고비 관리` 폴더 + 시트 + `첨부서류` 폴더 생성
+2. `gas/adfund-apply.gs`의 `SITES`에 `slug: { sheetId, docsFolderId, sheetTab }` 추가 → Apps Script에 붙여넣고 **배포 관리 > 새 버전**(URL 유지)
+3. `data/adfund/hyangnam-grove-switzen.js`를 복사해 `data/adfund/[slug].js` 작성(slug는 2와 같게) → `data/adfund/index.js`의 `adfundSites`에 추가
+4. push → `https://www.addupapt.kr/adfund/[slug]`
+
 ## 새 필드/기능을 추가할 때 (템플릿 진화 작업 — 판단 필요, 신중히)
 
 - 기존 현장들에 영향 없는지 항상 확인 (`data/sites/*.js` 전체 grep해서 해당 필드 optional 처리했는지 체크)

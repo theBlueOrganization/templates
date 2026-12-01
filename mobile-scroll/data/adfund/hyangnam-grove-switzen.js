@@ -1,20 +1,10 @@
-/**
- * 광고비 신청 페이지 현장 설정 — /adfund/[slug]
- *
- * gasUrl: gas/adfund-apply.gs 를 웹앱으로 배포한 URL (…/exec).
- *         접수번호 발급·드라이브 폴더 생성·서류 저장·시트 기록을 모두 이 웹앱이 처리함.
- */
+/** 향남역 그로브 스위첸 — 광고비 신청 (/adfund/hyangnam-grove-switzen). 필드 설명: ./index.js */
 const hyangnamGroveSwitzen = {
   slug: "hyangnam-grove-switzen",
   projectName: "향남역 그로브 스위첸",
-  gasUrl: "",
-  // 서류 올리면 업체명·대표자·사업자번호·금액·계좌를 자동으로 채움(/api/adfund-ocr, ANTHROPIC_API_KEY 필요)
-  autoFill: true,
-  // 지원 비율 (신청 금액 대비)
   rate: 0.5,
-  // 신청 금액 기준 — false면 "VAT 별도"
   vatIncluded: false,
-  // 본부 → 팀
+  autoFill: "google",
   org: {
     "1총괄 2본부": ["1팀", "2팀"],
     "1총괄 6본부": ["1팀", "2팀", "미기재"],

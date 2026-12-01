@@ -1,29 +1,39 @@
 /**
  * 광고비 신청 접수 — Google Apps Script 웹앱
  *
- * 신청 페이지(app/adfund/[slug])가 이 웹앱으로 바로 POST 합니다.
+ * 모든 현장이 웹앱 하나를 같이 씀. 신청 페이지(/adfund/[slug])가 보내는 site(slug)로
+ * 아래 SITES에서 그 현장의 시트·첨부서류 폴더를 찾음.
+ *
+ * 접수(action 없음)
  *  1) 접수번호 발급: YYYYMMDD-NNN (그날 순번, 동시 접수는 LockService로 직렬화)
  *  2) 첨부서류/연도/월/접수번호_업체명 폴더 자동 생성
  *  3) 견적서·사업자등록증·통장사본을 "접수번호_서류명.확장자"로 저장
  *  4) 광고비 신청 시트에 한 줄 기록(파일·폴더 링크 포함)
+ * 자동 판독(action: "ocr")
+ *  서류를 구글 드라이브 OCR로 읽어 업체명·대표자·사업자번호·금액·계좌를 돌려줌(무료)
  *
  * 왜 Next.js API(서비스 계정)가 아니라 Apps Script인가:
  *  - 서비스 계정은 개인 드라이브(공유 드라이브 아님)에 파일을 올릴 저장 용량이 없음
  *  - Vercel 함수 요청 본문 4.5MB 제한 → 서류 3개 업로드에 부족
  *  Apps Script는 배포한 계정 권한으로 실행되어 그 계정 드라이브에 저장되고 본문 50MB까지 받음.
  *
- * 배포: 확장 프로그램 > Apps Script 에 붙여넣기 → 배포 > 새 배포 > 웹 앱
- *       실행: 나 / 액세스 권한: 모든 사용자 → 웹앱 URL을 data/adfund/[slug].js 의 gasUrl 에 입력
- *       코드 수정 후에는 배포 관리 > 편집 > 새 버전 으로 같은 URL 유지
+ * 배포·현장 추가 방법: gas/README.md
  */
 
-// ─── 현장 설정 ─────────────────────────────────────────────
+// ─── 현장 등록 — 새 현장은 여기에 한 줄 추가 ───────────────────
+// key: 신청 페이지 slug (data/adfund/[slug].js 의 slug 와 같아야 함)
+// sheetId: 광고비 신청 관리 시트 (URL의 /d/ 뒤 문자열)
+// docsFolderId: [현장]_광고비 관리 > 첨부서류 폴더 (URL의 /folders/ 뒤 문자열)
+// sheetTab: 기록할 시트 탭 이름 (없으면 자동 생성)
+var SITES = {
+  'hyangnam-grove-switzen': {
+    sheetId: '14LeKjvB9NlbGscGdL_Si952zlSex3s0hZMsFcqabkvw',
+    docsFolderId: '1Pd-yBLJxZ1RA_09fsRXP3J8OAPFre69o',
+    sheetTab: '광고비신청',
+  },
+};
+
 var CONFIG = {
-  // 광고비 신청 관리 시트 (URL의 /d/ 뒤 문자열)
-  SHEET_ID: '14LeKjvB9NlbGscGdL_Si952zlSex3s0hZMsFcqabkvw',
-  SHEET_TAB: '광고비신청',
-  // 향남그로브스위첸_광고비 관리 > 첨부서류 폴더
-  DOCS_FOLDER_ID: '1Pd-yBLJxZ1RA_09fsRXP3J8OAPFre69o',
   MAX_FILE_BYTES: 10 * 1024 * 1024,
 };
 
@@ -49,22 +59,35 @@ function doGet() {
 }
 
 function doPost(e) {
+  var data;
+  try {
+    data = JSON.parse(e.postData.contents);
+  } catch (ex) {
+    return json_({ ok: false, error: '잘못된 요청이에요' });
+  }
+  // 서류를 올리는 즉시 호출되는 자동 판독(구글 드라이브 OCR) — 접수와 별개, 잠금 불필요
+  if (data && data.action === 'ocr') return json_(ocr_(data));
+  return apply_(data);
+}
+
+function apply_(data) {
   var lock = LockService.getScriptLock();
   try {
-    var data = JSON.parse(e.postData.contents);
+    var site = SITES[data && data.site];
+    if (!site) return json_({ ok: false, error: '등록되지 않은 현장이에요' });
     var err = validate_(data);
     if (err) return json_({ ok: false, error: err });
 
     lock.waitLock(30000);
 
-    var sheet = getSheet_();
+    var sheet = getSheet_(site);
     var headers = ensureHeaders_(sheet);
     var now = new Date();
     var receiptNo = nextReceiptNo_(sheet, headers, now);
     var company = safeName_(data.name);
 
     var folder = getOrCreate_(
-      getOrCreate_(getOrCreate_(DriveApp.getFolderById(CONFIG.DOCS_FOLDER_ID), Utilities.formatDate(now, TZ, 'yyyy') + '년'),
+      getOrCreate_(getOrCreate_(DriveApp.getFolderById(site.docsFolderId), Utilities.formatDate(now, TZ, 'yyyy') + '년'),
         Number(Utilities.formatDate(now, TZ, 'M')) + '월'),
       receiptNo + '_' + company);
 
@@ -118,9 +141,10 @@ function validate_(d) {
   return '';
 }
 
-function getSheet_() {
-  var ss = SpreadsheetApp.openById(CONFIG.SHEET_ID);
-  return ss.getSheetByName(CONFIG.SHEET_TAB) || ss.insertSheet(CONFIG.SHEET_TAB);
+function getSheet_(site) {
+  var tab = site.sheetTab || '광고비신청';
+  var ss = SpreadsheetApp.openById(site.sheetId);
+  return ss.getSheetByName(tab) || ss.insertSheet(tab);
 }
 
 function ensureHeaders_(sheet) {
@@ -175,8 +199,188 @@ function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
+// ─── 서류 자동 판독 (구글 드라이브 OCR, 무료) ─────────────────
+// 파일을 구글 문서로 변환(ocrLanguage=ko)해 글자를 뽑은 뒤, 항목 이름 주변의 값을 규칙으로 찾음.
+// 임시 문서는 읽자마자 휴지통으로. 결과 형식은 신청 페이지가 그대로 칸에 채움.
+
+var OCR_TYPES = { 'application/pdf': 1, 'image/jpeg': 1, 'image/png': 1, 'image/gif': 1, 'image/webp': 1 };
+
+function ocr_(d) {
+  try {
+    if (!d || !SITES[d.site]) return { ok: false, error: '등록되지 않은 현장이에요' };
+    if (!PARSERS[d.kind]) return { ok: false, error: '읽을 수 없는 서류예요' };
+    if (!OCR_TYPES[d.type] || !d.data) return { ok: false, error: '이 형식은 자동으로 읽지 못해요. 직접 입력해 주세요' };
+    if (d.data.length * 0.75 > CONFIG.MAX_FILE_BYTES) return { ok: false, error: '파일이 10MB를 넘어요' };
+    var text = ocrText_(Utilities.newBlob(Utilities.base64Decode(d.data), d.type, 'ocr'));
+    return { ok: true, kind: d.kind, fields: PARSERS[d.kind](text) };
+  } catch (ex) {
+    return { ok: false, error: '서류를 읽지 못했어요. 직접 입력해 주세요' };
+  }
+}
+
+// Drive REST v3 multipart 업로드 → 구글 문서로 변환(OCR) → 텍스트 내보내기 → 임시 파일 삭제
+function ocrText_(blob) {
+  var token = ScriptApp.getOAuthToken();
+  var boundary = 'adfund' + Utilities.getUuid();
+  var meta = JSON.stringify({ name: 'adfund-ocr-tmp', mimeType: 'application/vnd.google-apps.document' });
+  var payload = Utilities.newBlob(
+    '--' + boundary + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + meta +
+    '\r\n--' + boundary + '\r\nContent-Type: ' + blob.getContentType() + '\r\n\r\n').getBytes()
+    .concat(blob.getBytes())
+    .concat(Utilities.newBlob('\r\n--' + boundary + '--').getBytes());
+  var res = UrlFetchApp.fetch(
+    'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&ocrLanguage=ko&supportsAllDrives=true&fields=id', {
+      method: 'post',
+      contentType: 'multipart/related; boundary=' + boundary,
+      payload: payload,
+      headers: { Authorization: 'Bearer ' + token },
+      muteHttpExceptions: true,
+    });
+  if (res.getResponseCode() >= 300) throw new Error('OCR 업로드 실패 ' + res.getResponseCode());
+  var id = JSON.parse(res.getContentText()).id;
+  try {
+    var out = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '/export?mimeType=text/plain', {
+      headers: { Authorization: 'Bearer ' + token },
+      muteHttpExceptions: true,
+    });
+    if (out.getResponseCode() >= 300) throw new Error('OCR 내보내기 실패 ' + out.getResponseCode());
+    return out.getContentText('UTF-8');
+  } finally {
+    try { DriveApp.getFileById(id).setTrashed(true); } catch (ignore) {}
+  }
+}
+
+// ─── 항목 추출 규칙 ───
+// 값이 항목명과 같은 줄에 있거나 다음 줄에 있는 경우 모두 처리
+
+function lines_(t) {
+  return String(t || '').replace(/﻿/g, '').split(/\r?\n/)
+    .map(function (l) { return l.replace(/[ \t 　]+/g, ' ').trim(); })
+    .filter(function (l) { return l; });
+}
+
+// 항목명(정규식, 글자 사이 공백 허용) 뒤의 값. 같은 줄이 비면 다음 줄
+function after_(ls, labelRe, stopRe) {
+  for (var i = 0; i < ls.length; i++) {
+    var m = ls[i].match(labelRe);
+    if (!m) continue;
+    var rest = ls[i].slice(m.index + m[0].length).replace(/^[\s:：)\]]+/, '');
+    if (stopRe) rest = rest.split(stopRe)[0];
+    rest = rest.trim();
+    if (!rest && i + 1 < ls.length && !stopRe.test(ls[i + 1])) rest = ls[i + 1].split(stopRe)[0].trim();
+    if (rest) return rest;
+  }
+  return '';
+}
+
+function sp_(word) {
+  return word.split('').join('\\s*');
+}
+
+function num_(s) {
+  var n = Number(String(s || '').replace(/[^\d]/g, ''));
+  return isFinite(n) ? n : 0;
+}
+
+function cleanName_(s) {
+  return String(s || '').replace(/^[:：\s]+/, '').replace(/\s{2,}.*/, '').replace(/[|]/g, '').trim().slice(0, 40);
+}
+
+var BIZ_STOP = new RegExp('(' + ['대표자', '성명', '생년월일', '법인등록번호', '개업연월일', '사업장', '본점', '등록번호'].map(sp_).join('|') + ')');
+
+function parseBiz_(t) {
+  var ls = lines_(t);
+  var all = ls.join('\n');
+  var bm = all.match(/(\d{3})\s*[-–]\s*(\d{2})\s*[-–]\s*(\d{5})/);
+  var company = cleanName_(after_(ls, new RegExp('(' + sp_('법인명') + '(\\s*\\(\\s*단체명\\s*\\))?|' + sp_('상호') + ')'), BIZ_STOP));
+  var ceo = after_(ls, new RegExp('(' + sp_('대표자') + '|' + sp_('성명') + ')'), BIZ_STOP);
+  ceo = (ceo.match(/[가-힣]{2,5}(\s?외\s?\d+\s?명)?|[A-Za-z][A-Za-z ]{1,30}/) || [''])[0].trim();
+  return { company_name: company, ceo: ceo, biz_no: bm ? bm[1] + bm[2] + bm[3] : '' };
+}
+
+// 긴 이름 먼저 — "KEB하나"가 "하나"보다 먼저 잡히도록
+var BANKS = [
+  ['카카오뱅크', '카카오뱅크'], ['케이뱅크', '케이뱅크'], ['토스뱅크', '토스뱅크'], ['새마을금고', '새마을금고'],
+  ['우체국', '우체국'], ['SC제일', 'SC제일은행'], ['제일은행', 'SC제일은행'], ['KEB하나', '하나은행'], ['하나은행', '하나은행'],
+  ['KB국민', '국민은행'], ['국민은행', '국민은행'], ['NH농협', '농협은행'], ['농협', '농협은행'], ['IBK기업', '기업은행'],
+  ['기업은행', '기업은행'], ['신한', '신한은행'], ['우리은행', '우리은행'], ['씨티', '씨티은행'], ['수협', '수협은행'],
+  ['신협', '신협'], ['부산은행', '부산은행'], ['경남은행', '경남은행'], ['대구은행', '대구은행'], ['iM뱅크', 'iM뱅크'],
+  ['광주은행', '광주은행'], ['전북은행', '전북은행'], ['제주은행', '제주은행'], ['산업은행', '산업은행'],
+  ['Woori', '우리은행'], ['WOORI', '우리은행'], ['KB', '국민은행'], ['IBK', '기업은행'], ['하나', '하나은행'], ['우리', '우리은행'],
+];
+
+var BANK_STOP = new RegExp('(' + ['계좌번호', '계좌', '은행', '발급', '신규', '개설', '통장', '고객', '번호'].map(sp_).join('|') + ')');
+
+function parseBank_(t) {
+  var ls = lines_(t);
+  var all = ls.join('\n');
+  var bank = '';
+  for (var i = 0; i < BANKS.length && !bank; i++) if (all.indexOf(BANKS[i][0]) >= 0) bank = BANKS[i][1];
+
+  // 계좌번호: '계좌' 들어간 줄(또는 다음 줄)의 번호 우선, 없으면 문서 전체에서 10~14자리 번호
+  var acctRe = /\d{2,6}(?:\s*-\s*\d{1,7}){1,4}|\d{10,14}/g;
+  var okAcct = function (s) {
+    var d = s.replace(/\D/g, '');
+    return d.length >= 10 && d.length <= 16 && !/^01[016789]/.test(d) && !/^(19|20)\d{6}$/.test(d);
+  };
+  var acct = '';
+  for (var j = 0; j < ls.length && !acct; j++) {
+    if (!/계\s*좌|Account|No\./i.test(ls[j])) continue;
+    [ls[j], ls[j + 1] || ''].forEach(function (l) {
+      (l.match(acctRe) || []).forEach(function (c) { if (!acct && okAcct(c)) acct = c; });
+    });
+  }
+  if (!acct) (all.match(acctRe) || []).forEach(function (c) { if (!acct && okAcct(c)) acct = c; });
+
+  var holder = cleanName_(after_(ls, new RegExp('(' + sp_('예금주') + '|' + sp_('고객명') + '|' + sp_('성명') + '|' + sp_('명의') + ')'), BANK_STOP));
+  holder = holder.replace(/\s*(님|귀하)$/, '');
+  return { bank_name: bank, account_holder: holder, account_number: acct.replace(/\s+/g, '') };
+}
+
+// 금액: 항목명 뒤 20자 안(줄바꿈 포함)의 첫 4자리 이상 숫자
+function amountAfter_(all, words) {
+  var re = new RegExp('(' + words.map(sp_).join('|') + ')[^\\d+]{0,20}?([\\d][\\d,\\.]{3,})', 'g');
+  var m, best = 0;
+  while ((m = re.exec(all))) {
+    var n = num_(m[2].replace(/\.\d{1,2}$/, ''));
+    if (n >= 1000) { best = n; break; }
+  }
+  return best;
+}
+
+function parseQuote_(t) {
+  var ls = lines_(t);
+  var all = ls.join('\n');
+  var supply = amountAfter_(all, ['공급가액', '공급가', '공급금액']);
+  var vat = amountAfter_(all, ['부가가치세', '부가세', '세액', 'VAT']);
+  var total = amountAfter_(all, ['합계금액', '총합계', '총금액', '견적금액', '총액', '합계']);
+  if (!total) {
+    var won = all.match(/[₩￦]\s*([\d,]{4,})/);
+    if (won) total = num_(won[1]);
+  }
+  if (!supply && total && vat && vat < total) supply = total - vat;
+  // "부가세 별도" 견적서의 합계는 공급가
+  if (!supply && total && /(부가세|VAT|부가가치세)\s*(별도|미포함)/i.test(all)) supply = total;
+  // 공급자 상호: '공급자' 표 안의 상호를 우선
+  var vendor = '';
+  var si = ls.findIndex(function (l) { return /공\s*급\s*자(?!\s*받)/.test(l) && !/받\s*는/.test(l); });
+  if (si >= 0) vendor = cleanName_(after_(ls.slice(si), new RegExp('(' + sp_('상호') + '|' + sp_('회사명') + '|' + sp_('업체명') + ')'), BIZ_STOP));
+  if (!vendor) vendor = cleanName_(after_(ls, new RegExp('(' + sp_('상호') + '|' + sp_('회사명') + ')'), BIZ_STOP));
+  return { vendor_name: vendor, supply_amount: supply, total_amount: total };
+}
+
+var PARSERS = { quote: parseQuote_, biz: parseBiz_, bank: parseBank_ };
+
 // 권한 승인용 — 편집기에서 한 번 실행하면 드라이브·시트 권한 요청 창이 뜸
+// 등록된 모든 현장의 폴더·시트 접근도 함께 확인(실행 로그에 현장별 결과 출력)
 function authorize() {
-  DriveApp.getFolderById(CONFIG.DOCS_FOLDER_ID).getName();
-  ensureHeaders_(getSheet_());
+  UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/about?fields=user', {
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+  });
+  Object.keys(SITES).forEach(function (slug) {
+    var site = SITES[slug];
+    var folder = DriveApp.getFolderById(site.docsFolderId).getName();
+    var sheet = ensureHeaders_(getSheet_(site)).length;
+    Logger.log(slug + ' OK — 첨부서류 폴더: ' + folder + ', 시트 열 ' + sheet + '개');
+  });
 }

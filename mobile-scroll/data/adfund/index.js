@@ -1,12 +1,29 @@
 /**
- * 광고비 신청 페이지 현장 등록부 — 분양 랜딩(siteRegistry.js)과는 별개.
- * 새 현장: data/adfund/[slug].js 만들고 아래 배열에 추가.
+ * 광고비 신청 페이지 현장 등록부 — /adfund/[slug]
+ * 분양 랜딩(siteRegistry.js)과는 별개. 새 현장 추가: CLAUDE.md "광고비 신청 페이지" 참고.
+ *
+ * 현장 파일 필드 (data/adfund/[slug].js)
+ *  slug         URL 경로이자 Apps Script SITES 의 키 — 둘이 반드시 같아야 함
+ *  projectName  화면에 표시되는 현장명
+ *  rate         지원 비율 (0.5 = 신청 금액의 50%)
+ *  vatIncluded  신청 금액 기준 — false면 "VAT 별도"(견적서 공급가액으로 자동 입력)
+ *  org          { 본부: [팀, ...] } — 신청자 조직 선택지
+ *  media        매체 선택 칩 목록 (패키지 칩은 자동으로 붙음)
+ *  autoFill     서류 자동 입력 엔진 — "google"(기본, 무료) | "claude"(유료) | false(끔)
+ *  gasUrl       (선택) 이 현장만 다른 Apps Script 웹앱을 쓸 때. 없으면 ADFUND_GAS_URL
  */
 import hyangnamGroveSwitzen from "./hyangnam-grove-switzen";
 
+// 광고비 신청 접수 웹앱(mobile-scroll/gas/adfund-apply.gs) — 모든 현장 공용, 배포 URL(…/exec)
+export const ADFUND_GAS_URL = "";
+
 const adfundSites = [hyangnamGroveSwitzen];
 
-export const getAdfundSite = (slug) => adfundSites.find((s) => s.slug === slug) ?? null;
+export const getAdfundSite = (slug) => {
+  const site = adfundSites.find((s) => s.slug === slug);
+  return site ? { ...site, gasUrl: site.gasUrl || ADFUND_GAS_URL } : null;
+};
+
 export const getAdfundSlugs = () => adfundSites.map((s) => s.slug);
 
 export default adfundSites;

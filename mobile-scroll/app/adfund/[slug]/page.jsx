@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getAdfundSite, getAdfundSlugs } from "../../../data/adfund";
-import AdfundApplyForm from "./AdfundApplyForm";
+import AdfundApplyForm from "../../../components/adfund/AdfundApplyForm";
 
 export const dynamicParams = false;
 

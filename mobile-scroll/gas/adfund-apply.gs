@@ -31,7 +31,8 @@
 // ─── 설정 ────────────────────────────────────────────────
 var CONFIG = {
   // 최상위 "광고비 신청 관리" 폴더 (URL의 /folders/ 뒤 문자열)
-  ROOT_FOLDER_ID: '',
+  // 테스트: sungmiblue 드라이브. 은지 선임님 공용 폴더가 오면 그 ID로 교체
+  ROOT_FOLDER_ID: '1SrIlscmyE9nx7RR0KR1-DuDfDZB-kqNU',
   SHEET_NAME: '광고비 신청 관리',
   DOCS_FOLDER_NAME: '첨부서류',
   MAX_FILE_BYTES: 10 * 1024 * 1024,

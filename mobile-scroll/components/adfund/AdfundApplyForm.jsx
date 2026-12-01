@@ -43,7 +43,6 @@ export default function AdfundApplyForm({ site }) {
       setDone({ receiptNo: `${ymd}-000`, name: "미리보기" });
     }
   }, []);
-  const [copied, setCopied] = useState(false);
   const [ocrSt, setOcrSt] = useState({}); // 파일칸별 판독 상태
   const [autoKeys, setAutoKeys] = useState([]); // 자동으로 채워진 칸
   const touched = useRef(new Set()); // 사람이 직접 고친 칸 — 자동 입력이 덮어쓰지 않음
@@ -226,46 +225,26 @@ export default function AdfundApplyForm({ site }) {
         <div className={`${s.card} ${s.form} ${s.done}`}>
           <div className={s.big}>✓</div>
           <h2 className={s.q} style={{ marginTop: 10 }}>신청 완료</h2>
-          <p className={s.sub}>관리자 화면에 바로 올라가요</p>
-          {site.contactTel ? (
-            // 문의처가 있는 현장: 전화 문의만 안내(접수번호는 시트·서류 폴더에만 기록)
-            <div className={s.doneBox}>
-              <b>문의처</b>
-              <div className={s.siteinfo} style={{ margin: "2px 0 8px" }}>
-                서류 3개(견적서 · 사업자등록증 · 통장사본) 제출 완료.
-                <br />
-                문의 사항은 아래 번호로 연락 주세요.
-              </div>
-              <a className={s.receipt} href={`tel:${digits(site.contactTel)}`}>
-                {site.contactTel}
-              </a>
-              <div className={s.dropAct} style={{ marginTop: 10 }}>
+          <div className={s.doneBox}>
+            <b>접수번호</b>
+            <div className={s.receipt}>{done.receiptNo}</div>
+            <div className={s.siteinfo}>
+              서류 3개(견적서 · 사업자등록증 · 통장사본) 제출 완료.
+              <br />
+              문의 시 접수번호를 공유해 주시면 빠른 응대가 가능합니다.
+            </div>
+            {site.contactTel && (
+              <div className={s.contact}>
+                <span>문의처</span>
+                <a className={s.contactTel} href={`tel:${digits(site.contactTel)}`}>
+                  {site.contactTel}
+                </a>
                 <a className={`${s.btn} ${s.dark}`} href={`tel:${digits(site.contactTel)}`}>
                   전화 문의
                 </a>
               </div>
-            </div>
-          ) : (
-            <div className={s.doneBox}>
-              <b>접수번호</b>
-              <div className={s.siteinfo} style={{ margin: "2px 0 8px" }}>
-                서류 3개(견적서 · 사업자등록증 · 통장사본) 제출 완료. 문의 시 접수번호를 함께 전달해 주시면 보다 빠른 응대가 가능합니다.
-              </div>
-              <div className={s.receipt}>{done.receiptNo}</div>
-              <div className={s.dropAct} style={{ marginTop: 10 }}>
-                <button
-                  type="button"
-                  className={`${s.btn} ${s.dark}`}
-                  onClick={() => {
-                    const t = `${done.name} 광고비 신청 접수번호 ${done.receiptNo}`;
-                    navigator.clipboard?.writeText(t).then(() => setCopied(true), () => setCopied(false));
-                  }}
-                >
-                  {copied ? "복사했어요" : "접수번호 복사"}
-                </button>
-              </div>
-            </div>
-          )}
+            )}
+          </div>
           <button type="button" className={s.btn} onClick={() => location.reload()}>
             하나 더 신청하기
           </button>

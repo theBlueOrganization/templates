@@ -353,6 +353,31 @@
   justify-content: center;
 }
 
+/* 완료 화면 문의처 */
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e3e6eb;
+}
+
+.contact span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.contactTel {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1d2330;
+  text-decoration: none;
+}
+
 .receipt {
   display: block;
   font-size: 22px;

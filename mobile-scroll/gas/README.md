@@ -57,3 +57,9 @@
 | 견적서 | 양식이 제각각이라 금액·업체명을 못 찾거나 틀릴 수 있음 |
 
 못 읽은 칸은 신청자가 직접 입력하고, 자동으로 채워진 칸도 신청 전에 고칠 수 있습니다. 더 높은 정확도가 필요하면 현장 데이터에서 `autoFill: "claude"`로 바꿉니다(유료, `ANTHROPIC_API_KEY` 필요, `app/api/adfund-ocr`).
+
+### 판독 규칙을 고칠 때
+
+자동 입력이 특정 서류에서 틀리면, 그 서류를 `{"action":"ocr","folder":"현장 폴더","kind":"biz|bank|quote","type":"image/jpeg","data":"<base64>","debug":true}`로 보내 OCR 원문(`text`)을 확인한 뒤 `parseBiz_`/`parseBank_`/`parseQuote_`를 고칩니다. 신청 페이지는 `debug`를 보내지 않습니다. 실제 서류의 원문·이름은 코드나 PR에 남기지 않습니다.
+
+- 인터넷뱅킹 등에서 만든 PDF 중에는 글꼴 정보가 깨져 OCR 원문이 깨진 글자로 나오는 것이 있습니다(규칙으로 해결 불가 — 은행·예금주는 직접 입력).

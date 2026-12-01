@@ -160,6 +160,17 @@
   word-break: break-all;
 }
 
+.ocrSt {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1d5fd6;
+  margin: -4px 0 8px;
+}
+
+.ocrSt.ocrErr {
+  color: #c2410c;
+}
+
 .dropAct {
   display: flex;
   gap: 6px;

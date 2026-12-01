@@ -46,7 +46,53 @@ const readBase64 = (file) =>
     r.readAsDataURL(file);
   });
 
-function DropBox({ id, file, error, onFile }) {
+// ─── 서류 자동 판독(/api/adfund-ocr) ─────────────────────────
+const OCR_PDF_MAX = 3_000_000; // 원본 바이트 — base64로 4MB 남짓, Vercel 본문 한도 안
+const OCR_IMG_EDGE = 2000;
+
+// 사진은 긴 변 2000px JPEG로 줄여서 보냄(휴대폰 사진 10MB도 수백 KB로)
+const shrinkImage = (file) =>
+  new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, OCR_IMG_EDGE / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k);
+      c.height = Math.round(img.height * k);
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve({ type: "image/jpeg", data: c.toDataURL("image/jpeg", 0.85).split(",")[1] });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("이 형식의 사진은 자동으로 읽지 못해요. 직접 입력해 주세요"));
+    };
+    img.src = url;
+  });
+
+async function readDoc(kind, file) {
+  let payload;
+  if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) {
+    if (file.size > OCR_PDF_MAX) throw new Error("파일이 커서 자동으로 읽지 못했어요. 직접 입력해 주세요");
+    payload = { type: "application/pdf", data: await readBase64(file) };
+  } else {
+    payload = await shrinkImage(file);
+  }
+  const res = await fetch("/api/adfund-ocr", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kind, ...payload }),
+  });
+  const out = await res.json().catch(() => ({}));
+  if (!out.ok) throw new Error(out.error || "서류를 읽지 못했어요. 직접 입력해 주세요");
+  return out.fields;
+}
+
+function DropBox({ id, file, error, onFile, status }) {
   const input = useRef(null);
   const [over, setOver] = useState(false);
   const pick = (f) => f && onFile(f);
@@ -78,6 +124,7 @@ function DropBox({ id, file, error, onFile }) {
       {file ? (
         <>
           <p className={s.dropName}>📄 {file.name}</p>
+          {status && <p className={`${s.ocrSt} ${status.err ? s.ocrErr : ""}`}>{status.text}</p>}
           <div className={s.dropAct}>
             <button type="button" className={`${s.btn} ${s.sm}`} onClick={() => input.current?.click()}>
               다른 파일로 바꾸기
@@ -95,8 +142,8 @@ function DropBox({ id, file, error, onFile }) {
 }
 
 export default function AdfundApplyForm({ site }) {
-  // 참고 페이지와 같은 "자동 입력" 표시(태그·파란 칸·안내 문구). 실제 서류 판독은 아직 없음 — 직접 입력도 그대로 가능
-  const ocr = site.autoFillUi !== false;
+  // 서류를 올리면 /api/adfund-ocr로 읽어서 빈 칸을 채움(직접 고친 칸은 덮어쓰지 않음). false면 직접 입력만
+  const ocr = site.autoFill !== false;
   const autoPh = ocr ? "서류 올리면 자동 입력" : "";
   const vatLabel = site.vatIncluded === false ? "VAT 별도" : "VAT 포함";
 
@@ -112,8 +159,57 @@ export default function AdfundApplyForm({ site }) {
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [ocrSt, setOcrSt] = useState({}); // 파일칸별 판독 상태
+  const [autoKeys, setAutoKeys] = useState([]); // 자동으로 채워진 칸
+  const touched = useRef(new Set()); // 사람이 직접 고친 칸 — 자동 입력이 덮어쓰지 않음
+  const ocrSeq = useRef({}); // 파일을 연달아 바꿨을 때 늦게 온 이전 결과 무시
+  const nameFromBiz = useRef(false); // 업체명은 사업자등록증 판독값을 견적서보다 우선
 
-  const set = (k, val) => setV((p) => ({ ...p, [k]: val }));
+  const set = (k, val) => {
+    touched.current.add(k);
+    setAutoKeys((p) => p.filter((x) => x !== k));
+    setV((p) => ({ ...p, [k]: val }));
+  };
+
+  const applyAuto = (vals) => {
+    const keys = Object.keys(vals).filter((k) => vals[k] && !touched.current.has(k));
+    if (!keys.length) return 0;
+    setV((p) => ({ ...p, ...Object.fromEntries(keys.map((k) => [k, vals[k]])) }));
+    setAutoKeys((p) => [...new Set([...p, ...keys])]);
+    return keys.length;
+  };
+
+  const toFields = (k, f) => {
+    if (k === "fQ") {
+      const sup = f.supply_amount || (f.total_amount ? Math.round(f.total_amount / 1.1) : 0);
+      const amount = site.vatIncluded === false ? sup : f.total_amount || Math.round(sup * 1.1);
+      return { amt: amount ? fmtNum(String(amount)) : "", name: f.vendor_name?.trim() };
+    }
+    if (k === "fBiz") return { name: f.company_name?.trim(), ceo: f.ceo?.trim(), biz: digits(f.biz_no).length === 10 ? fmtBiz(f.biz_no) : "" };
+    return { bB: f.bank_name?.trim(), bH: f.account_holder?.trim(), bA: f.account_number?.trim() };
+  };
+
+  async function runOcr(k, file) {
+    const seq = (ocrSeq.current[k] || 0) + 1;
+    ocrSeq.current[k] = seq;
+    setOcrSt((p) => ({ ...p, [k]: { text: "서류 읽는 중… 칸이 자동으로 채워져요" } }));
+    try {
+      const fields = await readDoc(FILES.find((x) => x.k === k).key, file);
+      if (ocrSeq.current[k] !== seq) return;
+      // 견적서의 업체명은 사업자등록증 판독값이 있으면 그쪽을 우선
+      const vals = toFields(k, fields);
+      if (k === "fQ" && nameFromBiz.current) delete vals.name;
+      if (k === "fBiz" && vals.name) nameFromBiz.current = true;
+      const n = applyAuto(vals);
+      setOcrSt((p) => ({
+        ...p,
+        [k]: n ? { text: "✓ 자동 입력됨 · 내용이 맞는지 확인해 주세요" } : { text: "읽을 값을 찾지 못했어요. 직접 입력해 주세요", err: true },
+      }));
+    } catch (e) {
+      if (ocrSeq.current[k] !== seq) return;
+      setOcrSt((p) => ({ ...p, [k]: { text: e.message, err: true } }));
+    }
+  }
 
   const filled = (k) => {
     if (k in files) return !!files[k];
@@ -155,6 +251,10 @@ export default function AdfundApplyForm({ site }) {
       return;
     }
     setFiles((p) => ({ ...p, [k]: f }));
+    if (!f) {
+      ocrSeq.current[k] = (ocrSeq.current[k] || 0) + 1;
+      setOcrSt((p) => ({ ...p, [k]: null }));
+    } else if (ocr) runOcr(k, f);
   };
 
   const toggleMedia = (m) => setMedias((p) => (p.includes(m) ? p.filter((x) => x !== m) : [...p, m]));
@@ -324,7 +424,7 @@ export default function AdfundApplyForm({ site }) {
           {FILES.map((f, i) => (
             <div key={f.k}>
               <label>{"①②③"[i]} {f.t}</label>
-              <DropBox id={f.k} file={files[f.k]} error={!files[f.k]} onFile={(file) => setFile(f.k, file)} />
+              <DropBox id={f.k} file={files[f.k]} error={!files[f.k]} status={ocrSt[f.k]} onFile={(file) => setFile(f.k, file)} />
             </div>
           ))}
         </div>
@@ -388,6 +488,7 @@ export default function AdfundApplyForm({ site }) {
 
         <div className={s.card}>
           <div className={s.stepn}>5. 업체 정보 · 계좌</div>
+          {autoKeys.length > 0 && <div className={s.ocr}>✓ 자동 입력됨</div>}
           <div className={s.two}>
             <div>
               {autoLabel("업체명")}

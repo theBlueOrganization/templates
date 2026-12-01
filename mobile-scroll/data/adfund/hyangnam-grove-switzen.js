@@ -8,6 +8,8 @@ const hyangnamGroveSwitzen = {
   slug: "hyangnam-grove-switzen",
   projectName: "향남역 그로브 스위첸",
   gasUrl: "",
+  // 서류 올리면 업체명·대표자·사업자번호·금액·계좌를 자동으로 채움(/api/adfund-ocr, ANTHROPIC_API_KEY 필요)
+  autoFill: true,
   // 지원 비율 (신청 금액 대비)
   rate: 0.5,
   // 신청 금액 기준 — false면 "VAT 별도"

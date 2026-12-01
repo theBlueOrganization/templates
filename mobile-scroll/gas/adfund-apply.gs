@@ -234,7 +234,10 @@ function ocr_(d) {
     if (!OCR_TYPES[d.type] || !d.data) return { ok: false, error: '이 형식은 자동으로 읽지 못해요. 직접 입력해 주세요' };
     if (d.data.length * 0.75 > CONFIG.MAX_FILE_BYTES) return { ok: false, error: '파일이 10MB를 넘어요' };
     var text = ocrText_(Utilities.newBlob(Utilities.base64Decode(d.data), d.type, 'ocr'));
-    return { ok: true, kind: d.kind, fields: PARSERS[d.kind](text) };
+    var out = { ok: true, kind: d.kind, fields: PARSERS[d.kind](text) };
+    // 판독 규칙 점검용: debug:true 로 보내면 OCR 원문도 돌려줌(신청 페이지는 사용하지 않음)
+    if (d.debug === true) out.text = text;
+    return out;
   } catch (ex) {
     return { ok: false, error: '서류를 읽지 못했어요. 직접 입력해 주세요' };
   }
@@ -295,6 +298,19 @@ function after_(ls, labelRe, stopRe) {
   return '';
 }
 
+// 줄 맨 앞이 startRe 인 줄의 나머지(같은 줄에 값이 있을 때만)
+function lineAfter_(ls, startRe, stopRe) {
+  for (var i = 0; i < ls.length; i++) {
+    var m = ls[i].match(startRe);
+    if (!m) continue;
+    var rest = ls[i].slice(m[0].length);
+    if (stopRe) rest = rest.split(stopRe)[0];
+    rest = rest.trim();
+    if (rest) return rest;
+  }
+  return '';
+}
+
 function sp_(word) {
   return word.split('').join('\\s*');
 }
@@ -315,8 +331,16 @@ function parseBiz_(t) {
   var all = ls.join('\n');
   var bm = all.match(/(\d{3})\s*[-–]\s*(\d{2})\s*[-–]\s*(\d{5})/);
   var company = cleanName_(after_(ls, new RegExp('(' + sp_('법인명') + '(\\s*\\(\\s*단체명\\s*\\))?|' + sp_('상호') + ')'), BIZ_STOP));
-  var ceo = after_(ls, new RegExp('(' + sp_('대표자') + '|' + sp_('성명') + ')'), BIZ_STOP);
-  ceo = (ceo.match(/[가-힣]{2,5}(\s?외\s?\d+\s?명)?|[A-Za-z][A-Za-z ]{1,30}/) || [''])[0].trim();
+  // 법인 등록증은 "대표자(대표유형) : 홍길동" — 괄호 안 "대표유형"을 이름으로 읽지 않도록 항목명에 포함
+  var ceo = after_(ls, new RegExp('(' + sp_('대표자') + '(\\s*\\(\\s*대\\s*표\\s*유\\s*형\\s*\\))?|' + sp_('성명') + ')'), BIZ_STOP);
+  // 세로로 쓰인 "상 호"·"성 명"이 OCR에서 쪼개져 "호 : OO상사", "명: 홍길동"처럼 끝 글자+콜론만 남는 경우
+  if (!company) company = cleanName_(lineAfter_(ls, /^호\s*[:：]\s*/, BIZ_STOP));
+  if (!ceo) ceo = lineAfter_(ls, /^(명|표\s*자|자)\s*[:：]\s*/, BIZ_STOP);
+  // "홍길동(공동대표),김철수(공동대표)" → "홍길동, 김철수"
+  ceo = ceo.replace(/\([^)]*\)/g, ' ').split(/[,·]/).map(function (x) {
+    return (x.match(/[가-힣]{2,5}(\s?외\s?\d+\s?명)?|[A-Za-z][A-Za-z ]{1,30}/) || [''])[0].trim();
+  }).filter(function (x) { return x; }).slice(0, 3).join(', ');
+  company = company.replace(/\s*-\s*/g, '-');
   return { company_name: company, ceo: ceo, biz_no: bm ? bm[1] + bm[2] + bm[3] : '' };
 }
 
@@ -355,7 +379,14 @@ function parseBank_(t) {
   if (!acct) (all.match(acctRe) || []).forEach(function (c) { if (!acct && okAcct(c)) acct = c; });
 
   var holder = cleanName_(after_(ls, new RegExp('(' + sp_('예금주') + '|' + sp_('고객명') + '|' + sp_('성명') + '|' + sp_('명의') + ')'), BANK_STOP));
-  holder = holder.replace(/\s*(님|귀하)$/, '');
+  holder = holder.replace(/\s*(고객님|님|귀하)$/, '');
+  // "예금주" 항목 없이 "홍길동 님", "(주)더블루 고객님"처럼 인사말 줄에만 이름이 있는 통장
+  if (!holder) {
+    for (var h = 0; h < ls.length && !holder; h++) {
+      var hm = ls[h].match(/^([가-힣A-Za-z0-9()㈜.,&\s]{2,30}?)\s*(고객님|님|귀하)\s*[,.!]?$/);
+      if (hm && !/(감사|안녕|고객센터|이용)/.test(hm[1])) holder = hm[1].trim();
+    }
+  }
   return { bank_name: bank, account_holder: holder, account_number: acct.replace(/\s+/g, '') };
 }
 

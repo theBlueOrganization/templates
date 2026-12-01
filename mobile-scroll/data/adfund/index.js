@@ -11,6 +11,7 @@
  *  org          { 본부: [팀, ...] } — 신청자 조직 선택지
  *  media        매체 선택 칩 목록 (패키지 칩은 자동으로 붙음)
  *  autoFill     서류 자동 입력 엔진 — "google"(기본, 무료) | "claude"(유료) | false(끔)
+ *  contactTel   (선택) 완료 화면에 크게 보여줄 문의처 전화번호. 없으면 접수번호를 크게 표시
  *  gasUrl       (선택) 이 현장만 다른 Apps Script 웹앱을 쓸 때. 없으면 ADFUND_GAS_URL
  */
 import hyangnamGroveSwitzen from "./hyangnam-grove-switzen";

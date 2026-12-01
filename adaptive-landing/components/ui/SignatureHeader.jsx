@@ -131,7 +131,12 @@ export default function SignatureHeader({
                 <path d="M6.6 3.5 9 3.2l1.6 4-1.9 1.5a11 11 0 0 0 6.6 6.6l1.5-1.9 4 1.6-.3 2.4a2 2 0 0 1-2.2 1.7C10.6 18.4 5.6 13.4 4.9 5.7a2 2 0 0 1 1.7-2.2Z" />
                 <path d="M14.5 3.5a6 6 0 0 1 6 6M14.5 6.8a2.8 2.8 0 0 1 2.7 2.7" />
               </svg>
-              <b>{header.mobileQuick.phoneDisplay ?? phone}</b>
+              {/* utm 번호로 바뀐 경우엔 phoneDisplay(대표번호 표기) 대신 그 번호를 같은 점(.) 표기로 */}
+              <b>
+                {header.mobileQuick.phoneDisplay && phone !== header.phone
+                  ? phone.replace(/-/g, '.')
+                  : header.mobileQuick.phoneDisplay ?? phone}
+              </b>
             </a>
             <button type="button" className={styles.mqUser} aria-label={header.quickCtaLabel || '방문예약상담'} onClick={() => scrollTo(ctaTargetId)}>
               <svg viewBox="0 0 32 32" aria-hidden="true">

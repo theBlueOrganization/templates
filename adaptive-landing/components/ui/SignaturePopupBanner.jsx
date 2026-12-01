@@ -3,7 +3,10 @@
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useUtmSource } from '../../lib/useUtmSource'
 import styles from './SignaturePopupBanner.module.css'
+
+const withUtm = (img, utmSource) => (img?.byUtm?.[utmSource] ? { ...img, ...img.byUtm[utmSource] } : img)
 
 // 원종역 월드메르디앙 포레 전용 진입 팝업 — 디자인 완성본 이미지(popup.image) 아래에
 // 하단 "팝업닫기" 바만 코드로 얹음. 현장 데이터의 popup.enabled가 true일 때만 렌더링됨
@@ -26,13 +29,17 @@ export default function SignaturePopupBanner({ popup, openDelayMs = 2900, onClos
   const [open, setOpen] = useState(false)
   const [index, setIndex] = useState(0)
   const images = popup.images ?? [popup.image]
-  const current = images[index]
+  // 이미지별 byUtm — ?utm_source= 값에 맞는 src·hotspots 등으로 덮어씀(번호가 그려진 전단을 유입경로 번호용으로 교체, 예: 여월 중앙하이츠 아르비채)
+  const utmSource = useUtmSource()
+  const current = withUtm(images[index], utmSource)
 
   useEffect(() => {
     if (!popup.enabled) return
     // 열리기 전 대기 시간 동안 팝업 이미지를 미리 받아둬, 열리는 순간 빈 카드 없이 바로 그려지게 함
+    const utm = new URLSearchParams(window.location.search).get('utm_source')
     images.forEach((img) => {
-      if (img?.src) new window.Image().src = img.src
+      const src = withUtm(img, utm)?.src
+      if (src) new window.Image().src = src
     })
     let t
     const start = () => { t = setTimeout(() => setOpen(true), openDelayMs) }

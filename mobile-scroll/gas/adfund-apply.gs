@@ -45,9 +45,15 @@ var CONFIG = {
 // 헤더가 있으면 이름으로 맞춰 기록 — 띄어쓰기·괄호·"링크"는 무시하고 비교하므로
 // "신청금액(VAT 별도)" = "신청 금액", "견적서 링크" = "견적서". 시트에 없는 항목은 기록하지 않음.
 var HEADERS = [
-  '접수번호', '접수일시', '본부', '팀', '신청자', '업체 담당자', '담당자 연락처', '매체', '신청금액(VAT 별도)',
+  '접수번호', '접수일시', '본부', '팀', '신청자', '대표 전화번호', '업체 담당자', '담당자 연락처', '매체', '신청금액(VAT 별도)',
   '업체명', '대표자', '사업자번호', '은행', '예금주', '계좌번호',
   '견적서 링크', '사업자등록증 링크', '통장사본 링크', '서류 폴더 링크', '처리 상태', '관리자 메모', '정산일',
+];
+
+// 나중에 추가된 항목 — 이미 만들어진 시트(공용템플릿·현장 시트)에 열이 없으면 after 열 바로 뒤에 끼워 넣음.
+// 열 삽입이라 월별 집계 등 다른 탭 수식의 참조는 시트가 알아서 옮겨 줌. after 열이 없는 양식은 손대지 않음
+var ADDED_COLS = [
+  { name: '대표 전화번호', after: '신청자' }, // 2026-12-02 추가 — 광고 내 기재 번호
 ];
 
 var DOCS = [
@@ -112,7 +118,7 @@ function apply_(data) {
     var row = {
       '접수번호': receiptNo,
       '접수일시': now, // 날짜 값 — 월별 집계 수식이 이 값으로 월을 셈
-      '본부': data.bon, '팀': data.team, '신청자': data.who,
+      '본부': data.bon, '팀': data.team, '신청자': data.who, '대표전화번호': text_(data.repTel),
       '업체담당자': data.staff, '담당자연락처': text_(data.tel),
       '매체': media, '패키지명': data.pkg || '', '구성매체': data.pkgMedias || '',
       '신청금액': amt, '공급가': sv.supply, '부가세': sv.vat, '지원금액': Math.round(amt * (Number(data.rate) || 0)),
@@ -138,6 +144,7 @@ function apply_(data) {
 
 function validate_(d) {
   if (!d || typeof d !== 'object') return '잘못된 요청이에요';
+  // 대표 전화번호(repTel)는 페이지에서 필수 — 여기선 검사하지 않음(스크립트를 먼저 배포해도 이전 페이지 접수가 막히지 않게)
   var need = { bon: '본부', team: '팀', who: '신청자 이름', staff: '업체 담당자', tel: '담당자 연락처',
     name: '업체명', ceo: '대표자', bizno: '사업자번호', bankName: '은행', bankHolder: '예금주', bankAcct: '계좌번호' };
   for (var k in need) if (!String(d[k] || '').trim()) return need[k] + '이(가) 비어 있어요';
@@ -228,7 +235,19 @@ function ensureHeaders_(sheet) {
     sheet.setFrozenRows(1);
     return HEADERS.slice();
   }
-  return current.map(function (h) { return h.trim(); });
+  var headers = current.map(function (h) { return h.trim(); });
+  ADDED_COLS.forEach(function (c) {
+    var keys = headers.map(hkey_);
+    if (keys.indexOf(hkey_(c.name)) >= 0) return;
+    var at = keys.indexOf(hkey_(c.after));
+    if (at < 0) return;
+    sheet.insertColumnAfter(at + 1);
+    var cell = sheet.getRange(1, at + 2);
+    sheet.getRange(1, at + 1).copyTo(cell, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+    cell.setValue(c.name);
+    headers.splice(at + 1, 0, c.name);
+  });
+  return headers;
 }
 
 // 오늘 날짜 접두사로 시작하는 접수번호 중 최대 순번 + 1
@@ -490,7 +509,13 @@ function authorize() {
   });
   var root = DriveApp.getFolderById(CONFIG.ROOT_FOLDER_ID);
   var tpl = findSheetFile_(root, CONFIG.TEMPLATE_NAME);
-  if (tpl) prepareSettings_(SpreadsheetApp.open(tpl), {});
+  if (tpl) {
+    var tss = SpreadsheetApp.open(tpl);
+    prepareSettings_(tss, {});
+    // 공용템플릿에도 추가 항목 열을 넣어 두어야 새 현장 시트(복사본)에 처음부터 열이 있음
+    var tApply = tss.getSheetByName(CONFIG.APPLY_TAB);
+    if (tApply) ensureHeaders_(tApply);
+  }
   Logger.log(tpl ? '공용템플릿 OK' : '공용템플릿 없음 — 새 현장 시트는 빈 시트로 만들어짐');
   var it = root.getFolders();
   while (it.hasNext()) {

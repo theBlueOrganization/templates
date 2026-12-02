@@ -2,14 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DOCS, MAX_FILE_BYTES, readBase64, readDoc, toFormValues } from "../../lib/adfund/docs";
-import { digits, fmtBiz, fmtNum, fmtTel, josa, splitList, splitVat, won } from "../../lib/adfund/format";
+import { digits, fmtBiz, fmtNum, fmtPhone, fmtTel, josa, splitList, splitVat, won } from "../../lib/adfund/format";
 import DropBox from "./AdfundDropBox";
 import s from "./AdfundApplyForm.module.css";
 
 const F = {
   fQ: "견적서", fBiz: "사업자등록증", fBank: "통장사본", staff: "업체 담당자", tel: "담당자 연락처",
   name: "업체명", ceo: "대표자", biz: "사업자번호", bB: "은행", bH: "예금주", bA: "계좌번호",
-  amt: "신청 금액", bon: "본부", team: "팀", who: "신청자 이름", pkN: "패키지명", pkM: "구성 매체", media: "매체",
+  amt: "신청 금액", bon: "본부", team: "팀", who: "신청자 이름", rep: "대표 전화번호", pkN: "패키지명", pkM: "구성 매체", media: "매체",
 };
 // 서류로 자동 입력되는 업체 정보 칸
 const AUTO = ["name", "ceo", "biz", "bB", "bH", "bA"];
@@ -24,7 +24,7 @@ export default function AdfundApplyForm({ site }) {
   const vatLabel = site.vatIncluded === false ? "VAT 별도" : "VAT 포함";
 
   const [v, setV] = useState({
-    bon: "", team: "", who: "", staff: "", tel: "", amt: "", pkN: "", pkM: "",
+    bon: "", team: "", who: "", rep: "", staff: "", tel: "", amt: "", pkN: "", pkM: "",
     name: "", ceo: "", biz: "", bB: "", bH: "", bA: "",
   });
   const [files, setFiles] = useState({ fQ: null, fBiz: null, fBank: null });
@@ -108,6 +108,7 @@ export default function AdfundApplyForm({ site }) {
     if (k in files) return !!files[k];
     if (k === "biz") return digits(v.biz).length === 10;
     if (k === "tel") return digits(v.tel).length >= 10;
+    if (k === "rep") return digits(v.rep).length >= 8;
     if (k === "amt") return Number(digits(v.amt)) > 0;
     if (k === "media") return medias.length > 0 || pk;
     return !!String(v[k] || "").trim();
@@ -115,7 +116,7 @@ export default function AdfundApplyForm({ site }) {
 
   // 참고 페이지와 같은 순서: 신청자 → 업체 담당자 → 서류 → 매체·금액 → 업체 정보
   const groups = [
-    ["bon", "team", "who"],
+    ["bon", "team", "who", "rep"],
     ["staff", "tel"],
     ["fQ", "fBiz", "fBank"],
     ["media", ...(pk ? ["pkN"] : []), ...(pk && !medias.length ? ["pkM"] : []), "amt"],
@@ -178,7 +179,7 @@ export default function AdfundApplyForm({ site }) {
         site: site.slug,
         projectName: site.projectName,
         folder: site.driveFolder,
-        bon: v.bon, team: v.team, who: v.who.trim(), staff: v.staff.trim(), tel: v.tel.trim(),
+        bon: v.bon, team: v.team, who: v.who.trim(), repTel: v.rep.trim(), staff: v.staff.trim(), tel: v.tel.trim(),
         medias: finalMedias, pkg: pk ? v.pkN.trim() : "", pkgMedias: pk ? splitList(v.pkM).join(", ") : "",
         amt, rate: site.rate, vatIncluded: site.vatIncluded !== false,
         name: v.name.trim(), ceo: v.ceo.trim(), bizno: v.biz,
@@ -289,6 +290,16 @@ export default function AdfundApplyForm({ site }) {
             신청자 이름 <small>조직 담당자</small>
           </label>
           <input className={isErr("who") ? s.errIn : ""} autoComplete="name" value={v.who} onChange={(e) => set("who", e.target.value)} />
+          <label>
+            대표 전화번호 <small>광고 내 기재</small>
+          </label>
+          <input
+            className={isErr("rep") ? s.errIn : ""}
+            inputMode="numeric"
+            autoComplete="off"
+            value={v.rep}
+            onChange={(e) => set("rep", fmtPhone(e.target.value))}
+          />
         </div>
 
         <div className={s.card}>

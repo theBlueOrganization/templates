@@ -129,7 +129,8 @@ const config = {
     // 인트로(2026-11-11 요청) — 원 2개 드로잉 → 로고 → 원이 화면 전체로 열리며 히어로 (SignatureCircleIntro)
     //   배경은 히어로와 같은 투시도라 열린 뒤 히어로로 그대로 이어짐
     circleIntro: {
-      logo: { src: '/apt/namseong-hernity/logo-white.png', alt: '남성역 헤머튼', width: 1252, height: 308 },
+      // 인트로 로고만 "사당 남성역 헤머튼"(2026-12-02 요청) — logo-white.png 한글 줄 앞에 "사당"(Noto Sans KR Bold)을 덧붙인 버전
+      logo: { src: '/apt/namseong-hernity/logo-white-sadang.png', alt: '사당 남성역 헤머튼', width: 1252, height: 308 },
       bgImage: '/apt/namseong-hernity/hero.webp',
       bgImageMobile: '/apt/namseong-hernity/hero-m.webp',
     },

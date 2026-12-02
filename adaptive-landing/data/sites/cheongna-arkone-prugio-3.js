@@ -383,8 +383,7 @@ const config = {
       },
     ],
 
-    // 히어로 바로 아래 "사전 청약 이벤트 금1돈" 배너 — 요청 반영(2026-10-26)
-    goldEvent: { label: '사전 청약 이벤트', highlight: '금1돈', suffix: '을 드립니다', ctaLabel: '사전예약 하기' },
+    // 요청 반영(2026-12-02) — 히어로 아래 "사전 청약 이벤트 금1돈" 배너(goldEvent, 2026-10-26 추가) 삭제
 
     // 요청 반영(2026-10-26) — 공식 사이트(arkone-prugio.com/pages/changeinfo·docspecial·docnormal)와 같은 청약안내 3탭
     subscriptionTabs: {

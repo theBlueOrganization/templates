@@ -20,6 +20,15 @@ export const fmtTel = (v) => {
   return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
 };
 
+// 대표 전화번호 — 1666-1050 · 02-123-4567 · 031-123-4567 · 010-1234-5678
+export const fmtPhone = (v) => {
+  const d = digits(v);
+  const rest = (r) => (r.length <= 3 ? r : r.length <= 7 ? r.slice(0, 3) + "-" + r.slice(3) : r.slice(0, 4) + "-" + r.slice(4, 8));
+  if (/^1[5-9]/.test(d)) return d.length > 4 ? d.slice(0, 4) + "-" + d.slice(4, 8) : d;
+  if (d.startsWith("02")) return d.length > 2 ? "02-" + rest(d.slice(2, 10)) : d;
+  return d.length > 3 ? d.slice(0, 3) + "-" + rest(d.slice(3, 11)) : d;
+};
+
 // 받침 유무로 조사 선택 — josa("견적서", "을", "를") → "견적서를"
 export const josa = (w, a, b) => {
   const c = w.charCodeAt(w.length - 1) - 0xac00;

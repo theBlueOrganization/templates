@@ -129,7 +129,8 @@ const config = {
     // 인트로(2026-11-11 요청) — 원 2개 드로잉 → 로고 → 원이 화면 전체로 열리며 히어로 (SignatureCircleIntro)
     //   배경은 히어로와 같은 투시도라 열린 뒤 히어로로 그대로 이어짐
     circleIntro: {
-      logo: { src: '/apt/namseong-hernity/logo-white.png', alt: '남성역 헤머튼', width: 1252, height: 308 },
+      // 인트로 로고만 "사당 남성역 헤머튼"(2026-12-02 요청) — logo-white.png 한글 줄 앞에 "사당"(Noto Sans KR Bold)을 덧붙인 버전
+      logo: { src: '/apt/namseong-hernity/logo-white-sadang.png', alt: '사당 남성역 헤머튼', width: 1252, height: 308 },
       bgImage: '/apt/namseong-hernity/hero.webp',
       bgImageMobile: '/apt/namseong-hernity/hero-m.webp',
     },
@@ -195,8 +196,6 @@ const config = {
         { label: '건축규모', value: '지하 4층 ~ 지상 최고 39층, 6개 동' },
         { label: '세대수', value: '총 934세대' },
         { label: '주택형', value: ['59㎡ · 84㎡', '(59A 338세대 · 59B 140세대 · 84A 386세대 · 84B 70세대)'] },
-        { label: '조합원 모집가', value: ['59㎡ 6.1억~ · 84㎡ 7.3억~', '(업무대행비 포함, 중도금 60% 무이자)'] },
-        { label: '사업 진행', value: ['조합원 모집신고 필증(2025.09.30)', '2028년 상반기 사업계획승인 예정'] },
         { label: '대지/연면적', value: '26,387.50㎡ / 161,630.55㎡' },
         { label: '건폐율/용적률', value: '33.67% / 499.82%' },
         { label: '주차대수', value: '총 1,252대 (법정대비 1.36대)' },
@@ -334,7 +333,6 @@ const config = {
         formTitle: '방문예약상담',
         formDesc: '연락처를 남겨주시면 담당자가 확인 후 순차적으로 연락드립니다.',
         places: [
-          { label: '홍보관', addr: '서울특별시 서초구 서초동 1499-5' },
           { label: '사업지', addr: '서울특별시 동작구 사당동 277-1번지 일원' },
         ],
         hours: '10:00 ~ 18:00 (방문 전 예약 권장)',
@@ -373,7 +371,6 @@ const config = {
       agencySlogan: '분양완판 전문가 그룹, (주) 더블루파트너스',
       companyLines: [
         { label: '현장', value: '서울특별시 동작구 사당동 277-1번지 일원' },
-        { label: '홍보관', value: '서울특별시 서초구 서초동 1499-5' },
         { label: '광고 운영·관리 대행사', value: '더블루파트너스', dividerBefore: true },
         { label: '전화번호', value: '1666-1755' },
         { label: '사업자등록번호', value: '789-81-03093' },

@@ -155,6 +155,8 @@ const adaptiveLandingPointers = [
   { slug: "iaan-gangseo", subdomain: "이안강서", template: "adaptive-landing" },
   // 더 클라브 60(2026-12-01) — 한글도메인 더클라브60.addupapt.kr
   { slug: "theclav60", subdomain: "더클라브60", template: "adaptive-landing" },
+  // 신분평 에피트 더웨이시티(2026-12-03) — 한글도메인 신분평에피트더웨이시티.addupapt.kr
+  { slug: "sinbunpyeong-efete-thewaycity", subdomain: "신분평에피트더웨이시티", template: "adaptive-landing" },
 ];
 
 const allSites = [...sites, ...adaptiveLandingPointers];

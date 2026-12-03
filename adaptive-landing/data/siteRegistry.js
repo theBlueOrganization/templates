@@ -54,6 +54,7 @@ import deokeunDmcEileensGarden32 from './sites/deokeun-dmc-eileens-garden-3-2'
 import jeilGwangjuForedu from './sites/jeil-gwangju-foredu'
 import iaanGangseo from './sites/iaan-gangseo'
 import theclav60 from './sites/theclav60'
+import sinbunpyeongEfeteThewaycity from './sites/sinbunpyeong-efete-thewaycity'
 
 /**
  * 새 현장 추가 방법:
@@ -124,6 +125,7 @@ const sites = [
   jeilGwangjuForedu,
   iaanGangseo,
   theclav60,
+  sinbunpyeongEfeteThewaycity,
 ]
 
 // slug로 현장 하나를 찾음 (app/apt/[slug]/page.jsx에서 사용)

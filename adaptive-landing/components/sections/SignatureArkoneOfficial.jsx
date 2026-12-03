@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { useUtmSource } from '../../lib/useUtmSource'
 import { cn } from '../../lib/utils'
+import { isDirectLink } from '../../lib/directLink'
 import ArkoneApplyForm from './ArkoneApplyForm'
 import styles from './SignatureArkoneOfficial.module.css'
 
@@ -12,7 +13,7 @@ import styles from './SignatureArkoneOfficial.module.css'
 // 이미지·문구·브랜드 컬러(token.css)·폰트(SUIT / Eulyoo1945 / Aboreto)를 그대로 쓰고,
 // 공식의 인트로 애니메이션·fullpage 스크롤·홍보영상(유튜브 목록) 섹션은 뺌.
 // 관심고객등록은 외부 링크 대신 우리 방문예약 폼(ArkoneApplyForm)으로 접수(문자·시트 연동).
-// 사용 현장: cheongna-arkone-prugio-4 (signature.arkoneOfficial: true)
+// 사용 현장: cheongna-arkone-prugio-4, cheongna-arkone-prugio-4-2 (signature.arkoneOfficial: true)
 
 const A = (name) => `/apt/cheongna-arkone-prugio-4/${name}`
 
@@ -107,6 +108,12 @@ export default function SignatureArkoneOfficial({ site }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const heroBadge = content.heroBadge ?? '분양가 상한제 적용단지'
 
+  // content.prizeEvent가 있으면 메뉴의 관심고객등록 바로 앞에 "경품이벤트"를 넣고, 관심고객 섹션 바로 위에 이벤트 이미지 섹션을 그림
+  const prize = content.prizeEvent
+  const nav = prize
+    ? NAV.flatMap((n) => (n.id === 'contact' ? [{ id: 'prize-event', label: prize.navLabel ?? '경품이벤트' }, n] : [n]))
+    : NAV
+
   useReveal(rootRef)
 
   useEffect(() => {
@@ -119,7 +126,8 @@ export default function SignatureArkoneOfficial({ site }) {
   // 진입 팝업 — 첫 화면이 뜬 뒤 "예약 방문 시 신세계상품권 증정" 이벤트 안내(요청 반영 2026-11-23).
   // 하단 "방문예약" 버튼을 누르면 이벤트 팝업을 닫고 관심고객 등록(방문예약 신청) 폼 팝업으로 이동
   useEffect(() => {
-    if (content.entryPopup === false) return
+    // 다이렉트 링크(#앵커, 예: 관심고객 링크 #contact)로 들어오면 진입 팝업을 띄우지 않음 — luxe 템플릿과 동일
+    if (content.entryPopup === false || isDirectLink()) return
     const t = setTimeout(() => {
       const d = eventRef.current
       if (d && !d.open && !dialogRef.current?.open) d.showModal()
@@ -156,7 +164,7 @@ export default function SignatureArkoneOfficial({ site }) {
             <Image src={A('logotype.svg')} alt="PRUGIO" width={128} height={21} priority />
           </a>
           <nav className={styles.gnb} aria-label="주요 메뉴">
-            {NAV.map((n) => (
+            {nav.map((n) => (
               <a key={n.id} href={`#${n.id}`} onClick={go(n.id)}>{n.label}</a>
             ))}
           </nav>
@@ -173,7 +181,7 @@ export default function SignatureArkoneOfficial({ site }) {
         </div>
         {menuOpen && (
           <nav className={styles.mMenu} aria-label="전체 메뉴">
-            {NAV.map((n) => (<a key={n.id} href={`#${n.id}`} onClick={go(n.id)}>{n.label}</a>))}
+            {nav.map((n) => (<a key={n.id} href={`#${n.id}`} onClick={go(n.id)}>{n.label}</a>))}
             <button type="button" onClick={openForm}>관심고객등록</button>
           </nav>
         )}
@@ -412,6 +420,24 @@ export default function SignatureArkoneOfficial({ site }) {
             </div>
           </div>
         </section>
+
+        {/* 경품 이벤트 — content.prizeEvent.images를 PC 2열(2개씩 2줄), 모바일 1열로. 관심고객 섹션 바로 위 */}
+        {prize && (
+          <section id="prize-event" className={styles.prize}>
+            <div className={styles.prizeInner}>
+              <p className={cn(styles.eyebrowEn, styles.reveal)}>EVENT</p>
+              <h2 className={cn(styles.prizeTitle, styles.reveal)}>{prize.title ?? '경품이벤트'}</h2>
+              <ul className={styles.prizeGrid}>
+                {prize.images.map((img) => (
+                  <li key={img.src} className={styles.reveal}>
+                    <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(max-width: 767px) 100vw, 560px" />
+                  </li>
+                ))}
+              </ul>
+              {prize.note && <p className={styles.prizeNote}>{prize.note}</p>}
+            </div>
+          </section>
+        )}
 
         {/* 7. CONTACT — 관심고객등록(방문예약) 폼 + 분양문의 전화 */}
         <section id="contact" className={styles.contact}>

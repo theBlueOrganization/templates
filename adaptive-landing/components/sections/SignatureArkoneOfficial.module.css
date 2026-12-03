@@ -240,6 +240,21 @@
 .brandClosing p { font-size: 16px; color: #555; }
 .brandClosing img { margin-top: 20px; width: 70%; max-width: 520px; height: auto; }
 
+/* ── PRIZE EVENT (content.prizeEvent) ───── */
+.prize { background: var(--s100); }
+.prizeInner { max-width: 1200px; margin: 0 auto; padding: 72px 16px 80px; text-align: center; }
+.prize .eyebrowEn { color: var(--s500); }
+.prizeTitle { margin-top: 10px; font-family: var(--serif); font-weight: 400; font-size: 28px; color: var(--p900); }
+.prizeGrid { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 16px; }
+.prizeGrid li { background: #fff; border: 1px solid #e6e3df; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05); }
+.prizeGrid img { display: block; width: 100%; height: auto; }
+.prizeNote { margin-top: 20px; font-size: 13px; color: var(--s700); }
+@media (min-width: 768px) {
+  .prizeInner { padding: 110px 40px 120px; }
+  .prizeTitle { font-size: 38px; }
+  .prizeGrid { grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+}
+
 /* ── CONTACT ─────────────────────────────── */
 .contact { position: relative; background: #5a5552; color: #fff; overflow: hidden; }
 .contact::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(40, 36, 34, 0.35); }

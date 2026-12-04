@@ -4,7 +4,7 @@
 //   공식 홈페이지 대표번호(1533-6700)·OG 이미지(번호 포함)·브랜드 모델 사진은 사용 안 함.
 // 화면 구성: 더 클라브 60(theclav60)과 같은 공식 홈페이지형 luxe 템플릿(SignatureLuxeOfficial)
 // 이미지: 공식 홈페이지 이미지를 webp 변환(public/apt/sinbunpyeong-efete-thewaycity/). 로고는 공식 SVG를 EFETE·한글명 두 줄로 재배치해 PNG(흰색/진회색) 변환.
-// 대표번호 1800-0072 · 상담 접수 알림 010-5426-9870 — 2026-12-03 사용자 전달값.
+// 대표번호 1668-0072 · 상담 접수 알림 010-3434-5494 — 2026-12-04 사용자 전달값(기존 1800-0072 / 010-5426-9870에서 변경).
 // 평면 이미지 원본 크기(공식 홈페이지 평면을 그대로 webp 변환)
 const UNIT_SIZE = {
   '59a-basic': { width: 780, height: 606 }, '59a-option': { width: 850, height: 655 },
@@ -22,10 +22,10 @@ const config = {
   subdomain: '신분평에피트더웨이시티',
   projectName: '신분평 에피트 더웨이시티',
   shareTitle: '신분평 에피트 더웨이시티 - 3,948세대 브랜드타운, 청주 첫 에피트',
-  telNumber: '1800-0072',
+  telNumber: '1668-0072',
   ogImage: 'https://adaptive-landing-ochre.vercel.app/apt/sinbunpyeong-efete-thewaycity/og.jpg',
   // 상담신청 알림 수신번호
-  adminPhones: ['01054269870'],
+  adminPhones: ['01034345494'],
   sheetId: '',
   sheetTab: '신분평에피트더웨이시티',
   showUtmInSms: true,

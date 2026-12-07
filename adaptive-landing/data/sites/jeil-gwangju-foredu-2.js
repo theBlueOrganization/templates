@@ -1,0 +1,22 @@
+// 제일풍경채 광주 포에듀(2차 분양팀용) — jeil-gwangju-foredu.js를 그대로 가져와 번호·도메인만 바꾼 사이트.
+// 콘텐츠·이미지(public/apt/jeil-gwangju-foredu/)는 원본과 동일하게 공유 — 원본 상단 주석 참고.
+//
+// 이 사이트만의 차이점(2026-12-07 사용자 요청):
+//   - subdomain: 제일풍경채포에듀.addupapt.kr (원본 제일풍경채광주포에듀와 별도 도메인)
+//   - telNumber: 1844-1608 (헤더·하단 고정바 등 전화 버튼 전체)
+//   - projectName: 내부 구분용 "...2"(SMS/알림톡·시트 탭), 고객에게 보이는 제목(metaTitle)은 원본과 동일
+//   - 상담 접수 알림 수신번호(010-4325-5674, 카카오 알림톡)는 원본과 동일
+import base from './jeil-gwangju-foredu'
+
+const config = {
+  ...base,
+  slug: 'jeil-gwangju-foredu-2',
+  // 제일풍경채포에듀.addupapt.kr → /apt/jeil-gwangju-foredu-2 (middleware.js)
+  subdomain: '제일풍경채포에듀',
+  projectName: '제일풍경채 광주 포에듀2',
+  metaTitle: '제일풍경채 광주 포에듀',
+  telNumber: '1844-1608',
+  sheetTab: '제일풍경채광주포에듀2',
+}
+
+export default config

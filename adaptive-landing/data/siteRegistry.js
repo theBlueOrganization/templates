@@ -53,6 +53,7 @@ import deokeunDmcEileensGarden3 from './sites/deokeun-dmc-eileens-garden-3'
 import deokeunDmcEileensGarden32 from './sites/deokeun-dmc-eileens-garden-3-2'
 import jeilGwangjuForedu from './sites/jeil-gwangju-foredu'
 import jeilGwangjuForedu2 from './sites/jeil-gwangju-foredu-2'
+import jeilGwangjuForedu3 from './sites/jeil-gwangju-foredu-3'
 import iaanGangseo from './sites/iaan-gangseo'
 import theclav60 from './sites/theclav60'
 import sinbunpyeongEfeteThewaycity from './sites/sinbunpyeong-efete-thewaycity'
@@ -125,6 +126,7 @@ const sites = [
   deokeunDmcEileensGarden32,
   jeilGwangjuForedu,
   jeilGwangjuForedu2,
+  jeilGwangjuForedu3,
   iaanGangseo,
   theclav60,
   sinbunpyeongEfeteThewaycity,

@@ -153,6 +153,8 @@ const adaptiveLandingPointers = [
   { slug: "jeil-gwangju-foredu", subdomain: "제일풍경채광주포에듀", template: "adaptive-landing" },
   // 제일풍경채 광주 포에듀 2차 분양팀(2026-12-07) — 대표번호 1844-1608, 한글도메인 제일풍경채포에듀.addupapt.kr
   { slug: "jeil-gwangju-foredu-2", subdomain: "제일풍경채포에듀", template: "adaptive-landing" },
+  // 제일풍경채 광주 포에듀 3차 분양팀(2026-12-07) — 대표번호 1555-1623, 한글도메인 제일풍경채광주포에듀v.addupapt.kr
+  { slug: "jeil-gwangju-foredu-3", subdomain: "제일풍경채광주포에듀v", template: "adaptive-landing" },
   // 이안 강서(2026-11-25) — 한글도메인 이안강서.addupapt.kr
   { slug: "iaan-gangseo", subdomain: "이안강서", template: "adaptive-landing" },
   // 더 클라브 60(2026-12-01) — 한글도메인 더클라브60.addupapt.kr

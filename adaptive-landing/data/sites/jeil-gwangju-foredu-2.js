@@ -5,7 +5,7 @@
 //   - subdomain: 제일풍경채포에듀.addupapt.kr (원본 제일풍경채광주포에듀와 별도 도메인)
 //   - telNumber: 1844-1608 (헤더·하단 고정바 등 전화 버튼 전체)
 //   - projectName: 내부 구분용 "...2"(SMS/알림톡·시트 탭), 고객에게 보이는 제목(metaTitle)은 원본과 동일
-//   - 상담 접수 알림 수신번호(010-4325-5674, 카카오 알림톡)는 원본과 동일
+//   - adminPhones: 상담 접수 알림 수신번호 010-8552-3715(2026-12-07 변경, 카카오 알림톡·실패 시 SMS — 원본과 동일 방식)
 import base from './jeil-gwangju-foredu'
 
 const config = {
@@ -16,6 +16,8 @@ const config = {
   projectName: '제일풍경채 광주 포에듀2',
   metaTitle: '제일풍경채 광주 포에듀',
   telNumber: '1844-1608',
+  // 상담신청 알림 수신번호(2차 분양팀 전용)
+  adminPhones: ['01085523715'],
   sheetTab: '제일풍경채광주포에듀2',
 }
 

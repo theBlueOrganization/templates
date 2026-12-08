@@ -47,19 +47,13 @@ const config = {
   ],
 
   hero: {
-    eyebrow:       "선착순 계약 진행 중",
-    eyebrowUrgent: 1,
-    brand:         "ACMER 아크메르 동탄",
-    title:         "동탄 하이퍼엔드\n최고 49층 1,808세대\n포스코이앤씨 아크메르",
-    subtitle:      "동탄구 반송동 · 전용 84~162㎡",
+    // 히어로는 요소를 최소화 — 핵심 혜택은 배지 2개(뜻 단위로 줄바꿈되게 분리), 제목 2줄, 규모는 서브타이틀 한 줄
+    eyebrow:       "1차 계약금 1천만원｜선착순 동호수 지정",
+    brand:         "ACMER 아크메르 동탄 · 포스코이앤씨",
+    title:         "동탄 하이퍼엔드\n랜드마크의 탄생",
+    subtitle:      "최고 49층 · 총 1,808세대",
     bgColor:       "linear-gradient(to bottom, rgb(120 160 205), rgb(200 220 240))",
-    accentKeyword:  ["하이퍼엔드", "1,808세대"],
-    highlight: {
-      label:  "1차 계약금",
-      value:  "1천",
-      unit:   "만원",
-      desc:   "선착순 동호수 지정 (일부타입)",
-    },
+    accentKeyword:  ["하이퍼엔드"],
     image: {
       src:    "/apt/acmer-dongtan/1.webp",
       alt:    "아크메르 동탄 대표 이미지",
@@ -207,14 +201,6 @@ const config = {
       textOverlay:  "linear-gradient(to bottom, rgba(12,22,42,0.85) 0%, rgba(12,22,42,0.5) 40%, rgba(12,22,42,0) 70%)",
     },
 
-    // 히어로 핵심 혜택(1차 계약금) 카드
-    highlight: {
-      borderColor:     "rgba(201,164,106,0.8)",
-      valueGradient:   "linear-gradient(180deg, #fff3d6 0%, #c9a46a 100%)",
-      labelBackground: "#c9a46a",
-      labelColor:      "#13213c",
-    },
-
     // 사진 카드 섹션(프리미엄·커뮤니티·특화) — 미지정 시 기본 테라코타라 현장 색으로 지정
     FeatureSection: {
       accent:        "#13213c",
@@ -231,14 +217,10 @@ const config = {
 
     // 히어로 배지 (eyebrow)
     eyebrow: {
-      color:       "#ffffff",
-      borderColor: "rgba(255,255,255,0.6)",
-      fontSize:    "1rem",
-    },
-    // 긴급 배지 (eyebrowUrgent)
-    eyebrowUrgent: {
-      color:       "#ffe0a3",
-      borderColor: "rgba(255,224,163,0.6)",
+      color:       "#f0cf8e",
+      borderColor: "rgba(240,207,142,0.7)",
+      background:  "rgba(12,22,42,0.45)",
+      fontSize:    "0.9rem",
     },
 
     // 히어로 브랜드명
@@ -249,13 +231,13 @@ const config = {
     // 히어로 메인 타이틀
     title: {
       color:       "#ffffff",
-      fontSize:    "clamp(1.4rem,7vw,2.5rem)",
+      fontSize:    "clamp(1.9rem,9vw,2.8rem)",
       accentColor: "#f0cf8e",
     },
     // 히어로 서브타이틀
     subtitle: {
       color:    "rgb(255, 255, 255)",
-      fontSize: "1rem",
+      fontSize: "0.95rem",
     },
 
     // 상담 신청 섹션 배경

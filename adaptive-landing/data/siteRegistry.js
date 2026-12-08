@@ -26,6 +26,7 @@ import cheongnaArkonePrugio3 from './sites/cheongna-arkone-prugio-3'
 import cheongnaArkonePrugio32 from './sites/cheongna-arkone-prugio-3-2'
 import cheongnaArkonePrugio4 from './sites/cheongna-arkone-prugio-4'
 import cheongnaArkonePrugio42 from './sites/cheongna-arkone-prugio-4-2'
+import cheongnaArkonePrugio5 from './sites/cheongna-arkone-prugio-5'
 import forenaIncheonHagik from './sites/forena-incheon-hagik'
 import cityOciel9 from './sites/city-ociel-9'
 import cityOciel92 from './sites/city-ociel-9-2'
@@ -99,6 +100,7 @@ const sites = [
   cheongnaArkonePrugio32,
   cheongnaArkonePrugio4,
   cheongnaArkonePrugio42,
+  cheongnaArkonePrugio5,
   forenaIncheonHagik,
   cityOciel9,
   cityOciel92,

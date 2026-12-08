@@ -112,6 +112,8 @@ const adaptiveLandingPointers = [
   { slug: "cheongna-arkone-prugio-4", subdomain: "청라아크원푸르지오d", template: "adaptive-landing" },
   // 청라 아크원 푸르지오d2(2026-12-03) — 청라아크원푸르지오d 복제 추가 링크, 한글도메인 청라아크원푸르지오d2.addupapt.kr
   { slug: "cheongna-arkone-prugio-4-2", subdomain: "청라아크원푸르지오d2", template: "adaptive-landing" },
+  // 청라 아크원 푸르지오5(2026-12-08) — 한글도메인 청라아크원푸르지오e.addupapt.kr
+  { slug: "cheongna-arkone-prugio-5", subdomain: "청라아크원푸르지오e", template: "adaptive-landing" },
   { slug: "forena-incheon-hagik", subdomain: "포레나인천학익", template: "adaptive-landing" },
   { slug: "city-ociel-9", subdomain: "시티오씨엘9단지", template: "adaptive-landing" },
   { slug: "city-ociel-9-2", subdomain: "c시티오씨엘9단지", template: "adaptive-landing" },

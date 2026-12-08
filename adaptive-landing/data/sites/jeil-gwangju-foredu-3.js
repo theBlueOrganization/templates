@@ -6,10 +6,11 @@
 //   - telNumber: 1555-1623 (헤더·하단 고정바 등 전화 버튼 전체)
 //   - adminPhones: 상담 접수 알림 수신번호 010-3786-9308(카카오 알림톡·실패 시 SMS — 원본과 동일 방식)
 //   - projectName: 내부 구분용 "...3"(SMS/알림톡·시트 탭), 고객에게 보이는 제목(metaTitle)은 원본과 동일
-import original, { withInterestFree } from './jeil-gwangju-foredu'
+import original, { withInterestFree, withDecEventPopup } from './jeil-gwangju-foredu'
 
 // 2026-12-08: 중도금 이자 후불제 → 중도금 무이자(분양조건 카드·팝업 이미지 2장) — 원본 하단 withInterestFree 참고
-const base = withInterestFree(original)
+// 2026-12-08: 팝업 1번 → 12월 연말 감사 대축제 전단, 4번 청약 체크리스트 제외 — 원본 하단 withDecEventPopup 참고
+const base = withDecEventPopup(withInterestFree(original))
 
 const config = {
   ...base,

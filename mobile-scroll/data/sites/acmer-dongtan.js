@@ -168,25 +168,36 @@ const config = {
       navLabel: "평면도",
       title:    "평면도",
       subtitle: "전용 84㎡부터 펜트하우스까지 17개 타입",
-      tabWrap:  true,
+      // 단지(95/99) 탭 → 타입 서브탭 2단계 — 17개 타입을 한 번에 나열하지 않도록
+      tabCompact: true,
       tabs: [
-        { label: "95-84C",    images: [{ src: "/apt/acmer-dongtan/7-1.webp",  alt: "아크메르 동탄 95 84C 평면도" }] },
-        { label: "95-84F",    images: [{ src: "/apt/acmer-dongtan/7-2.webp",  alt: "아크메르 동탄 95 84F 평면도" }] },
-        { label: "95-116A",   images: [{ src: "/apt/acmer-dongtan/7-3.webp",  alt: "아크메르 동탄 95 116A 평면도" }] },
-        { label: "95-116B",   images: [{ src: "/apt/acmer-dongtan/7-4.webp",  alt: "아크메르 동탄 95 116B 평면도" }] },
-        { label: "95-128A",   images: [{ src: "/apt/acmer-dongtan/7-5.webp",  alt: "아크메르 동탄 95 128A 평면도" }] },
-        { label: "95-129B",   images: [{ src: "/apt/acmer-dongtan/7-6.webp",  alt: "아크메르 동탄 95 129B 평면도" }] },
-        { label: "95-PH184B", images: [{ src: "/apt/acmer-dongtan/7-7.webp",  alt: "아크메르 동탄 95 PH184B 평면도" }] },
-        { label: "95-PH188A", images: [{ src: "/apt/acmer-dongtan/7-8.webp",  alt: "아크메르 동탄 95 PH188A 평면도" }] },
-        { label: "99-84A",    images: [{ src: "/apt/acmer-dongtan/7-9.webp",  alt: "아크메르 동탄 99 84A 평면도" }] },
-        { label: "99-84B",    images: [{ src: "/apt/acmer-dongtan/7-10.webp", alt: "아크메르 동탄 99 84B 평면도" }] },
-        { label: "99-84C",    images: [{ src: "/apt/acmer-dongtan/7-11.webp", alt: "아크메르 동탄 99 84C 평면도" }] },
-        { label: "99-84D",    images: [{ src: "/apt/acmer-dongtan/7-12.webp", alt: "아크메르 동탄 99 84D 평면도" }] },
-        { label: "99-84E",    images: [{ src: "/apt/acmer-dongtan/7-13.webp", alt: "아크메르 동탄 99 84E 평면도" }] },
-        { label: "99-99A",    images: [{ src: "/apt/acmer-dongtan/7-14.webp", alt: "아크메르 동탄 99 99A 평면도" }] },
-        { label: "99-PH148E", images: [{ src: "/apt/acmer-dongtan/7-15.webp", alt: "아크메르 동탄 99 PH148E 평면도" }] },
-        { label: "99-PH158D", images: [{ src: "/apt/acmer-dongtan/7-16.webp", alt: "아크메르 동탄 99 PH158D 평면도" }] },
-        { label: "99-PH162C", images: [{ src: "/apt/acmer-dongtan/7-17.webp", alt: "아크메르 동탄 99 PH162C 평면도" }] },
+        {
+          label: "아크메르 동탄 95",
+          subTabs: [
+            { label: "84C", images: [{ src: "/apt/acmer-dongtan/7-1.webp", alt: "아크메르 동탄 95 84C 평면도" }] },
+            { label: "84F", images: [{ src: "/apt/acmer-dongtan/7-2.webp", alt: "아크메르 동탄 95 84F 평면도" }] },
+            { label: "116A", images: [{ src: "/apt/acmer-dongtan/7-3.webp", alt: "아크메르 동탄 95 116A 평면도" }] },
+            { label: "116B", images: [{ src: "/apt/acmer-dongtan/7-4.webp", alt: "아크메르 동탄 95 116B 평면도" }] },
+            { label: "128A", images: [{ src: "/apt/acmer-dongtan/7-5.webp", alt: "아크메르 동탄 95 128A 평면도" }] },
+            { label: "129B", images: [{ src: "/apt/acmer-dongtan/7-6.webp", alt: "아크메르 동탄 95 129B 평면도" }] },
+            { label: "PH184B", images: [{ src: "/apt/acmer-dongtan/7-7.webp", alt: "아크메르 동탄 95 PH184B 평면도" }] },
+            { label: "PH188A", images: [{ src: "/apt/acmer-dongtan/7-8.webp", alt: "아크메르 동탄 95 PH188A 평면도" }] },
+          ],
+        },
+        {
+          label: "아크메르 동탄 99",
+          subTabs: [
+            { label: "84A", images: [{ src: "/apt/acmer-dongtan/7-9.webp", alt: "아크메르 동탄 99 84A 평면도" }] },
+            { label: "84B", images: [{ src: "/apt/acmer-dongtan/7-10.webp", alt: "아크메르 동탄 99 84B 평면도" }] },
+            { label: "84C", images: [{ src: "/apt/acmer-dongtan/7-11.webp", alt: "아크메르 동탄 99 84C 평면도" }] },
+            { label: "84D", images: [{ src: "/apt/acmer-dongtan/7-12.webp", alt: "아크메르 동탄 99 84D 평면도" }] },
+            { label: "84E", images: [{ src: "/apt/acmer-dongtan/7-13.webp", alt: "아크메르 동탄 99 84E 평면도" }] },
+            { label: "99A", images: [{ src: "/apt/acmer-dongtan/7-14.webp", alt: "아크메르 동탄 99 99A 평면도" }] },
+            { label: "PH148E", images: [{ src: "/apt/acmer-dongtan/7-15.webp", alt: "아크메르 동탄 99 PH148E 평면도" }] },
+            { label: "PH158D", images: [{ src: "/apt/acmer-dongtan/7-16.webp", alt: "아크메르 동탄 99 PH158D 평면도" }] },
+            { label: "PH162C", images: [{ src: "/apt/acmer-dongtan/7-17.webp", alt: "아크메르 동탄 99 PH162C 평면도" }] },
+          ],
+        },
       ],
     },
   ],
@@ -197,6 +208,18 @@ const config = {
       curtainColor: "#13213c",  // 아크메르 로고 네이비
       // 밝은 하늘 위 흰 타이틀 가독성용 — 상단만 네이비로 살짝 눌러 줌
       textOverlay:  "linear-gradient(to bottom, rgba(12,22,42,0.85) 0%, rgba(12,22,42,0.5) 40%, rgba(12,22,42,0) 70%)",
+    },
+
+    // 단지배치·평면도 탭 — 선택된 단지 탭은 네이비, 평면 타입 서브탭은 골드
+    ImageSection_tabActive: {
+      background:  "#13213c",
+      borderColor: "#13213c",
+      color:       "#ffffff",
+    },
+    ImageSection_subTabActive: {
+      background:  "#c9a46a",
+      borderColor: "#c9a46a",
+      color:       "#13213c",
     },
 
     // 상단 메뉴바 선택 항목 — 기본 파랑 대신 현장 네이비

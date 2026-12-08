@@ -1,0 +1,28 @@
+// 제일풍경채 광주 포에듀(4차 분양팀용) — jeil-gwangju-foredu.js를 그대로 가져와 번호·도메인만 바꾼 사이트.
+// 콘텐츠·이미지(public/apt/jeil-gwangju-foredu/)는 원본과 동일하게 공유 — 원본 상단 주석 참고.
+//
+// 이 사이트만의 차이점(2026-12-08 사용자 요청):
+//   - subdomain: 제일풍경채광주포에듀4.addupapt.kr (원본·2차·3차와 별도 도메인)
+//   - telNumber: 1833-6561 (헤더·하단 고정바 등 전화 버튼 전체)
+//   - adminPhones: 상담 접수 알림 수신번호 010-2707-5551(카카오 알림톡·실패 시 SMS — 원본과 동일 방식)
+//   - projectName: 내부 구분용 "...4"(SMS/알림톡·시트 탭), 고객에게 보이는 제목(metaTitle)은 원본과 동일
+import original, { withInterestFree, withDecEventPopup } from './jeil-gwangju-foredu'
+
+// 2026-12-08: 중도금 이자 후불제 → 중도금 무이자(분양조건 카드·팝업 이미지 2장) — 원본 하단 withInterestFree 참고
+// 2026-12-08: 팝업 1번 → 12월 연말 감사 대축제 전단, 4번 청약 체크리스트 제외 — 원본 하단 withDecEventPopup 참고
+const base = withDecEventPopup(withInterestFree(original))
+
+const config = {
+  ...base,
+  slug: 'jeil-gwangju-foredu-4',
+  // 제일풍경채광주포에듀4.addupapt.kr → /apt/jeil-gwangju-foredu-4 (middleware.js)
+  subdomain: '제일풍경채광주포에듀4',
+  projectName: '제일풍경채 광주 포에듀4',
+  metaTitle: '제일풍경채 광주 포에듀',
+  telNumber: '1833-6561',
+  // 상담신청 알림 수신번호(4차 분양팀 전용)
+  adminPhones: ['01027075551'],
+  sheetTab: '제일풍경채광주포에듀4',
+}
+
+export default config

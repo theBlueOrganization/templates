@@ -257,3 +257,35 @@ const config = {
 }
 
 export default config
+
+// 2026-12-08 요청 '중도금 이자 후불제(대출이자 일부지원) → 중도금 무이자로 전체 변경' — 2차(-2)·3차(-3) 분양팀 사이트에만 적용.
+//   분양조건(EXCLUSIVE OFFER) 카드 문구와, 문구가 이미지에 박힌 팝업 2장(계약 이벤트 혜택·특별한 분양조건)을
+//   '중도금 무이자'로 덮어쓴 이미지(*-nf.webp)로 교체. 원본 사이트는 그대로.
+const NF_IMAGES = {
+  [`${IMG}/popup.webp`]: {
+    src: `${IMG}/popup-nf.webp`,
+    alt: '청약·계약 이벤트 — 청약하면 상품권이 팡! 계약하면 이자가 뚝! 청약 이벤트: 신세계 상품권 5만원 지급(특별공급·1순위 청약고객, 참여기간 11월 16일~17일, 지급기간 11월 28일~30일, 신분증 지참). 계약 이벤트: 청약 후 계약 시 600만원 지원(청약신청 이후 정당계약자, 예비당첨자 포함 · 중도금 무이자)',
+  },
+  [`${IMG}/popup-offer.webp`]: {
+    src: `${IMG}/popup-offer-nf.webp`,
+    alt: '특별한 분양조건 — 1차 계약금 500만원(계약금 5%), 중도금 무이자, 6개월 후 전매가능(당첨자 발표일로부터), 수도권 비규제지역 수혜단지',
+  },
+}
+
+export function withInterestFree(site) {
+  const jeil = site.signature.jeil
+  return {
+    ...site,
+    signature: {
+      ...site.signature,
+      jeil: {
+        ...jeil,
+        popup: { ...jeil.popup, images: jeil.popup.images.map((img) => ({ ...img, ...NF_IMAGES[img.src] })) },
+        offer: {
+          ...jeil.offer,
+          items: jeil.offer.items.map((it) => (it.icon === `${IMG}/offer-icon-02.png` ? { ...it, small: '중도금', strong: '무이자' } : it)),
+        },
+      },
+    },
+  }
+}

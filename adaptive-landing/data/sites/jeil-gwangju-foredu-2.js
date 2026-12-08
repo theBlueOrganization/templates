@@ -6,7 +6,10 @@
 //   - telNumber: 1844-1608 (헤더·하단 고정바 등 전화 버튼 전체)
 //   - projectName: 내부 구분용 "...2"(SMS/알림톡·시트 탭), 고객에게 보이는 제목(metaTitle)은 원본과 동일
 //   - adminPhones: 상담 접수 알림 수신번호 010-8552-3715(2026-12-07 변경, 카카오 알림톡·실패 시 SMS — 원본과 동일 방식)
-import base from './jeil-gwangju-foredu'
+import original, { withInterestFree } from './jeil-gwangju-foredu'
+
+// 2026-12-08: 중도금 이자 후불제 → 중도금 무이자(분양조건 카드·팝업 이미지 2장) — 원본 하단 withInterestFree 참고
+const base = withInterestFree(original)
 
 const config = {
   ...base,

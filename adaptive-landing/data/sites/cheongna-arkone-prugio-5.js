@@ -1,12 +1,29 @@
 // 청라 아크원 푸르지오5 (청라아크원푸르지오e.addupapt.kr) — 5차 분양팀 사이트(2026-12-08).
-// 대표번호 1811-4166, 상담 알림 010-4441-1561. 푸르지오4(d) 설정을 복제하되 공식 홈페이지형 화면(arkoneOfficial)
-// 대신 기본 시그니처 스크롤 화면(히어로 → 사업개요 → 입지환경 → 프리미엄 → 세대안내 → 관심고객등록)을 사용.
-// 이미지: 시행사 전달 "261105_청라아크원푸르지오_CG및전단시안" — 메인투시도(히어로·OG), 조감도(사업개요),
-// 주경투시도(오피스텔측, 프리미엄 배경), APT 평면도 84A~D·103A~B(확장기본형, 여백 잘라 webp 변환).
-// 문구는 같은 자료의 A4 전단(1105) 기준. 단지 배치도·동호수표·OT 평면도는 자료에 없어 단지안내 섹션은 뺌.
+// 대표번호 1811-4166, 상담 알림 010-4441-1561.
+// 화면: 요청 반영(2026-12-08 '제일풍경채 광주 포에듀 같은 스타일로') — 제일풍경채 광주 포에듀와 같은
+//   띠 인트로(signature.bandIntro → SignatureBandIntro) + 공식 홈페이지형 화면(signature.jeil → SignatureJeilOfficial)에
+//   아크원 콘텐츠를 넣고, 색만 아크원 딥그린(theme)으로 바꿈.
+//   메인 비주얼 → (신분평 구조) 아크원이란·ARK-ONE·사업개요 → 단지설계 → PREMIUM 6 → (신분평 구조) 입지 →
+//   SPECIAL VALUE → BRAND → 세대안내(평면도 탭) → 오시는 길·방문예약.
+// 이미지(/apt/cheongna-arkone-prugio-5/):
+//   시행사 전달 "261105_청라아크원푸르지오_CG및전단시안" — 메인투시도(히어로·인트로·OG·방문예약 배경), 조감도(단지설계),
+//   주경투시도(오피스텔측, 브랜드 배경), APT 평면도 84A~D·103A~B(확장기본형, 여백 잘라 webp), A4 전단 2면 위치도(크롭).
+//   프리미엄·입지 카드 사진은 기존 아크원 사이트에서 쓰던 공식 홈페이지 이미지를 잘라 씀.
+// 문구는 같은 자료의 A4 전단(1105) 기준(GRAND OPEN·청약일정 등 날짜성 내용은 뺌). 배치도·동호수표·OT 평면도는 자료에 없음.
 //
 // 청라 아크원 푸르지오 — 인천 서해구 청라동 86-1(청라국제도시 M5BL), 지하5~지상49층 6개동
 // APT 868세대(84/103㎡) + OT 987실(105/121/136㎡). 시행 (주)청라스마트시티, 시공 (주)대우건설.
+const IMG = '/apt/cheongna-arkone-prugio-5'
+const A = '/apt/cheongna-arkone-prugio'
+
+const NOTE = 'ⓘ 상기 CG 및 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다.'
+
+const unitTab = (type, w, h) => ({
+  label: `${type.replace(/[A-D]$/, '')}㎡${type.slice(-1)}`,
+  info: `APT 전용 ${type.replace(/[A-D]$/, '')}㎡ · 확장기본형`,
+  image: { src: `${IMG}/unit-${type.toLowerCase()}.webp`, width: w, height: h, alt: `APT ${type} 타입 평면도(확장기본형)` },
+})
+
 const config = {
   slug: 'cheongna-arkone-prugio-5',
   subdomain: '청라아크원푸르지오e',
@@ -16,18 +33,6 @@ const config = {
   shortName: '청라 아크원 푸르지오',
   telNumber: '1811-4166',
   ogImage: 'https://adaptive-landing-ochre.vercel.app/apt/cheongna-arkone-prugio-5/og.jpg', // 메인투시도
-  // 출처: 공식 사이트 token.css 원문(2026-09-16) — primary-500/primary-900/secondary-500/secondary-100
-  colorTheme: {
-    navy: '#004B45',
-    ink: '#002521',
-    cream: '#F3F0EC',
-    gold: '#8B7F71',
-  },
-  // 출처: 공식 사이트 font.css/token.css 원문(2026-09-16) — --font-base: "SUIT", "Pretendard", sans-serif
-  webfont: {
-    family: "'SUIT', 'Pretendard', var(--font-noto-sans-kr, 'Noto Sans KR'), sans-serif",
-    cssUrl: 'https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css',
-  },
   adminPhones: ['01044411561'],
   sheetId: '',
   sheetTab: '청라아크원푸르지오5',
@@ -37,27 +42,6 @@ const config = {
     name: '주식회사 더블루파트너스',
     bizNumber: '789-81-03093',
     email: 'contact@addup.kr',
-  },
-
-  // 관심고객등록 섹션·방문예약 팝업을 카드형 "방문예약 신청" 폼(ArkoneApplyForm)으로 — 요청 반영(2026-10-23)
-  applyForm: {
-    title: '방문예약 신청',
-    desc: '방문 희망일과 시간을 남겨주시면 확인 후 연락드립니다.',
-    // 요청 반영(2026-11-25) — 성명 옆 "(청약신청자와 동일)", "청약은 누가 하시나요?", 청약 안내 문구 등 청약 관련 항목을 모두 숨김
-    noSubscription: true,
-    submitLabel: '방문예약 신청하기',
-    // 이용약관 전문 보기 — 시행사 요청(2026-10-23) "개인정보 수집 및 이용 안내" 표 형식.
-    // 실제 접수·운영은 더블루파트너스가 하므로 처리 위탁(수탁자) 줄과 동의 거부권 줄을 더하고,
-    // 수집 항목은 이 폼이 실제로 받는 항목으로 구체화함
-    privacyTable: [
-      ['개인정보처리자', '㈜청라스마트시티'],
-      ['개인정보 처리 수탁자', '㈜더블루파트너스 (홈페이지 운영, 관심고객 접수 및 관리)'],
-      ['수집방법', '공식 홈페이지 고객 등록, 현장 QR 및 고객이 직접 동의한 접수 경로'],
-      ['수집 항목', '성명, 휴대전화번호, 방문희망일시'],
-      ['이용 목적', '분양상담, 견본주택 오픈, 분양일정, 계약, 미분양·잔여세대 및 분양 관련 이벤트 안내 등 분양 홍보와 판매 권유'],
-      ['보유·이용기간', '아파트·오피스텔·상업시설 중 마지막 상품의 전 세대 분양계약 체결일로부터 90일까지. 단, 동의 철회 또는 이용 목적 달성 시 지체 없이 파기'],
-      ['동의 거부 권리', '개인정보 수집 및 이용에 대한 동의를 거부할 수 있으며, 거부 시 방문예약 접수가 제한될 수 있습니다.'],
-    ],
   },
 
   visitTimeOptions: [
@@ -72,342 +56,275 @@ const config = {
   ],
 
   signature: {
-    header: {
-      // 출처: 공식 사이트 공용 워드마크(/resources/img/common/logotype.svg, 원본 161x26 black) —
-      // 헤더 배경이 스크롤 여부와 무관하게 항상 --navy(딥그린 #004B45)라 흰색 버전만 사용
-      logo: { src: '/apt/cheongna-arkone-prugio/logo-white.svg', alt: '청라 아크원 푸르지오', width: 161, height: 26 },
-      // 요청 반영 — 기본 로고 폭(140/190/220px)이 가로로 긴 워드마크(161x26, 약 6.2:1) 특성상
-      // 너무 넓고 커 보여서 축소
-      logoSize: { base: 96, lg: 130, xl: 150 },
-      gnb: ['사업개요', '입지환경', '프리미엄', '세대안내', '관심고객등록'],
-      quickCtaLabel: '관심고객등록',
-      phone: '1811-4166',
-    },
-
-    // PC 우측 고정 사이드 퀵메뉴 — 공식 사이트가 fullPage.js 기반 풀스크린 스크롤 구조라 화면
-    // 우측에 항상 떠 있는 섹션 내비게이션을 쓰는 것을 참고해 추가(osan-heritage-xi-x와 동일 컴포넌트)
-    quickMenu: {
-      brand: '청라 아크원 푸르지오',
-      phoneLabel: '분양문의',
-      phone: '1811-4166',
-      favoriteLabel: '관심고객',
-      menuLabel: 'MENU',
-      ctaTargetId: 'vip-reservation',
-      deskText: '청라 아크원 푸르지오\n관심고객등록을 도와드립니다.',
-      address: '인천광역시 서구 청라동 86-1번지 일원',
-      tagline: 'ABSOLUTE REMARKABLE ONE',
-      items: [
-        { num: '01', label: 'MAIN', sub: '메인페이지', targetId: 'hero' },
-        { num: '02', label: 'OVERVIEW', sub: '사업개요', targetId: 'overview' },
-        { num: '03', label: 'LOCATION', sub: '입지환경', targetId: 'location' },
-        { num: '04', label: 'PREMIUM', sub: '프리미엄', targetId: 'premium-value' },
-        { num: '05', label: 'UNIT', sub: '세대안내', targetId: 'unit-plan' },
-        { num: '06', label: 'CONTACT', sub: '관심고객등록', targetId: 'vip-reservation' },
-      ],
-    },
-
-    hero: {
-      // 요청 반영 — 기본 오버레이(radial-gradient로 가장자리를 85% 검게 덮는 비네트)가 사진을
-      // 거의 검은 배경처럼 보이게 만들어서 완전히 끔. 공식 사이트 메인 비주얼도 사진 위에 별도
-      // 어두운 스크림 없이 워드마크만 얹는 방식이라 실제 디자인에도 더 가까움
-      overlay: false,
-      // 요청 반영 — 문구를 가운데 대신 좌측정렬로 배치
-      align: 'left',
-      // 요청 반영(참고 화면 캡처) — 문구를 세로 중앙 대신 상단(하늘 배경 위)에 배치
-      contentTop: true,
-      // 요청 반영(참고 화면 캡처) — 큰 3줄 영문 헤드라인 → 국문 서브타이틀 → 스파클 구분선 → 작은
-      // 소제목 → 이니셜(A·R·K·O) 강조 태그라인 → 하단 안내 카피 순서의 포스터형 레이아웃.
-      // SignatureHero에 이 순서를 그리는 전용 분기(contentVariant: 'poster')를 새로 추가함
-      contentVariant: 'poster',
-      // 참고 화면 문구 전부 흰색이라 순백색으로 통일(오버레이를 껐으니 사진 위 가독성 확보를 위해
-      // 텍스트 그림자는 keepTextShadow로 유지)
-      textColor: '#FFFFFF',
-      keepTextShadow: true,
-      titleLine1: 'CHEONG NA',
-      titleLine2: 'ARK-ONE',
-      titleLine3: 'PRUGIO',
-      subtitleKr: '청라 아크원 푸르지오',
-      taglineLabel: '아크원(ARK-ONE)이란?',
-      // "ABSOLUTE REMARKABLE ONE"에서 ARK-ONE을 이루는 이니셜(A·R·K·O)만 크게 강조
-      tagline: [
-        { text: 'A', big: true },
-        { text: 'bsolute ' },
-        { text: 'R', big: true },
-        { text: 'emar' },
-        { text: 'K', big: true },
-        { text: 'able ' },
-        { text: 'O', big: true },
-        { text: 'ne' },
-      ],
-      eyebrowLine1: '청라의 절대적 기준이 될',
-      eyebrowLine2: '단 하나의 주거명작을 상징',
-      // 출처: 시행사 전달 CG 청라M5_메인투시도_1019.jpg(2400px webp)
-      bgImage: { src: '/apt/cheongna-arkone-prugio-5/hero-bg.webp', alt: '청라 아크원 푸르지오 메인 투시도 — ABSOLUTE REMARKABLE ONE' },
-      // 같은 메인투시도에서 타워 부분만 세로로 잘라낸 모바일 전용(750x1380) — 768px 미만에서 사용
-      bgImageMobile: { src: '/apt/cheongna-arkone-prugio-5/hero-bg-mobile.webp', alt: '청라 아크원 푸르지오 메인 투시도(모바일) — ABSOLUTE REMARKABLE ONE' },
-      mobileBar: {
-        announcements: [{ badge: '안내', textStrong: '청라 아크원 푸르지오', textLight: ' 공식 안내센터입니다.' }],
-        bubbleText: '관심고객등록 시 분양소식을 가장 먼저 안내드립니다',
-        callLabel: '전화상담',
-        visitLabel: '관심고객등록',
+    jeil: {
+      // 아크원 브랜드 컬러(공식 사이트 token.css — primary-500 #004B45 / primary-900 #002521 / secondary #8B7F71)
+      theme: { '--slate': '#004B45', '--ink': '#002521', '--leaf': '#C9B99A' },
+      scrollTarget: 'concept',
+      copyBlock: '| M5BL |',
+      // 헤더 왼쪽 — 청라 아크원 푸르지오 공식 워드마크(161x26). 히어로 위 흰색, 스크롤 후 검정
+      logo: {
+        light: { src: `${A}/logo-white.svg`, alt: '청라 아크원 푸르지오', width: 161, height: 26 },
+        dark: { src: `${A}/logo.svg`, alt: '청라 아크원 푸르지오', width: 161, height: 26 },
       },
-    },
-
-    // 출처: 공식 사이트 /pages/overview 원문 그대로(2026-09-16)
-    summary: {
-      id: 'overview',
-      navLabel: 'overview',
-      title: '청라 아크원 푸르지오',
-      subtitle: '청라국제도시 주상복합용지 M5BL, 청라를 대표하는 푸르지오 대규모 브랜드타운',
-      // 출처: 시행사 전달 CG 청라M5_조감도_1019.jpg
-      photo: { src: '/apt/cheongna-arkone-prugio-5/overview-photo.webp', alt: '청라 아크원 푸르지오 조감도' },
-      notice: '※ 본 페이지에 사용된 CG, 이미지 및 내용은 소비자의 이해를 돕기 위한 사전홍보용으로 인·허가 과정 등에 따라 변경될 수 있고 실제와 다를 수 있습니다.',
-      specItems: [
-        { label: '사업명', value: '청라 아크원 푸르지오' },
-        { label: '대지위치', value: '인천광역시 서구 청라동 86-1번지 (청라국제도시 주상복합용지 M5BL)' },
-        { label: '대지면적', value: '35,306.00㎡ (10,680.07평)' },
-        { label: '건축규모', value: ['지하 5층 ~ 지상 49층, 총 6개동', 'APT 868세대(전용 84㎡·103㎡), OT 987실(전용 105㎡·121㎡·136㎡)', '근린생활시설 1~2층'] },
-        {
-          label: '연면적',
-          value: [
-            'APT 173,952.7508㎡ (52,620.7071평)',
-            'OT 245,645.4826㎡ (74,307.7585평)',
-            '근린생활시설 4,959.8424㎡ (1,500.3523평)',
+      // 헤더 오른쪽 브랜드 심볼(PRUGIO 심볼) · 푸터 로고(워드마크 흰색)
+      brandLogo: {
+        alt: 'PRUGIO',
+        white: `${IMG}/brand-symbol-white.svg`,
+        color: `${IMG}/brand-symbol.svg`,
+        footer: `${A}/logo-white.svg`,
+        footerWidth: 161,
+        footerHeight: 26,
+      },
+      nav: [
+        { id: 'overview', label: '사업개요' },
+        { id: 'complex-plan', label: '단지설계' },
+        { id: 'premium', label: '프리미엄' },
+        { id: 'location', label: '입지환경' },
+        { id: 'offer', label: '분양조건' },
+        { id: 'brand', label: '브랜드' },
+        { id: 'plans', label: '세대안내' },
+        { id: 'contact', label: '방문예약' },
+      ],
+      hero: {
+        bg: `${IMG}/hero-bg.webp`,
+        bgMobile: `${IMG}/hero-bg-mobile.webp`,
+        alt: '청라 아크원 푸르지오 메인 투시도',
+        // 전단 1면 메인 카피
+        lead: '청라의 정점을 빛내는',
+        title: '푸르지오의 완성',
+        nameBold: '청라 아크원',
+        nameLight: '푸르지오',
+        block: '| M5BL |',
+        ringText: 'ARK-ONE PRUGIO · ARK-ONE PRUGIO · ',
+        registerLabel: '관심고객등록',
+        open: { date: '1,855', label: '가구 대단지' },
+        note: 'ⓘ 상기 CG 및 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다.',
+      },
+      complexPlan: {
+        aerial: { src: `${IMG}/overview-photo.webp`, alt: '청라 아크원 푸르지오 조감도' },
+        verticalEn: 'COMPLEX PLAN',
+        verticalKo: '청라 아크원 푸르지오 단지설계',
+        titleBold: '지하 5층 ~ 지상 49층,',
+        titleLight: '청라의 새로운 랜드마크',
+        desc: '총 6개동 1,855가구(APT 868세대 · OT 987실) 규모로\n청라국제도시 주상복합용지 M5BL에 들어서는 푸르지오 대규모 브랜드타운입니다.',
+        items: [
+          { img: `${IMG}/cp-01.webp`, width: 430, height: 269, alt: '청라 아크원 푸르지오 메인 투시도', en: 'APARTMENT', name: 'APT 868세대', desc: '전용 84㎡ · 103㎡\n분양가 상한제 적용 아파트' },
+          { img: `${IMG}/cp-02.webp`, width: 308, height: 192, alt: '청라 아크원 푸르지오 주경 투시도(오피스텔측)', en: 'OFFICETEL', name: 'OT 987실', desc: '전용 105㎡ · 121㎡ · 136㎡\n멀티 발코니와 2.6M 우물천장' },
+          { img: `${IMG}/cp-03.webp`, width: 222, height: 229, alt: '오션·시티뷰 이미지컷', en: 'OCEAN & CITY VIEW', name: '조망 특화', desc: '오션 · 시티뷰를 동시에 누리는\n2면 or 3면 개방구조(일부세대)' },
+        ],
+        note: NOTE,
+      },
+      premium: {
+        bg: `${A}-4/overview-bg.webp`,
+        kicker: '정점을 넘어 완성된 라이프',
+        title: 'PREMIUM',
+        num: '6',
+        // 전단 2면 "PERFECT LIFESTYLE" 항목
+        cards: [
+          { num: '01', img: `${IMG}/pre-01.webp`, alt: '지하철 이미지', small: '서울과 하나되는', title: '교통 네트워크', desc: '강남, 강북을 잇는 국제업무단지역(예정), 청라국제도시역, 경인고속국도 지하화(예정)로 서울이 더 빠르게' },
+          { num: '02', img: `${IMG}/pre-02.webp`, alt: '업무지구 이미지', small: '청라국제업무단지', title: '대표 브랜드타운', desc: '청라의 새로운 주거중심, 청라국제업무단지를 대표하는 푸르지오 브랜드타운의 완성' },
+          { num: '03', img: `${IMG}/pre-03.webp`, alt: '오션뷰 이미지', small: '오션 · 시티뷰', title: '조망 특화', desc: '오션 · 시티뷰를 동시에 누리는 2면 or 3면 개방구조(일부세대)' },
+          { num: '04', img: `${IMG}/pre-04.webp`, alt: '단지 앞 거리 이미지', small: '단지 앞 안전한 통학길', title: '교육 프리미엄', desc: '도보 5분 초교 신설(예정), 중교 신설(계획), 도보거리 경연초·중교, 청라달튼외국인학교' },
+          { num: '05', img: `${IMG}/pre-05.webp`, alt: '거실 이미지', small: '높은 희소가치와', title: '합리적 분양가', desc: '청라가 기다려온 신규공급, 2017년 이후 10년만의 분양가 상한제 공급 아파트(500세대 이상 대단지 기준)' },
+          { num: '06', img: `${IMG}/pre-06.webp`, alt: '수납공간 이미지', small: '공간의 여유와 디자인', title: '수납 & 스타일링', desc: '고급 건식세면대(전 가구), 현관수납 및 드레스룸 특화, 와이드형 팬트리, 멀티 발코니와 2.6M 우물천장(OT)' },
+        ],
+        note: NOTE,
+      },
+      // 요청 반영(2026-12-08 '신분평 에피트 더웨이시티 구조 참고 — 사업개요·입지·브랜드 컨셉/패러다임') —
+      //   신분평(luxe 화면)과 같은 마크업·CSS의 섹션을 SignatureLuxeInsert로 끼워 넣음.
+      //   브랜드 컨셉·패러다임·사업개요는 히어로 다음, 입지는 프리미엄 다음(포에듀의 '광주가 빠르게 변할지도' 자리).
+      luxeBlocks: {
+        // luxe 색 변수를 아크원 딥그린·샌드 톤으로(신분평 palette와 같은 키)
+        palette: {
+          '--navy': '#004B45',
+          '--navy2': '#00564F',
+          '--steel': '#2E6B63',
+          '--sky': '#A8916C',
+          '--skyLight': '#D9C7A6',
+          '--ice': '#F3F0EC',
+          '--mist': '#F8F6F3',
+          '--champ': '#B39C7A',
+          '--deep': '#002521',
+          '--deep-a': '#003A35',
+          '--deep-b': '#002E2A',
+          '--grad-a': '#2E6B63',
+          '--grad-c': '#004B45',
+          '--deep-rgb': '0, 37, 33',
+          '--navy-rgb': '0, 75, 69',
+          '--steel-rgb': '46, 107, 99',
+          '--steel2-rgb': '0, 86, 79',
+          '--sky-rgb': '168, 145, 108',
+          '--skyLight-rgb': '217, 199, 166',
+          '--ink-rgb': '0, 26, 23',
+          '--pale-rgb': '230, 238, 236',
+          '--tint-a': '#F3F0EC',
+          '--tint-b': '#E6EEEC',
+          '--tint-c': '#FAF9F7',
+          '--tint-d': '#F4F6F5',
+          '--tint-e': '#E8EEEC',
+        },
+        // 브랜드 컨셉 — 아크원(ARK-ONE)이란?(전단 1면 문구) + 공식 엠블럼
+        concept: {
+          image: { src: `${A}-4/hero-brand-img.webp`, alt: 'CHEONG NA ARK-ONE PRUGIO 엠블럼', width: 1428, height: 1500 },
+          title: '아크원(ARK-ONE)이란?',
+          acronym: [['A', 'BSOLUTE'], ['R', 'EMAR'], ['K', 'ABLE'], ['ONE', '']],
+          desc: '청라의 절대적 기준이 될\n단 하나의 주거명작을 상징합니다.',
+        },
+        // 패러다임 — 전체 화면 배경(주경투시도) 위 큰 타이틀
+        paradigm: {
+          bg: { src: `${IMG}/premium-intro-bg.webp` },
+          title: 'ARK-ONE',
+          script: 'of Cheongna',
+          lead: '청라의 정점을 빛내는\n푸르지오의 완성',
+          desc: '청라국제업무단지를 대표하는 브랜드타운,\n최고 49층 총 2,911가구(청라 피크원 푸르지오 포함) 규모의\n청라를 대표하는 푸르지오 대규모 브랜드타운이 완성됩니다.',
+        },
+        // 사업개요 — 공식 사이트 사업개요(푸르지오4 summary와 같은 수치), 대지위치는 전단 표기(서해구)
+        overview: {
+          bg: { src: `${IMG}/contact-bg.webp` },
+          small: '청라국제도시 주상복합용지 M5BL\n청라 아크원 푸르지오',
+          lead: '인천 서해구 청라동\n청라국제업무단지 대표 브랜드타운',
+          word: 'ARK-ONE',
+          catch: '지하 5층 ~ 지상 49층\n총 6개동 1,855가구',
+          stats: [
+            { label: '총 가구수', value: '1,855', unit: '가구' },
+            { label: '아파트', pre: '전용 84·103㎡', value: '868', unit: '세대' },
+            { label: '오피스텔', pre: '전용 105·121·136㎡', value: '987', unit: '실' },
+            { label: '건축규모', pre: '지상', value: '49', unit: '층' },
           ],
-        },
-        { label: '주차대수', value: '총 3,124대 (APT 1,389대 · OT 1,695대 · 근린생활시설 40대)' },
-        { label: '시행', value: '(주)청라스마트시티' },
-        { label: '시공', value: '(주)대우건설' },
-      ],
-    },
-
-    // 출처: 공식 사이트 /pages/location 원문 그대로(2026-09-16). 사용자 제공 참고 화면(원형 아이콘
-    // 배지 + 좌측정렬 대형 타이틀 "CENTRAL LOCATION / PRUGIO" + 2열 화이트 카드) 참고 요청 반영 —
-    // SignatureLocation에 icon 전용 카드 변형(iconCard)을 새로 추가해서 구성(사진/번호 없이 원형
-    // 아이콘 배지만 사용, navy/gold 배지색이 카드 순서대로 교차)
-    location: {
-      id: 'location',
-      navLabel: '입지환경',
-      // 요청 반영 — 2줄로 나누지 않고 한 줄로
-      title: 'CENTRAL LOCATION PRUGIO',
-      titleAlign: 'left',
-      titleWeight: 700,
-      // 출처: 공식 사이트 위치안내도 원본(/resources/img/sub/location_map_img.v3.jpg)
-      mapImage: { src: '/apt/cheongna-arkone-prugio/location-map.webp', alt: '청라 아크원 푸르지오 위치 안내도 — 청라국제도시 주변 교통 및 생활 인프라' },
-      features: [
-        {
-          icon: '교통',
-          title: '서울-인천-경기를 잇는 쾌속교통망',
-          desc: '강남까지 바로 잇는 7호선, 국제업무단지역 초역세권(예정), GTX-D·E(계획), 청라하늘대교 개통, 제2외곽순환도로 등',
-        },
-        {
-          icon: 'diamond',
-          badgeVariant: 'gold',
-          title: '완성되고 있는 핵심 개발비전',
-          desc: "하나드림타운('26년 예정), 영상문화복합단지('31년 계획), 인천로봇랜드(예정), 청라시티타워(계획) 등",
-        },
-        {
-          icon: '생활',
-          badgeVariant: 'gold',
-          title: '눈앞에 다가온 트렌디한 생활특권',
-          desc: "복합쇼핑몰+돔구장 형태의 스타필드 청라('28년 개장 예정), 서울아산청라병원('29년 예정), 코스트코 청라점 등",
-        },
-        {
-          icon: 'book',
-          title: '단지 앞 안전한 통학길 안심 교육환경',
-          desc: '도보 5분 초교 신설(예정), 중교 신설(계획), 도보거리 경연초·중교, 청라달튼외국인학교',
-        },
-      ],
-      disclaimer:
-        '※ 본 홈페이지의 위치도는 소비자의 이해를 돕기 위해 제작된 것으로 실제와 다를 수 있습니다. 현황 및 개발 계획은 관계 기관의 발표를 참조해 작성된 것으로 사업계획 및 일정은 당사와 무관하며 추후 변경될 수 있습니다.',
-    },
-
-    // 출처: 공식 사이트 /pages/premium 대표 카피 그대로(2026-09-16), 배경은 프리미엄 03(오션뷰) 사진과
-    // 결이 비슷한 메인 비주얼을 재사용
-    premiumIntro: {
-      // 출처: 시행사 전달 CG 청라M5_주경투시도(오피스텔측)_1016.jpg
-      bgImage: { src: '/apt/cheongna-arkone-prugio-5/premium-intro-bg.webp', alt: '청라 아크원 푸르지오 주경 투시도(오피스텔측)' },
-      titleLine1: '공간의 특별함도 자부심의 높이도',
-      // 요청 반영 — "정점을 넘어 완성된 라이프로"와 "청라 아크원 푸르지오"를 한 줄로 잇지 않고
-      // 별도 줄로 분리(공식 사이트 프리미엄 페이지 원문 줄바꿈과 동일)
-      titleLine2: '정점을 넘어 완성된 라이프로\n청라 아크원 푸르지오',
-      descLine1: '총 2,911가구(청라 피크원 푸르지오 포함) 규모의',
-      descLine1Accent: ['2,911가구'],
-      descLine2: '청라를 대표하는 푸르지오 대규모 브랜드타운을 완성합니다.',
-    },
-
-    // 출처: 공식 사이트 /pages/premium(2026-09-16). 공식 페이지 실제 구조를 다시 확인해보니 카드
-    // 그리드가 아니라 "PREMIUM 01~05" 각 항목이 텍스트+사진 좌우 분할로 지그재그(홀/짝수마다 좌우
-    // 반전)로 이어지는 구성이었음 — premiumSplits(SignaturePremiumSplit)로 교체해서 원본에 더
-    // 가깝게 재구성. premiumValue는 이 템플릿에서 필수 섹션이라 뺄 수 없어, 아래 premiumSplits와
-    // 내용이 겹치지 않도록 사진 없이 숫자+제목만 있는 짧은 인덱스 스트립으로 축소
-    premiumValue: {
-      id: 'premium-value',
-      navLabel: '프리미엄',
-      eyebrow: 'PREMIUM VALUE',
-      titlePlain: '청라 아크원 푸르지오 ',
-      titleAccent: 'PREMIUM 5',
-      cardTextAlign: 'center',
-      cards: [
-        { num: '01', title: ['총 2,911가구', '브랜드타운'], desc: ['청라를 대표하는', '푸르지오 대규모 타운'] },
-        { num: '02', title: ['국제업무단지', '센트럴 라이프'], desc: ['청라의 중심으로', '완성되는 주거 가치'] },
-        { num: '03', title: ['오션 · 시티뷰', '조망 특화'], desc: ['2면 or 3면 개방구조', '(일부세대)'] },
-        { num: '04', title: ['높은 희소가치', '합리적 분양가'], desc: ['2017년 이후 10년만의', '분양가 상한제 공급'] },
-        { num: '05', title: ['멀티', '라이프 플랫폼'], desc: ['팬트리 2개소 이상,', '멀티 발코니(OT)'] },
-      ],
-    },
-
-    // 출처: 공식 사이트 /pages/premium PREMIUM 01~05 원문/이미지 그대로(2026-09-16) — 텍스트+사진
-    // 좌우 분할, 짝수 항목은 reverse:true로 좌우를 바꿔 지그재그 구성(공식 페이지와 동일)
-    premiumSplits: [
-      {
-        eyebrow: 'PREMIUM 01',
-        title: ['총 2,911가구', '푸르지오 브랜드타운'],
-        descLines: ['최고 49층 총 2,911가구(청라 피크원 푸르지오 포함)로', '청라를 대표하는 푸르지오 대규모 브랜드타운'],
-        images: [
-          { src: '/apt/cheongna-arkone-prugio/premium-photo-01.webp', alt: '청라 아크원 푸르지오 야경 이미지컷 1' },
-          { src: '/apt/cheongna-arkone-prugio/premium-photo-01b.webp', alt: '청라 아크원 푸르지오 야경 이미지컷 2' },
-        ],
-      },
-      {
-        reverse: true,
-        eyebrow: 'PREMIUM 02',
-        title: ['국제업무단지의', '센트럴 라이프'],
-        descLines: ['청라의 중심으로 완성되는', '국제업무단지의 특별한 주거 가치'],
-        images: [{ src: '/apt/cheongna-arkone-prugio/premium-photo-02.webp', alt: '청라 아크원 푸르지오 도심 전경 이미지컷' }],
-      },
-      {
-        eyebrow: 'PREMIUM 03',
-        title: ['오션 · 시티뷰', '조망 특화'],
-        descLines: ['오션 · 시티뷰를 동시에 누리는', '2면 or 3면 개방구조(일부세대)'],
-        images: [
-          { src: '/apt/cheongna-arkone-prugio/premium-photo-03.webp', alt: '청라 아크원 푸르지오 오션뷰 이미지컷 1' },
-          { src: '/apt/cheongna-arkone-prugio/premium-photo-03b.webp', alt: '청라 아크원 푸르지오 오션뷰 이미지컷 2' },
-        ],
-      },
-      {
-        reverse: true,
-        eyebrow: 'PREMIUM 04',
-        title: ['높은 희소가치와', '합리적 분양가'],
-        descLines: ['청라가 기다려온 신규공급,', "2017년 이후 10년만의 분양가 상한제 공급 아파트"],
-        images: [
-          { src: '/apt/cheongna-arkone-prugio/premium-photo-04.webp', alt: '청라 아크원 푸르지오 실내 이미지컷 1' },
-          { src: '/apt/cheongna-arkone-prugio/premium-photo-04b.webp', alt: '청라 아크원 푸르지오 실내 이미지컷 2' },
-        ],
-      },
-      {
-        eyebrow: 'PREMIUM 05',
-        title: ['멀티', '라이프 플랫폼'],
-        descLines: ['팬트리 2개소 이상 제공,', '다양한 공간 활용의 멀티 발코니(OT)'],
-        images: [
-          { src: '/apt/cheongna-arkone-prugio/premium-photo-05.webp', alt: '청라 아크원 푸르지오 발코니 이미지컷 1' },
-          { src: '/apt/cheongna-arkone-prugio/premium-photo-05b.webp', alt: '청라 아크원 푸르지오 발코니 이미지컷 2' },
-        ],
-      },
-    ],
-
-    // 출처: 시행사 전달 APT 평면도(84A~D·103A~B 확장기본형 PNG — 여백을 잘라 webp 변환). OT 평면도는 자료에 없어 뺌.
-    // exclusive는 공급 주택형 명목 전용면적(세부 소수점 값 미공개)
-    unitPlan: {
-      id: 'unit-plan',
-      navLabel: '세대안내',
-      watermark: 'CHEONGNA ARKONE PRUGIO',
-      titlePlain: 'UNIT ',
-      titleAccent: 'PLAN',
-      subtitleLines: ['청라국제도시의 중심에서 시작하는', '청라 아크원 푸르지오', '당신의 라이프스타일에 맞춘', '다양한 평면을 만나보십시오.'],
-      groups: [
-        {
-          area: '84㎡',
-          types: [
-            {
-              letter: 'A',
-              countText: 'APT 총 868세대(전용 84㎡·103㎡) 중 · 확장기본형',
-              image: { src: '/apt/cheongna-arkone-prugio-5/unit-84a.webp', alt: 'APT 84A 타입 평면도(확장기본형)', width: 1634, height: 1125 },
-              specs: { exclusive: '84' },
-            },
-            {
-              letter: 'B',
-              countText: 'APT 총 868세대(전용 84㎡·103㎡) 중 · 확장기본형',
-              image: { src: '/apt/cheongna-arkone-prugio-5/unit-84b.webp', alt: 'APT 84B 타입 평면도(확장기본형)', width: 1590, height: 1549 },
-              specs: { exclusive: '84' },
-            },
-            {
-              letter: 'C',
-              countText: 'APT 총 868세대(전용 84㎡·103㎡) 중 · 확장기본형',
-              image: { src: '/apt/cheongna-arkone-prugio-5/unit-84c.webp', alt: 'APT 84C 타입 평면도(확장기본형)', width: 1638, height: 1103 },
-              specs: { exclusive: '84' },
-            },
-            {
-              letter: 'D',
-              countText: 'APT 총 868세대(전용 84㎡·103㎡) 중 · 확장기본형',
-              image: { src: '/apt/cheongna-arkone-prugio-5/unit-84d.webp', alt: 'APT 84D 타입 평면도(확장기본형)', width: 1628, height: 1390 },
-              specs: { exclusive: '84' },
-            },
+          specs: [
+            { label: '사업명', value: '청라 아크원 푸르지오' },
+            { label: '대지위치', value: '인천광역시 서해구 청라동 86-1번지 (청라국제도시 주상복합용지 M5BL)' },
+            { label: '대지면적', value: '35,306.00㎡ (10,680.07평)' },
+            { label: '건축규모', value: '지하 5층 ~ 지상 49층, 총 6개동\nAPT 868세대(전용 84㎡·103㎡) · OT 987실(전용 105㎡·121㎡·136㎡) · 근린생활시설 1~2층' },
+            { label: '연면적', value: 'APT 173,952.7508㎡ · OT 245,645.4826㎡\n근린생활시설 4,959.8424㎡' },
+            { label: '주차대수', value: '총 3,124대 (APT 1,389대 · OT 1,695대 · 근린생활시설 40대)' },
+            { label: '사업관계자', value: '시행 (주)청라스마트시티 · 시공 (주)대우건설' },
           ],
+          notice: '※ 상기 사업개요의 수치는 소비자의 이해를 돕기 위한 것으로 인·허가 및 사업 진행 과정에서 변경될 수 있으니 계약 전 반드시 입주자 모집공고를 확인하시기 바랍니다.',
         },
-        {
-          area: '103㎡',
-          types: [
-            {
-              letter: 'A',
-              countText: 'APT 총 868세대(전용 84㎡·103㎡) 중 · 확장기본형',
-              image: { src: '/apt/cheongna-arkone-prugio-5/unit-103a.webp', alt: 'APT 103A 타입 평면도(확장기본형)', width: 1664, height: 1134 },
-              specs: { exclusive: '103' },
-            },
-            {
-              letter: 'B',
-              countText: 'APT 총 868세대(전용 84㎡·103㎡) 중 · 확장기본형',
-              image: { src: '/apt/cheongna-arkone-prugio-5/unit-103b.webp', alt: 'APT 103B 타입 평면도(확장기본형)', width: 1662, height: 1308 },
-              specs: { exclusive: '103' },
-            },
+        // 입지 — 전단 2면 CENTRAL LOCATION 문구 + 전단 위치도
+        location: {
+          band: { src: `${IMG}/overview-photo.webp` },
+          bandTop: 'INCHEON · SEOHAE-GU · CHEONGNA',
+          bandWord: 'CHEONGNA',
+          eyebrow: 'CENTRAL LOCATION',
+          title: '청라의 기다림이\n완성되는 곳',
+          desc: '푸르지오의 품격을 더하다 —\n청라국제업무단지 앞, 서울이 더 가까워지는 교통망과\n트렌디한 생활특권까지 누리는 청라의 새로운 중심',
+          points: [
+            { num: '01', category: 'TRAFFIC', title: '더 가까워지는 서울!', desc: '공항철도·9호선 직결(계획)로 마곡나루역, 7호선 청라연장선(예정)으로 강남구청역까지 한 번에, 경인고속국도 지하화(예정) & 신월여의지하도로로 여의도를 더 빠르게' },
+            { num: '02', category: 'LIFE', title: '완벽해지는 청라의 트렌디한 생활특권', desc: "돔구장 & 스타필드 청라('28년 개장 예정), 서울아산청라병원('29년 예정), 코스트코 청라 등" },
+            { num: '03', category: 'EDUCATION', title: '단지 앞 안전한 통학길', desc: '도보 5분 초교 신설(예정), 중교 신설(계획), 도보거리 경연초·중교, 청라달튼외국인학교' },
+            { num: '04', category: 'VISION', title: '완성되고 있는 핵심 개발비전', desc: "하나드림타운, 영상문화복합단지('31년 계획), 인천로봇랜드(예정), I-CON City(계획) 등" },
           ],
+          map: { src: `${IMG}/location-map.webp`, alt: '청라 아크원 푸르지오 위치도 — 청라국제도시 M5, 견본주택, 청라국제업무단지, 7호선 청라연장선(예정), 국제업무단지역(예정), 9호선 직결(계획), BRT(청라~강서)노선, 경인고속국도 지하화(예정), 스타필드 청라, 서울아산청라병원, 하나드림타운', width: 1400, height: 1414 },
+          note: '※ 본 위치도는 소비자의 이해를 돕기 위해 제작된 것으로 실제와 다를 수 있으며, 표기된 개발계획 및 교통계획은 관계기관의 발표를 참조한 것으로 추후 관계기관의 사정에 따라 변경, 지연, 취소될 수 있고 이는 당사와 무관합니다.',
         },
-      ],
+      },
+      offer: {
+        bg: `${A}-4/contact-bg.webp`,
+        title: 'SPECIAL VALUE',
+        sub: '청라 아크원 푸르지오만의 특별한 가치',
+        items: [
+          { small: '분양가 상한제', strong: '적용 단지', tiny: '2017년 이후 10년만의 공급' },
+          { small: '총 1,855가구', strong: '대단지', tiny: '(APT 868세대 · OT 987실)' },
+          { small: '오션 · 시티뷰', strong: '조망 특화', tiny: '(2면 or 3면 개방구조, 일부세대)' },
+          { small: '멀티 발코니', strong: '2.6M 우물천장', tiny: '(OT)' },
+        ],
+        note: NOTE,
+      },
+      brand: {
+        // 주경투시도(오피스텔측) 위쪽 하늘을 늘려 제일 포에듀 브랜드 배경처럼 "하늘 + 아래 건물" 구도로
+        bg: `${IMG}/brand-bg.webp`,
+        title: 'PRUGIO',
+        lead: 'THE NATURAL NOBILITY\n본연이 지니는 고귀함',
+        since: 'BRAND STORY',
+        slogan: '공간을 넘어 삶의 깊이를 담습니다',
+        desc: '견고한 기본에 더해진 세련된 편안함, 내 삶의 본연을 집에서 찾다',
+        stats: [
+          { big: '49', unit: '층', top: '지하 5층 ~ 지상 49층', label: '청라의 새로운 랜드마크' },
+          { big: '1,855', unit: '가구', top: 'APT 868세대 · OT 987실', label: '푸르지오 대단지' },
+          { big: '6', unit: '개동', top: '청라국제도시 M5BL', label: '주상복합' },
+        ],
+        source: 'ⓘ 시행 (주)청라스마트시티 · 시공 (주)대우건설',
+      },
+      plans: {
+        eyebrow: 'UNIT PLAN',
+        title: '세대안내',
+        desc: 'APT 868세대 · 전용 84㎡ · 103㎡\n확장기본형 평면도',
+        tabs: [
+          unitTab('84A', 1634, 1125),
+          unitTab('84B', 1590, 1549),
+          unitTab('84C', 1638, 1103),
+          unitTab('84D', 1628, 1390),
+          unitTab('103A', 1664, 1134),
+          unitTab('103B', 1662, 1308),
+        ],
+        note: '※ 상기 평면도는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있으며, 제작 과정상 오류가 있을 수 있으니 반드시 견본주택에서 확인하시기 바랍니다.',
+      },
+      contact: {
+        bg: `${IMG}/contact-bg.webp`,
+        title: '청라 아크원 푸르지오 오시는 길',
+        sub: '견본주택 관람은 방문예약제로 운영됩니다.\n간단한 정보를 남겨주시면 가장 빠르게 안내해 드립니다.',
+        scale: 'APT 868세대 · OT 987실 총 1,855가구',
+        // 전단 하단 표기(2026 행정구역 개편 후 "서해구")
+        places: [
+          { label: '견본주택', addr: '인천광역시 서해구 청라동 87-1번지' },
+          { label: '현장', addr: '인천광역시 서해구 청라동 86-1번지' },
+        ],
+        hours: '10:00 ~ 18:00',
+        form: {
+          title: '방문예약상담',
+          desc: '방문 희망일과 시간을 남겨주시면 확인 후 연락드립니다.',
+          serviceOptions: ['견본주택 방문예약', '원하는시간 전화예약'],
+          ageOptions: ['20대 이하', '30대', '40대', '50대', '60대 이상'],
+          submitLabel: '방문예약상담 신청',
+        },
+      },
     },
 
-    // 공식 사이트가 "관심고객등록" 단계라 모델하우스 방문예약 대신 사전등록 문구로 구성
+    // 인트로 — 제일풍경채 광주 포에듀와 같은 띠 인트로. 띠 사진 3장(메인투시도·주경투시도·조감도) →
+    //   전체 화면 메인투시도 위에 흰 "CHEONG NA ARK-ONE PRUGIO" 타이틀
+    bandIntro: {
+      ariaLabel: '청라 아크원 푸르지오를 소개하는 인트로',
+      title: 'Absolute Remarkable One',
+      images: [`${IMG}/hero-bg.webp`, `${IMG}/premium-intro-bg.webp`, `${IMG}/overview-photo.webp`],
+      logo: { src: `${A}/logo.svg`, alt: '청라 아크원 푸르지오', width: 161, height: 26 },
+      bg: '#e9ecea',
+      ink: '#004B45',
+      note: 'ⓘ 상기 CG 및 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다.',
+      finale: {
+        bg: `${IMG}/hero-bg.webp`,
+        bgMobile: `${IMG}/hero-bg-mobile.webp`,
+        script: { src: `${A}/hero-title.svg`, alt: 'CHEONG NA ARK-ONE PRUGIO', width: 540, height: 303 },
+      },
+    },
+
     vipForm: {
-      id: 'vip-reservation',
-      eyebrow: 'VIP Reservation',
-      titleLine1: '청라 아크원 푸르지오',
-      titleLine2: '관심고객 사전등록',
-      desc: '간단한 정보를 입력해 주시면 청라 아크원 푸르지오의 분양 일정과 주요 소식을 가장 먼저 안내해 드립니다.',
-      serviceOptions: ['관심고객 사전등록', '분양일정 문자 안내'],
-      ageOptions: ['20대 이하', '30대', '40대', '50대', '60대 이상'],
       privacyText: `[개인정보 수집 및 이용에 관한 안내] 주식회사 더블루파트너스는 귀하의 개인정보를 소중하게 생각하며, 『개인정보보호법』 등 관련 법규를 철저히 준수하고 있습니다. 당사는 분양 정보 제공 및 방문 예약 서비스의 원활한 이행을 위하여 아래와 같이 개인정보를 수집 및 이용합니다.
 
 1. 수집하는 개인정보의 항목 (필수) - 성명, 휴대전화번호, 관심 서비스, 방문/상담 희망일시, 연령대
-2. 개인정보의 수집 및 이용 목적 - 관심고객 등록 접수 및 분양 일정 안내 - 분양 일정, 이벤트 등 분양 관련 마케팅 및 광고 정보 제공 - 고객 문의에 대한 정확한 확인 및 응대
-3. 개인정보의 보유 및 이용 기간 - 귀하의 개인정보는 수집 및 이용 목적이 달성된 후, 또는 당해 분양 사업 완료 후 6개월 이내에 지체 없이 파기됩니다. 단, 관련 법령의 규정에 의하여 보존할 필요가 있는 경우, 당사는 관련 법령에서 정한 일정한 기간 동안 개인정보를 보관합니다. 또한 정보주체의 파기요청이 있을 시 즉각 파기 처리됩니다.
-4. 동의 거부권 및 미동의 시 불이익 - 귀하는 위와 같은 개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있습니다. 단, 필수 항목 수집에 동의하지 않으실 경우, 관심고객 등록 및 분양 정보 수신 등의 서비스 제공이 제한될 수 있습니다.`,
+2. 개인정보의 수집 및 이용 목적 - 현장 방문예약 접수 및 상담 일정 조율 - 분양 일정, 이벤트 등 관련 마케팅 및 광고 정보 제공 - 고객 문의에 대한 정확한 확인 및 응대
+3. 개인정보의 보유 및 이용 기간 - 귀하의 개인정보는 수집 및 이용 목적이 달성된 후, 또는 당해 분양 완료 후 6개월 이내에 지체 없이 파기됩니다. 단, 관련 법령의 규정에 의하여 보존할 필요가 있는 경우, 당사는 관련 법령에서 정한 일정한 기간 동안 개인정보를 보관합니다. 또한 정보주체의 파기요청이 있을 시 즉각 파기 처리됩니다.
+4. 동의 거부권 및 미동의 시 불이익 - 귀하는 위와 같은 개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있습니다. 단, 필수 항목 수집에 동의하지 않으실 경우, 현장 방문 예약 및 원활한 상담, 정보 수신 등의 서비스 제공이 제한될 수 있습니다.`,
     },
 
-    // 출처: 공식 사이트 /pages/contact 회사정보 원문 그대로(2026-09-16). 온라인대행은 공식 사이트의
-    // (주)넥스미디어·(주)나인야드 대신, 이 랜딩페이지를 운영하는 더블루파트너스로 표기(다른 현장과 동일 컨벤션)
     footer: {
-      logo: { src: '/apt/cheongna-arkone-prugio/logo-white.svg', alt: '청라 아크원 푸르지오', width: 130, height: 21 },
-      logoAlign: 'center',
-      highlightText: '분양문의 1811-4166',
       agencySlogan: '분양완판 전문가 그룹, (주) 더블루파트너스',
       companyLines: [
+        { label: '현장', value: '인천광역시 서해구 청라동 86-1번지' },
+        { label: '견본주택', value: '인천광역시 서해구 청라동 87-1번지' },
         { label: '시행', value: '(주)청라스마트시티' },
-        { label: '시행사업자번호', value: '866-88-02497' },
         { label: '시공', value: '(주)대우건설' },
-        { label: '시공사업자번호', value: '104-81-58180' },
-        // 대행사 블록 — newLine으로 구분선 아래 새 줄에서 시작해 시행/시공과 구분.
-        // 요청 반영(2026-09-28): cheongna-arkone-prugio-3 푸터와 동일한 표기·순서로 통일
-        { label: '광고 운영·관리 대행사', value: '더블루파트너스', newLine: true },
+        { label: '광고 운영·관리 대행사', value: '더블루파트너스', dividerBefore: true },
         { label: '전화번호', value: '1666-1755' },
         { label: '사업자등록번호', value: '789-81-03093' },
         { label: '이메일', value: 'contact@addup.kr' },
       ],
       disclaimers: [
-        '※ 본 사이트에 사용된 이미지들은 소비자의 이해를 돕기 위해 제작된 것으로 실제와 다를 수 있습니다.',
-        '※ 사업지 인근의 개발사업과 관련된 사항은 지자체, 개발주체 및 관계기관의 사정에 따라 변경될 수 있습니다.',
-        '※ 제작, 편집, 인쇄과정상 오탈자 등의 오류가 있을 수 있으니, 계약 전 반드시 견본주택 관계자에게 문의하시기 바랍니다.',
+        '※ 본 사이트에 사용된 CG 및 이미지는 소비자의 이해를 돕기 위해 제작된 것으로 실제와 다를 수 있습니다.',
+        '※ 사업지 인근의 개발사업과 관련된 사항은 지자체, 개발주체 및 관계기관의 사정에 따라 변경, 지연, 취소될 수 있습니다.',
+        '※ 제작, 편집 과정상 오탈자 등의 오류가 있을 수 있으니, 계약 전 반드시 견본주택 관계자에게 문의하시기 바랍니다.',
       ],
-      csPhone: '1811-4166',
-      csHours: 'AM 09:00 ~ PM 19:00',
     },
   },
 }

@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useUtmSource } from '../../lib/useUtmSource'
 import { cn } from '../../lib/utils'
 import SignatureLightbox from '../ui/SignatureLightbox'
+import SignatureLuxeInsert from './SignatureLuxeInsert'
 import styles from './SignatureJeilOfficial.module.css'
 
 // 제일풍경채 광주 포에듀 공식 홈페이지(jeil-foredu.co.kr) 메인 구성을 따른 일반 스크롤 화면.
@@ -12,7 +13,14 @@ import styles from './SignatureJeilOfficial.module.css'
 //   EXCLUSIVE OFFER → BRAND INFO → (공식 서브메뉴 내용) 단지·세대 안내 탭 → 오시는 길·방문예약 → 푸터.
 //   공식 메인의 분양일정·GRAND OPEN 등 날짜성 내용은 2026-11-24 요청으로 제외.
 // 콘텐츠는 site.signature.jeil 데이터에서 받고, 상담 폼은 다른 현장과 같은 /api/sms 전송.
-// 사용 현장: jeil-gwangju-foredu (page.jsx의 sig.jeil 분기, 앞에 SignatureBandIntro)
+// 사용 현장: jeil-gwangju-foredu (page.jsx의 sig.jeil 분기, 앞에 SignatureBandIntro),
+//   cheongna-arkone-prugio-5(같은 디자인에 아크원 콘텐츠 — 아래 선택 항목 사용).
+// 다른 현장용 선택 항목(없으면 제일 포에듀 기본값 그대로):
+//   J.theme(색 변수 덮어쓰기: --slate·--ink·--leaf 등), J.scrollTarget(히어로 SCROLL DOWN 이동 섹션), J.copyBlock(저작권 줄 블록명),
+//   brandLogo.alt/footerWidth/footerHeight, premium.num(숫자 이미지 대신 글자), city.mapLabel·wideMap 생략, offer item.icon 생략,
+//   brand.stats/prizes/source 생략, 섹션(complexPlan·premium·city·offer·brand·plans) 자체 생략,
+//   J.luxeBlocks — 신분평 에피트 더웨이시티(luxe 화면)의 브랜드 컨셉·패러다임·사업개요를 히어로 바로 다음에,
+//     입지(location)는 city 자리에 끼워 넣음(SignatureLuxeInsert, 형식은 luxe.* 와 동일 + palette)
 
 function Lines({ text }) {
   const parts = String(text).split('\n')
@@ -279,7 +287,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
   const solid = scrolled || menuOpen
 
   return (
-    <div ref={rootRef} className={styles.page}>
+    <div ref={rootRef} className={styles.page} style={J.theme}>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Nanum+Myeongjo:wght@400;700&display=swap" precedence="default" />
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" precedence="default" />
 
@@ -297,7 +305,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             <a className={styles.headerTel} href={telHref}>{PHONE_ICON}<b>{telDots}</b></a>
             <i className={styles.headerBar} aria-hidden="true" />
             <span className={styles.brandMark}>
-              <img className={styles.logoLight} src={brandLogo.white} alt="풍경채" width={68} height={40} />
+              <img className={styles.logoLight} src={brandLogo.white} alt={brandLogo.alt ?? '풍경채'} width={68} height={40} />
               <img className={styles.logoDark} src={brandLogo.color} alt="" width={68} height={40} aria-hidden="true" />
             </span>
             <a className={styles.mTel} href={telHref} aria-label={`전화 ${telNumber}`}>{PHONE_ICON}</a>
@@ -342,10 +350,14 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             )}
           </div>
           <p className={styles.heroNote}>{hero.note}</p>
-          <a className={styles.scrollCue} href="#complex-plan" onClick={go('complex-plan')}><span>SCROLL DOWN</span><i aria-hidden="true" /></a>
+          <a className={styles.scrollCue} href={`#${J.scrollTarget ?? 'complex-plan'}`} onClick={go(J.scrollTarget ?? 'complex-plan')}><span>SCROLL DOWN</span><i aria-hidden="true" /></a>
         </section>
 
+        {/* J.luxeBlocks — 신분평 에피트 더웨이시티 구조의 브랜드 컨셉·패러다임·사업개요 */}
+        {J.luxeBlocks && <SignatureLuxeInsert blocks={['concept', 'paradigm', 'overview']} data={J.luxeBlocks} onZoom={setZoom} />}
+
         {/* 2. COMPLEX PLAN — 단지설계 */}
+        {cp && (
         <section id="complex-plan" className={styles.cp}>
           <div className={styles.cpAerial}>
             <Image src={cp.aerial.src} alt={cp.aerial.alt} fill sizes="(max-width: 1023px) 100vw, 34vw" />
@@ -372,14 +384,16 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             <p className={styles.note}>{cp.note}</p>
           </div>
         </section>
+        )}
 
         {/* 3. PREMIUM 6 */}
+        {premium && (
         <section id="premium" className={styles.premium}>
           <Image className={styles.bgCover} src={premium.bg} alt="" fill sizes="100vw" aria-hidden="true" />
           <div className={styles.inner}>
             <div className={cn(styles.premiumHead, styles.reveal)}>
               <p>{premium.kicker}</p>
-              <h2>{premium.title}<img src={premium.numImg} alt="6" width={50} height={95} /></h2>
+              <h2>{premium.title}{premium.numImg ? <img src={premium.numImg} alt="6" width={50} height={95} /> : premium.num && <span className={styles.premiumNum}>{premium.num}</span>}</h2>
             </div>
             <ol className={styles.premiumList}>
               {premium.cards.map((c) => (
@@ -395,8 +409,10 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             <p className={cn(styles.note, styles.noteLight)}>{premium.note}</p>
           </div>
         </section>
+        )}
 
         {/* 4. 광주가 빠르게 변할지도 — 탄벌지구 도시개발사업 */}
+        {city && (
         <section id="location" className={styles.city}>
           <div className={cn(styles.inner, styles.cityInner)}>
             <div className={styles.cityLeft}>
@@ -422,11 +438,11 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
               </ul>
             </div>
             <div className={styles.cityRight}>
-              <button type="button" className={cn(styles.cityMap, styles.reveal)} onClick={() => setZoom(city.map)} aria-label="탄벌지구 토지이용계획도 크게 보기">
+              <button type="button" className={cn(styles.cityMap, styles.reveal)} onClick={() => setZoom(city.map)} aria-label={`${city.mapLabel ?? '탄벌지구 토지이용계획도'} 크게 보기`}>
                 <Image src={city.map.src} alt={city.map.alt} width={city.map.width} height={city.map.height} sizes="(max-width: 1023px) 92vw, 520px" />
                 <span className={styles.zoomIcon}>{ZOOM_ICON}</span>
               </button>
-              <button type="button" className={styles.wideMapBtn} onClick={() => setZoom(city.wideMap)}>광역 위치도 크게 보기 <span aria-hidden="true">+</span></button>
+              {city.wideMap && <button type="button" className={styles.wideMapBtn} onClick={() => setZoom(city.wideMap)}>{city.wideMapLabel ?? '광역 위치도 크게 보기'} <span aria-hidden="true">+</span></button>}
             </div>
           </div>
           <div className={styles.inner}>
@@ -435,8 +451,13 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             </ul>
           </div>
         </section>
+        )}
+
+        {/* city가 없고 J.luxeBlocks.location이 있으면 신분평 구조의 입지 섹션 */}
+        {!city && J.luxeBlocks?.location && <SignatureLuxeInsert blocks={['location']} data={J.luxeBlocks} onZoom={setZoom} />}
 
         {/* 5. EXCLUSIVE OFFER */}
+        {offer && (
         <section id="offer" className={styles.offer}>
           <Image className={styles.bgCover} src={offer.bg} alt="" fill sizes="100vw" aria-hidden="true" />
           <div className={styles.inner}>
@@ -447,7 +468,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             <ul className={styles.offerList}>
               {offer.items.map((o) => (
                 <li key={o.strong} className={styles.reveal}>
-                  <img src={o.icon} alt="" width={56} height={56} aria-hidden="true" />
+                  {o.icon && <img src={o.icon} alt="" width={56} height={56} aria-hidden="true" />}
                   <span>{o.small}</span>
                   <strong>{o.strong}</strong>
                   {o.tiny && <small>{o.tiny}</small>}
@@ -457,8 +478,10 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             <p className={cn(styles.note, styles.noteLight, styles.center)}>{offer.note}</p>
           </div>
         </section>
+        )}
 
         {/* 6. BRAND INFO */}
+        {brand && (
         <section id="brand" className={styles.brand}>
           <Image className={styles.bgCover} src={brand.bg} alt="" fill sizes="100vw" aria-hidden="true" />
           <div className={styles.brandShade} aria-hidden="true" />
@@ -471,20 +494,26 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
               <p className={styles.brandDesc}>{brand.desc}</p>
             </div>
             <div className={cn(styles.brandPanel, styles.reveal)}>
-              <ul className={styles.brandStats}>
-                {brand.stats.map((s) => (
-                  <li key={s.big + s.label}><b>{s.big}{s.unit && <small>{s.unit}</small>}</b><span>{s.top}</span><em>{s.label}</em></li>
-                ))}
-              </ul>
-              <ul className={styles.brandPrizes}>
-                {brand.prizes.map((p) => (<li key={p.src}><img src={p.src} alt={p.alt} width={p.width} height={p.height} /></li>))}
-              </ul>
-              <p className={styles.brandSource}>{brand.source}</p>
+              {brand.stats && (
+                <ul className={styles.brandStats}>
+                  {brand.stats.map((s) => (
+                    <li key={s.big + s.label}><b>{s.big}{s.unit && <small>{s.unit}</small>}</b><span>{s.top}</span><em>{s.label}</em></li>
+                  ))}
+                </ul>
+              )}
+              {brand.prizes && (
+                <ul className={styles.brandPrizes}>
+                  {brand.prizes.map((p) => (<li key={p.src}><img src={p.src} alt={p.alt} width={p.width} height={p.height} /></li>))}
+                </ul>
+              )}
+              {brand.source && <p className={styles.brandSource}>{brand.source}</p>}
             </div>
           </div>
         </section>
+        )}
 
         {/* 7. 단지·세대 안내(공식 서브메뉴 내용) */}
+        {plans && (
         <section id="plans" className={styles.plans}>
           <div className={styles.inner}>
             <div className={cn(styles.plansHead, styles.reveal)}>
@@ -496,6 +525,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             <p className={styles.note}>{plans.note}</p>
           </div>
         </section>
+        )}
 
         {/* 8. 오시는 길 · 방문예약 */}
         <section id="contact" className={styles.contact}>
@@ -526,7 +556,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
       {/* FOOTER */}
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
-          <img className={styles.footerLogo} src={brandLogo.footer} alt="풍경채" width={113} height={65} />
+          <img className={styles.footerLogo} src={brandLogo.footer} alt={brandLogo.alt ?? '풍경채'} width={brandLogo.footerWidth ?? 113} height={brandLogo.footerHeight ?? 65} />
           <div className={styles.footerInfo}>
             <p className={styles.footerLines}>
               {footer.companyLines.flatMap((l) => [
@@ -537,7 +567,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             <ul className={styles.footerDisc}>
               {footer.disclaimers.map((d) => (<li key={d}>{d}</li>))}
             </ul>
-            <p className={styles.copy}>COPYRIGHT 2026 {site.projectName} | A5BL |. All Rights Reserved.</p>
+            <p className={styles.copy}>COPYRIGHT 2026 {site.projectName} {J.copyBlock ?? '| A5BL |'}. All Rights Reserved.</p>
           </div>
           <div className={styles.footerRight}>
             <p>{footer.agencySlogan}</p>

@@ -87,7 +87,6 @@ const config = {
     {
       id:       "siteplan",
       type:     "image",
-      navLabel: "단지배치",
       title:    "단지배치",
       subtitle: "차별화된 외관부터 예술적 디테일까지",
       tabCompact: true,
@@ -149,7 +148,6 @@ const config = {
     {
       id:        "highend",
       type:      "features",
-      navLabel:  "특화설계",
       layout:    "list",
       headerAlign: "center",
       accent:    "#13213c",
@@ -199,6 +197,12 @@ const config = {
       curtainColor: "#13213c",  // 아크메르 로고 네이비
       // 밝은 하늘 위 흰 타이틀 가독성용 — 상단만 네이비로 살짝 눌러 줌
       textOverlay:  "linear-gradient(to bottom, rgba(12,22,42,0.85) 0%, rgba(12,22,42,0.5) 40%, rgba(12,22,42,0) 70%)",
+    },
+
+    // 상단 메뉴바 선택 항목 — 기본 파랑 대신 현장 네이비
+    TopNav_active: {
+      color:       "#13213c",
+      borderColor: "#13213c",
     },
 
     // 사진 카드 섹션(프리미엄·커뮤니티·특화) — 미지정 시 기본 테라코타라 현장 색으로 지정

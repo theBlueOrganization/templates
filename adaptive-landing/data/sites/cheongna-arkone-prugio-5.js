@@ -88,6 +88,8 @@ const config = {
       hero: {
         bg: `${IMG}/hero-bg.webp`,
         bgMobile: `${IMG}/hero-bg-mobile.webp`,
+        // PC에서 기본(아래 기준)으로 자르면 넓은 화면일수록 가운데 타워 꼭대기가 잘려서 위 기준으로(아래 도로 쪽이 잘림)
+        bgPosition: 'center top',
         alt: '청라 아크원 푸르지오 메인 투시도',
         // 전단 1면 메인 카피
         lead: '청라의 정점을 빛내는',

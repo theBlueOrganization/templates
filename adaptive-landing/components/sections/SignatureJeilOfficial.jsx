@@ -325,7 +325,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
       <main>
         {/* 1. 메인 비주얼 */}
         <section id="hero" className={styles.hero}>
-          <picture className={styles.heroPic}>
+          <picture className={styles.heroPic} style={hero.bgPosition ? { '--hero-pos': hero.bgPosition } : undefined}>
             <source media="(max-width: 1023px) and (orientation: portrait)" srcSet={hero.bgMobile} />
             <img src={hero.bg} alt={hero.alt} fetchPriority="high" />
           </picture>

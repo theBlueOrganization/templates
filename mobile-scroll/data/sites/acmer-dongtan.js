@@ -100,7 +100,7 @@ const config = {
       type:     "image",
       navLabel: "입지환경",
       title:    "입지환경",
-      subtitle: "광역교통망·삼성전자 직주근접·교육·자연을 모두 갖춘 자리",
+      subtitle: "교통·직주근접·교육·자연을 모두 갖춘 자리",
       images: [
         { src: "/apt/acmer-dongtan/3-0.webp", alt: "아크메르 동탄 입지환경도" },
       ],
@@ -131,8 +131,8 @@ const config = {
       headerAlign: "center",
       accent:    "#13213c",
       eyebrow:   "COMMUNITY",
-      title:     "품격 높은 여유와 다채로운 여가\n삶이 빛나는 커뮤니티 라이프",
-      subtitle:  "골프·피트니스부터 작은도서관·프리미엄독서실·티하우스까지",
+      title:     "품격 높은 여유와 여가\n삶이 빛나는 커뮤니티",
+      subtitle:  "골프·피트니스부터 독서실·티하우스까지",
       note:      "※ 상기 CG 및 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 다를 수 있으며, 단지별 설치 시설은 상이하니 반드시 견본주택에서 확인하시기 바랍니다.",
       items: [
         { tag: "FITNESS",   title: "피트니스센터",   image: { src: "/apt/acmer-dongtan/5-1.webp", alt: "피트니스센터" } },
@@ -152,8 +152,8 @@ const config = {
       headerAlign: "center",
       accent:    "#13213c",
       eyebrow:   "HIGHEND LIFE",
-      title:     "강남조차 부러워할\n하이엔드 랜드마크를 짓다",
-      subtitle:  "마루부터 벽체, 주방가구와 수전까지 오리지널 유럽산 하이엔드 마감재 특화",
+      title:     "강남조차 부러워할\n하이엔드 랜드마크",
+      subtitle:  "유럽산 오리지널 하이엔드 마감재 특화",
       note:      "※ 상기 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 다를 수 있으며, 마감재는 본 공사 시 현장 여건에 따라 변경될 수 있습니다.",
       items: [
         { tag: "FINISH",  title: "마감 특화", desc: "마치 호텔에 온 듯한 분위기를 자아내는 마감 특화",            image: { src: "/apt/acmer-dongtan/6-1.webp", alt: "마감 특화" } },
@@ -167,7 +167,7 @@ const config = {
       type:     "image",
       navLabel: "평면도",
       title:    "평면도",
-      subtitle: "아크메르 동탄 95 · 99 전용 84㎡부터 펜트하우스까지",
+      subtitle: "전용 84㎡부터 펜트하우스까지 17개 타입",
       tabWrap:  true,
       tabs: [
         { label: "95-84C",    images: [{ src: "/apt/acmer-dongtan/7-1.webp",  alt: "아크메르 동탄 95 84C 평면도" }] },

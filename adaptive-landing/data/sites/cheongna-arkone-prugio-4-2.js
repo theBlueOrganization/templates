@@ -1,6 +1,6 @@
 // 청라 아크원 푸르지오d2 (청라아크원푸르지오d2.addupapt.kr) — 청라아크원푸르지오d(cheongna-arkone-prugio-4) 복제 추가 링크(2026-12-03).
 // 대표번호 032-320-2906, 상담 알림 010-6227-0012. 화면·이미지는 d와 같은 SignatureArkoneOfficial을 쓰고,
-// 이 현장만 메뉴 "경품이벤트" + 관심고객 섹션 바로 위 경품 이벤트 이미지 4장(arkoneOfficialContent.prizeEvent) 추가.
+// 이 현장만 메뉴 "경품이벤트"(누르면 방문예약 영역으로 이동, arkoneOfficialContent.eventNav) 추가 — 경품 이미지 섹션은 2026-12-08 삭제.
 // 관심고객 링크(팝업 없음): https://청라아크원푸르지오d2.addupapt.kr/#contact — #앵커로 들어오면 진입 팝업 생략
 //
 // 청라 아크원 푸르지오 — 인천 서해구 청라동 86-1(청라국제도시 M5BL), 지하5~지상49층 6개동
@@ -75,18 +75,19 @@ const config = {
     arkoneOfficialContent: {
       // 히어로 제목 아래 알약 문구(공식 사이트는 "10월 30일 GRAND OPEN")
       heroBadge: '분양가 상한제 적용단지',
-      // 진입 팝업 이미지 — 요청 반영(2026-11-24, 2026-11-25 이미지 교체). 이미지 클릭 시 방문예약 폼 팝업
-      popupImage: '/apt/cheongna-arkone-prugio-4/popup.webp',
-      popupImageAlt: '아파트 잔여세대 문의, 오피스텔 & 상가 사전문의 — 방문 예약 후 방문 시 스타벅스 상품권 증정. 방문예약',
-      // 메뉴 "경품이벤트" + 관심고객 섹션 바로 위 이벤트 이미지(PC 2개씩 2줄) — 요청 반영(2026-12-03)
-      prizeEvent: {
-        images: [
-          { src: '/apt/cheongna-arkone-prugio-4-2/prize-1.webp', width: 782, height: 542, alt: 'OT 청약인증 이벤트 — 12/7 청약 후 12/12(계약 1일차) 인증한 고객 대상 코스트코 연간 회원권 증정, 1인 1장 1000개 한정' },
-          { src: '/apt/cheongna-arkone-prugio-4-2/prize-2.webp', width: 782, height: 542, alt: 'OT 오픈 3일차(12/6, 1회) 경품이벤트 취향이 산다 — 1등 LG시네빔 큐브, 2등 LG 오브제 와인셀러, 3등 LG 울트라 기어 모니터, 4등 드롱기 반자동 커피머신, 5등 LG 틔운 미니' },
-          { src: '/apt/cheongna-arkone-prugio-4-2/prize-3.webp', width: 782, height: 542, alt: 'OT 지명고객 사은품 FIND the ONE! 추첨 이벤트 — 카카오패키지 와인 1865 6개, 모즈 스웨덴 텀블러 1200L 10개, 현대쌀집 유기농 금쌀 세트 6개' },
-          { src: '/apt/cheongna-arkone-prugio-4-2/prize-4.webp', width: 782, height: 542, alt: 'OT 지명고객 사은품 오픈 3일간 매일매일 사은품(초대고객 대상) — 1일차 올리브 오일, 2일차 솔트 그라인더 2종세트, 3일차 락앤락 유리캐서롤, 오픈 이후 핸드크림·핸드워시+수건 세트, 각 2000개' },
-        ],
+      // 진입 팝업 이미지 — 요청 반영(2026-11-24, 2026-11-25 이미지 교체, 2026-12-08 사은품 수정 v3 이미지로 교체).
+      // popupToContact: 팝업의 "방문예약"을 누르면 방문예약(CONTACT) 영역으로 이동
+      popupImage: '/apt/cheongna-arkone-prugio-4/popup-1203.webp',
+      popupImageAlt: '아파트 잔여세대 문의, 오피스텔 & 상가 사전문의 — 사은품 & 경품 상시 진행, 와인 & 코스트코 회원권 등(예약 후 방문 시에만 증정). 방문예약',
+      popupToContact: true,
+      // CONTACT 영역 배너(버튼 없음) — 요청 반영(2026-12-08). PC는 폼 오른쪽 세로형(02), 모바일은 폼 아래(03), 번호 박스는 배너 아래
+      contactBanner: {
+        pc: { src: '/apt/cheongna-arkone-prugio-4/contact-banner-pc.webp', width: 946, height: 1168 },
+        mobile: { src: '/apt/cheongna-arkone-prugio-4/contact-banner-mo.webp', width: 760, height: 740 },
+        alt: '아파트 잔여세대 문의, 오피스텔 & 상가 사전문의 — 사은품 & 경품 상시 진행, 와인 & 코스트코 회원권 등(예약 후 방문 시에만 증정)',
       },
+      // 메뉴 "경품이벤트"는 남기고 누르면 방문예약(CONTACT) 영역으로 이동 — 경품 이벤트 이미지 섹션은 삭제(요청 반영 2026-12-08, 기존 2026-12-03 추가)
+      eventNav: '경품이벤트',
     },
     header: {
       // 출처: 공식 사이트 공용 워드마크(/resources/img/common/logotype.svg, 원본 161x26 black) —

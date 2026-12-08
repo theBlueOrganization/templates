@@ -78,9 +78,17 @@ const config = {
     arkoneOfficialContent: {
       // 히어로 제목 아래 알약 문구(공식 사이트는 "10월 30일 GRAND OPEN")
       heroBadge: '분양가 상한제 적용단지',
-      // 진입 팝업 이미지 — 요청 반영(2026-11-24, 2026-11-25 이미지 교체). 이미지 클릭 시 방문예약 폼 팝업
-      popupImage: '/apt/cheongna-arkone-prugio-4/popup.webp',
-      popupImageAlt: '아파트 잔여세대 문의, 오피스텔 & 상가 사전문의 — 방문 예약 후 방문 시 스타벅스 상품권 증정. 방문예약',
+      // 진입 팝업 이미지 — 요청 반영(2026-11-24, 2026-11-25 이미지 교체, 2026-12-08 사은품 수정 v3 이미지로 교체).
+      // popupToContact: 팝업의 "방문예약"을 누르면 방문예약(CONTACT) 영역으로 이동
+      popupImage: '/apt/cheongna-arkone-prugio-4/popup-1203.webp',
+      popupImageAlt: '아파트 잔여세대 문의, 오피스텔 & 상가 사전문의 — 사은품 & 경품 상시 진행, 와인 & 코스트코 회원권 등(예약 후 방문 시에만 증정). 방문예약',
+      popupToContact: true,
+      // CONTACT 영역 배너(버튼 없음) — 요청 반영(2026-12-08). PC는 폼 오른쪽 세로형(02), 모바일은 폼 아래(03), 번호 박스는 배너 아래
+      contactBanner: {
+        pc: { src: '/apt/cheongna-arkone-prugio-4/contact-banner-pc.webp', width: 946, height: 1168 },
+        mobile: { src: '/apt/cheongna-arkone-prugio-4/contact-banner-mo.webp', width: 760, height: 740 },
+        alt: '아파트 잔여세대 문의, 오피스텔 & 상가 사전문의 — 사은품 & 경품 상시 진행, 와인 & 코스트코 회원권 등(예약 후 방문 시에만 증정)',
+      },
     },
     header: {
       // 출처: 공식 사이트 공용 워드마크(/resources/img/common/logotype.svg, 원본 161x26 black) —

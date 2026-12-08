@@ -265,6 +265,12 @@
 .contactSide { display: flex; flex-direction: column; gap: 14px; }
 .contactTel { display: flex; align-items: baseline; justify-content: center; gap: 10px; padding: 18px; border-radius: 10px; background: var(--p500); font-size: 24px; font-weight: 800; letter-spacing: 0.02em; }
 .contactTel small { font-size: 13px; font-weight: 600; opacity: 0.85; }
+/* content.contactBanner — 모바일: 폼 아래 배너(03, 가로폭=폼) → 그 아래 번호 박스(358x96 기준, 번호 37px·라벨 18px, 한 줄) */
+.contactBannerPc { display: none; }
+.contactBannerMo { display: block; width: 100%; height: auto; border-radius: 10px; }
+.contactSideBanner { gap: 16px; }
+.contactSideBanner .contactTel { align-items: baseline; gap: 0.4em; height: 96px; line-height: 96px; padding: 0 10px; white-space: nowrap; font-family: 'Nanum Gothic', var(--font-noto-sans-kr, sans-serif); font-weight: 800; font-size: min(37px, 9.6vw); letter-spacing: 0; }
+.contactSideBanner .contactTel small { font-size: min(18px, 4.7vw); font-weight: 800; opacity: 1; }
 
 /* ── FOOTER ─────────────────────────────── */
 .footer { background: #fff; border-top: 1px solid #e5e5e5; padding: 44px 20px 110px; color: #666; font-size: 13px; line-height: 1.8; }
@@ -462,6 +468,14 @@
   .contactGrid { flex-direction: row; align-items: flex-start; gap: 36px; margin-top: 56px; }
   .contactForm { flex: 1.1; }
   .contactSide { flex: 0.9; position: sticky; top: 100px; }
+  /* PC: 배너(02, 473x584)+간격 22+번호 박스 96 = 폼 높이(위·아래 끝선 일치). 배너는 남는 높이를 채우고 넘치면 가운데 기준으로 잘림 */
+  .contactGrid:has(.contactSideBanner) { align-items: stretch; }
+  .contactSideBanner { position: static; gap: 22px; }
+  .contactBannerPc { display: block; position: relative; flex: 1; min-height: 0; border-radius: 10px; overflow: hidden; }
+  .contactBannerPc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .contactBannerMo { display: none; }
+  .contactSideBanner .contactTel { flex-shrink: 0; gap: 20px; padding: 0 20px; font-size: 48px; }
+  .contactSideBanner .contactTel small { font-size: 24px; }
 
   .footer { padding: 56px 56px 60px; font-size: 14px; }
   .footerInner { flex-direction: row; align-items: flex-start; gap: 48px; }

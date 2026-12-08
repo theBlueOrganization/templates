@@ -109,10 +109,16 @@ export default function SignatureArkoneOfficial({ site }) {
   const heroBadge = content.heroBadge ?? '분양가 상한제 적용단지'
 
   // content.prizeEvent가 있으면 메뉴의 관심고객등록 바로 앞에 "경품이벤트"를 넣고, 관심고객 섹션 바로 위에 이벤트 이미지 섹션을 그림
+  // content.eventNav(메뉴 이름)만 있으면 이미지 섹션 없이 같은 자리 메뉴가 방문예약(#contact) 영역으로 바로 이동
   const prize = content.prizeEvent
-  const nav = prize
-    ? NAV.flatMap((n) => (n.id === 'contact' ? [{ id: 'prize-event', label: prize.navLabel ?? '경품이벤트' }, n] : [n]))
+  const eventNav = prize
+    ? { id: 'prize-event', label: prize.navLabel ?? '경품이벤트' }
+    : content.eventNav && { id: 'contact', label: content.eventNav }
+  const nav = eventNav
+    ? NAV.flatMap((n) => (n.id === 'contact' ? [eventNav, n] : [n]))
     : NAV
+  // content.contactBanner — CONTACT 영역 배너(버튼 없음). PC는 폼 오른쪽(아래 분양문의 박스와 합쳐 폼 높이), 모바일은 폼 아래
+  const contactBanner = content.contactBanner
 
   useReveal(rootRef)
 
@@ -144,6 +150,11 @@ export default function SignatureArkoneOfficial({ site }) {
   }
   const closeForm = () => dialogRef.current?.close()
   const closeEvent = () => eventRef.current?.close()
+  // content.popupToContact — 이미지 팝업의 "방문예약"을 누르면 폼 팝업 대신 방문예약(CONTACT) 영역으로 이동
+  const goContact = () => {
+    closeEvent()
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   const go = (id) => (e) => {
     e.preventDefault()
@@ -155,6 +166,8 @@ export default function SignatureArkoneOfficial({ site }) {
     <div ref={rootRef} className={styles.page}>
       {/* 공식 폰트 — 영문 Aboreto(Google Fonts), 국문 세리프 Eulyoo1945(module.css @font-face), 본문 SUIT */}
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aboreto&display=swap" precedence="default" />
+      {/* 분양문의 번호 박스(contactBanner 있을 때) — 나눔고딕 ExtraBold */}
+      {contactBanner && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@800&display=swap" precedence="default" />}
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css" precedence="default" />
 
       {/* HEADER */}
@@ -165,7 +178,7 @@ export default function SignatureArkoneOfficial({ site }) {
           </a>
           <nav className={styles.gnb} aria-label="주요 메뉴">
             {nav.map((n) => (
-              <a key={n.id} href={`#${n.id}`} onClick={go(n.id)}>{n.label}</a>
+              <a key={n.id + n.label} href={`#${n.id}`} onClick={go(n.id)}>{n.label}</a>
             ))}
           </nav>
           <div className={styles.headerRight}>
@@ -181,7 +194,7 @@ export default function SignatureArkoneOfficial({ site }) {
         </div>
         {menuOpen && (
           <nav className={styles.mMenu} aria-label="전체 메뉴">
-            {nav.map((n) => (<a key={n.id} href={`#${n.id}`} onClick={go(n.id)}>{n.label}</a>))}
+            {nav.map((n) => (<a key={n.id + n.label} href={`#${n.id}`} onClick={go(n.id)}>{n.label}</a>))}
             <button type="button" onClick={openForm}>관심고객등록</button>
           </nav>
         )}
@@ -448,7 +461,15 @@ export default function SignatureArkoneOfficial({ site }) {
               <div className={cn(styles.contactForm, styles.reveal)}>
                 <ArkoneApplyForm config={site} idPrefix="officialContact" />
               </div>
-              <div className={cn(styles.contactSide, styles.reveal)}>
+              <div className={cn(styles.contactSide, contactBanner && styles.contactSideBanner, styles.reveal)}>
+                {contactBanner && (
+                  <>
+                    <div className={styles.contactBannerPc}>
+                      <Image src={contactBanner.pc.src} alt={contactBanner.alt ?? ''} width={contactBanner.pc.width} height={contactBanner.pc.height} sizes="480px" />
+                    </div>
+                    <Image className={styles.contactBannerMo} src={contactBanner.mobile.src} alt={contactBanner.alt ?? ''} width={contactBanner.mobile.width} height={contactBanner.mobile.height} sizes="100vw" />
+                  </>
+                )}
                 <a className={styles.contactTel} href={telHref}><small>분양문의</small>{telNumber}</a>
               </div>
             </div>
@@ -495,7 +516,7 @@ export default function SignatureArkoneOfficial({ site }) {
         {content.popupImage ? (
           // content.popupImage — 현장에서 준 팝업 이미지 한 장. 이미지를 누르면 방문예약 폼, 이미지 속 X 자리는 닫기
           <div className={styles.eventImageCard}>
-            <button type="button" className={styles.eventImageBtn} onClick={openForm} autoFocus aria-label="방문예약 신청">
+            <button type="button" className={styles.eventImageBtn} onClick={content.popupToContact ? goContact : openForm} autoFocus aria-label="방문예약 신청">
               <img src={content.popupImage} alt={content.popupImageAlt ?? ''} />
             </button>
             <button type="button" className={styles.eventImageX} onClick={closeEvent} aria-label="닫기" />

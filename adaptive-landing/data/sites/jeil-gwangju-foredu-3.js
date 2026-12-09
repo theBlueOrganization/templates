@@ -10,7 +10,22 @@ import original, { withInterestFree, withDecEventPopup } from './jeil-gwangju-fo
 
 // 2026-12-08: 중도금 이자 후불제 → 중도금 무이자(분양조건 카드·팝업 이미지 2장) — 원본 하단 withInterestFree 참고
 // 2026-12-08: 팝업 1번 → 12월 연말 감사 대축제 전단, 4번 청약 체크리스트 제외 — 원본 하단 withDecEventPopup 참고
-const base = withDecEventPopup(withInterestFree(original))
+const withPopups = withDecEventPopup(withInterestFree(original))
+
+// 2026-12-09: 히어로 우측 GRAND OPEN 원형 날짜 11.13 → 12.11(3차 요청)
+const base = {
+  ...withPopups,
+  signature: {
+    ...withPopups.signature,
+    jeil: {
+      ...withPopups.signature.jeil,
+      hero: {
+        ...withPopups.signature.jeil.hero,
+        open: { ...withPopups.signature.jeil.hero.open, date: '12.11' },
+      },
+    },
+  },
+}
 
 const config = {
   ...base,

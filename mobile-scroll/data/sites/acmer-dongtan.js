@@ -11,7 +11,9 @@ const config = {
   subdomain:   "아크메르동탄",
   projectName: "아크메르 동탄",
   shortName:   "아크메르 동탄",
-  telNumber:   "1555-1841",
+  telNumber:   "1688-3224",
+  // LMS ?utm_source=LMS · 관심고객 ?utm_source=관심고객#contact-section 링크 모두 이 번호
+  // 단지마커용(1555-0913)은 PC·MO 별도 페이지 adaptive-landing acmer-dongtan-2(아크메르동탄-2.addupapt.kr)
   ogImage:     "/apt/acmer-dongtan/share_img.jpg",
   adminPhones:  ["01032662158"],
   kakao:        true,

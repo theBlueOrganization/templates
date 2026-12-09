@@ -167,6 +167,8 @@ const adaptiveLandingPointers = [
   { slug: "theclav60", subdomain: "더클라브60", template: "adaptive-landing" },
   // 신분평 에피트 더웨이시티(2026-12-03) — 한글도메인 신분평에피트더웨이시티.addupapt.kr
   { slug: "sinbunpyeong-efete-thewaycity", subdomain: "신분평에피트더웨이시티", template: "adaptive-landing" },
+  // 아크메르 동탄 단지마커용 PC·MO 페이지(2026-12-09) — 한글도메인 아크메르동탄-2.addupapt.kr, 대표번호 1555-0913
+  { slug: "acmer-dongtan-2", subdomain: "아크메르동탄-2", template: "adaptive-landing" },
 ];
 
 const allSites = [...sites, ...adaptiveLandingPointers];

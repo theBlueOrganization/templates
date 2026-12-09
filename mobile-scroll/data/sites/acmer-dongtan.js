@@ -12,11 +12,8 @@ const config = {
   projectName: "아크메르 동탄",
   shortName:   "아크메르 동탄",
   telNumber:   "1688-3224",
-  // 단지마커용 링크(?utm_source=단지마커)로 들어온 방문자에게만 화면 문의처 번호를 1555-0913으로 표시
-  // (LMS ?utm_source=LMS · 관심고객 ?utm_source=관심고객#contact-section 링크는 기본 번호 1688-3224 그대로)
-  telNumberByUtm: {
-    단지마커: "1555-0913",
-  },
+  // LMS ?utm_source=LMS · 관심고객 ?utm_source=관심고객#contact-section 링크 모두 이 번호
+  // 단지마커용(1555-0913)은 PC·MO 별도 페이지 adaptive-landing acmer-dongtan-2(아크메르동탄-2.addupapt.kr)
   ogImage:     "/apt/acmer-dongtan/share_img.jpg",
   adminPhones:  ["01032662158"],
   kakao:        true,

@@ -9,7 +9,8 @@
 //   시행사 전달 "261105_청라아크원푸르지오_CG및전단시안" — 메인투시도(히어로·인트로·OG·방문예약 배경), 조감도(단지설계),
 //   주경투시도(오피스텔측, 브랜드 배경), APT 평면도 84A~D·103A~B(확장기본형, 여백 잘라 webp), A4 전단 2면 위치도(크롭).
 //   프리미엄·입지 카드 사진은 기존 아크원 사이트에서 쓰던 공식 홈페이지 이미지를 잘라 씀.
-// 문구는 같은 자료의 A4 전단(1105) 기준(GRAND OPEN·청약일정 등 날짜성 내용은 뺌). 배치도·동호수표·OT 평면도는 자료에 없음.
+// 문구는 같은 자료의 A4 전단(1105) 기준(GRAND OPEN·청약일정 등 날짜성 내용은 뺌).
+// 평면도(APT·OT·상가)는 2026-12-11 공식 홈페이지 세대안내·근린생활시설 배치도 이미지로 교체/추가(아래 unitTab·otTab·cmTab).
 //
 // 청라 아크원 푸르지오 — 인천 서해구 청라동 86-1(청라국제도시 M5BL), 지하5~지상49층 6개동
 // APT 868세대(84/103㎡) + OT 987실(105/121/136㎡). 시행 (주)청라스마트시티, 시공 (주)대우건설.
@@ -18,10 +19,24 @@ const A = '/apt/cheongna-arkone-prugio'
 
 const NOTE = 'ⓘ 상기 CG 및 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다.'
 
-const unitTab = (type, w, h) => ({
+// 평면도 — 요청 반영(2026-12-11 '공식 홈페이지 퀄리티로') 공식 홈페이지(arkone-prugio.com) 세대안내 원본(2600px)에서
+//   첫 평면 블록(확장기본형/기본형 + KEY MAP)만 잘라 webp. 세대수·면적도 공식 홈페이지 평면정보 기준.
+const unitTab = (type, h, count, area) => ({
   label: `${type.replace(/[A-D]$/, '')}㎡${type.slice(-1)}`,
-  info: `APT 전용 ${type.replace(/[A-D]$/, '')}㎡ · 확장기본형`,
-  image: { src: `${IMG}/unit-${type.toLowerCase()}.webp`, width: w, height: h, alt: `APT ${type} 타입 평면도(확장기본형)` },
+  info: `APT ${type} · 일반분양 ${count}세대\n주거전용 ${area}㎡ · 확장기본형`,
+  image: { src: `${IMG}/unit-${type.toLowerCase()}.webp`, width: 2600, height: h, alt: `APT ${type} 타입 평면도(확장기본형)` },
+})
+const otTab = (type, h, count, area) => ({
+  label: type,
+  info: `오피스텔 ${type} · 총 ${count}실\n전용 ${area}㎡ · 기본형`,
+  image: { src: `${IMG}/unit-ot-${type.toLowerCase()}.webp`, width: 2600, height: h, alt: `오피스텔 ${type} 타입 평면도(기본형)` },
+})
+// 상가 — 공식 홈페이지 근린생활시설 배치도 중 '청라 아크원 푸르지오 애비뉴'(피크원 애비뉴는 다른 단지라 뺌)
+const cmTab = (floor, stores) => ({
+  label: floor,
+  info: `청라 아크원 푸르지오 애비뉴 ${floor} · ${stores}개 점포`,
+  narrow: true,
+  image: { src: `${IMG}/cm-${floor.toLowerCase()}.webp`, width: 1394, height: 1022, alt: `청라 아크원 푸르지오 애비뉴 ${floor} 근린생활시설 배치도` },
 })
 
 const config = {
@@ -266,20 +281,46 @@ const config = {
       plans: {
         eyebrow: 'UNIT PLAN',
         title: '세대안내',
-        desc: 'APT 868세대 · 전용 84㎡ · 103㎡\n확장기본형 평면도',
-        tabs: [
-          unitTab('84A', 1634, 1125),
-          unitTab('84B', 1590, 1549),
-          unitTab('84C', 1638, 1103),
-          unitTab('84D', 1628, 1390),
-          unitTab('103A', 1664, 1134),
-          unitTab('103B', 1662, 1308),
+        desc: '아파트 · 오피스텔 · 상가\n타입별 평면도를 확인하세요.',
+        // 요청 반영(2026-12-11) — 오피스텔·상가 평면도도 함께(상품 선택 버튼 → 타입 탭)
+        groups: [
+          {
+            label: '아파트',
+            desc: 'APT 868세대 · 전용 84㎡ · 103㎡',
+            tabs: [
+              unitTab('84A', 1153, 248, '84.9443'),
+              unitTab('84B', 1395, 124, '84.9210'),
+              unitTab('84C', 1143, 124, '84.8592'),
+              unitTab('84D', 1416, 124, '84.9540'),
+              unitTab('103A', 1257, 124, '103.8518'),
+              unitTab('103B', 1464, 124, '103.9916'),
+            ],
+          },
+          {
+            label: '오피스텔',
+            desc: 'OT 987실 · 전용 105㎡ · 121㎡ · 136㎡',
+            tabs: [
+              otTab('105OA', 1201, 141, '105.8507'),
+              otTab('105OB', 1201, 141, '105.9997'),
+              otTab('105OC', 1201, 94, '105.9992'),
+              otTab('105OD', 1204, 47, '105.9949'),
+              otTab('121OA', 1200, 141, '121.9951'),
+              otTab('121OB', 1202, 141, '121.9796'),
+              otTab('136OA', 1203, 141, '136.8426'),
+              otTab('136OB', 1202, 141, '136.9776'),
+            ],
+          },
+          {
+            label: '상가',
+            desc: '청라 아크원 푸르지오 애비뉴 · 지상 1~2층 총 43개 점포',
+            tabs: [cmTab('1F', 18), cmTab('2F', 25)],
+          },
         ],
         note: '※ 상기 평면도는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있으며, 제작 과정상 오류가 있을 수 있으니 반드시 견본주택에서 확인하시기 바랍니다.',
       },
       // 요청 반영(2026-12-11) — 오피스텔·상가 분양 정보 섹션 추가(세대안내 다음).
       //   수치는 이 파일의 사업개요(공식 사이트·전단) 기준, 오피스텔 상담조건(무상 옵션·중도금 무이자)은 c2 사이트 데스크상담북 문구 기준.
-      //   OT 평면도·상가 배치도는 자료에 없어 넣지 않음.
+      //   OT 평면도·상가 배치도는 세대안내(plans.groups)에 있음.
       sales: {
         id: 'sales',
         eyebrow: 'OFFICETEL & COMMERCIAL',

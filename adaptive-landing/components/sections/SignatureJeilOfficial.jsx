@@ -19,6 +19,7 @@ import styles from './SignatureJeilOfficial.module.css'
 //   J.theme(색 변수 덮어쓰기: --slate·--ink·--leaf 등), J.scrollTarget(히어로 SCROLL DOWN 이동 섹션), J.copyBlock(저작권 줄 블록명),
 //   brandLogo.alt/footerWidth/footerHeight, premium.num(숫자 이미지 대신 글자), city.mapLabel·wideMap 생략, offer item.icon 생략,
 //   brand.stats/prizes/source 생략, 섹션(complexPlan·premium·city·offer·brand·plans) 자체 생략,
+//   plans.groups — 평면도를 상품별 묶음({ label, desc, tabs })으로(plans.tabs 대신, 사용: cheongna-arkone-prugio-5),
 //   J.sales — 오피스텔·상가 등 상품별 분양안내 카드(세대안내 다음, 사용: cheongna-arkone-prugio-5),
 //   J.luxeBlocks — 신분평 에피트 더웨이시티(luxe 화면)의 브랜드 컨셉·패러다임·사업개요를 히어로 바로 다음에,
 //     입지(location)는 city 자리에 끼워 넣음(SignatureLuxeInsert, 형식은 luxe.* 와 동일 + palette)
@@ -183,6 +184,24 @@ function TabGallery({ tabs, onZoom }) {
         <span className={styles.zoomIcon}>{ZOOM_ICON}</span>
       </button>
     </div>
+  )
+}
+
+// plans.groups — 상품(아파트·오피스텔·상가)별로 평면도 탭 묶음을 나눔. 위 버튼으로 상품을 고르고 아래는 TabGallery 그대로
+function PlanGroups({ groups, onZoom }) {
+  const [g, setG] = useState(0)
+  return (
+    <>
+      <div className={styles.planGroups} role="tablist" aria-label="상품 선택">
+        {groups.map((gr, i) => (
+          <button key={gr.label} type="button" role="tab" aria-selected={i === g} className={cn(styles.planGroup, i === g && styles.planGroupOn)} onClick={() => setG(i)}>
+            {gr.label}
+          </button>
+        ))}
+      </div>
+      {groups[g].desc && <p className={styles.planGroupDesc}><Lines text={groups[g].desc} /></p>}
+      <TabGallery key={g} tabs={groups[g].tabs} onZoom={onZoom} />
+    </>
   )
 }
 
@@ -537,7 +556,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
               <h2>{plans.title}</h2>
               <span><Lines text={plans.desc} /></span>
             </div>
-            <TabGallery tabs={plans.tabs} onZoom={setZoom} />
+            {plans.groups ? <PlanGroups groups={plans.groups} onZoom={setZoom} /> : <TabGallery tabs={plans.tabs} onZoom={setZoom} />}
             <p className={styles.note}>{plans.note}</p>
           </div>
         </section>

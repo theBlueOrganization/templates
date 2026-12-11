@@ -38,6 +38,24 @@
 .gnb { display: none; }
 .headerRight { display: flex; align-items: center; gap: 12px; }
 .headerTel, .headerBar, .brandMark { display: none; }
+/* J.headerCta — 헤더 방문예약 버튼. 히어로 위: 흰 바탕, 스크롤 후: 브랜드색 바탕 */
+.headerCta { height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; color: var(--slate); font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.headerSolid .headerCta { background: var(--slate); color: #fff; }
+.headerCta:hover { background: var(--ink); color: #fff; }
+@media (min-width: 1024px) { .headerCta { height: 42px; padding: 0 22px; font-size: 15px; } }
+/* 방문예약 버튼이 있는 헤더(.withCta)는 PC 폭이 좁을수록 메뉴 간격·전화번호를 줄여 한 줄 유지 */
+@media (min-width: 1024px) and (max-width: 1599px) {
+  .withCta .headerInner { padding: 0 40px; }
+  .withCta .gnb { gap: 24px; margin-left: 36px; }
+  .withCta .gnb a { font-size: 14.5px; }
+  .withCta .headerTel b { font-size: 24px; }
+  .withCta .headerBar, .withCta .brandMark { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .withCta .gnb { gap: 18px; margin-left: 24px; }
+  .withCta .gnb a { font-size: 14px; }
+  .withCta .headerTel { display: none; }
+}
 .mTel { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid currentColor; color: inherit; }
 .burger { width: 38px; height: 38px; border: 0; background: none; color: inherit; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 7px; cursor: pointer; }
 .burger i { display: block; height: 2px; background: currentColor; transition: transform 0.25s, opacity 0.25s; }
@@ -203,6 +221,37 @@ button.heroCircle { cursor: pointer; }
 .galleryImg img { display: block; width: 100%; height: auto; }
 .galleryNarrow { max-width: 860px; }
 
+/* ── 오피스텔·상가 분양 안내(J.sales) ───────────────────────── */
+.sales { padding: 80px 0 72px; background: #fff; }
+.salesGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 40px; }
+.salesCard { display: flex; flex-direction: column; border: 1px solid #e1e5e8; background: #fff; }
+.salesImg { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #e9ecea; }
+.salesImg img { object-fit: cover; transition: transform 0.6s; }
+.salesCard:hover .salesImg img { transform: scale(1.04); }
+.salesBadge { position: absolute; left: 0; top: 0; padding: 9px 16px; background: var(--slate); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.salesBody { display: flex; flex-direction: column; flex: 1; padding: 26px 22px 24px; }
+.salesBody small { font-family: var(--en); font-size: 12px; letter-spacing: 0.12em; color: #b7a585; }
+.salesBody h3 { margin: 6px 0 0; font-family: var(--serif); font-size: 28px; font-weight: 400; color: var(--slate); }
+.salesLead { margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: var(--muted); }
+.salesSpecs { margin: 20px 0 0; border-top: 2px solid var(--slate); }
+.salesSpecs div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 12px 2px; border-bottom: 1px solid #e6eaed; font-size: 14px; line-height: 1.6; }
+.salesSpecs dt { font-weight: 700; color: var(--slate); }
+.salesSpecs dd { margin: 0; color: var(--ink); }
+.salesPoints { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.salesPoints li { padding: 7px 12px; border: 1px solid #d9cfbd; background: #faf8f4; font-size: 13px; font-weight: 600; color: var(--slate); }
+.salesCta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: auto; padding-top: 22px; }
+.salesCta button, .salesCta a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; font-size: 15px; font-weight: 800; text-decoration: none; cursor: pointer; }
+.salesCta button { border: 0; background: var(--slate); color: #fff; transition: background 0.2s; }
+.salesCta button:hover { background: var(--ink); }
+.salesCta a { border: 1px solid var(--slate); color: var(--slate); background: #fff; }
+.salesCta a svg { width: 18px; height: 18px; }
+@media (min-width: 1024px) {
+  .sales { padding: 120px 0 100px; }
+  .salesGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
+  .salesBody { padding: 34px 34px 32px; }
+  .salesBody h3 { font-size: 32px; }
+}
+
 /* ── CONTACT ───────────────────────── */
 .contact { position: relative; overflow: hidden; padding: 84px 0 80px; background: #1c2227; color: #fff; }
 .contact::after { content: ''; position: absolute; inset: 0; background: rgba(10, 14, 18, 0.45); z-index: 0; }
@@ -303,8 +352,9 @@ button.heroCircle { cursor: pointer; }
   .header { height: 92px; }
   .headerInner { padding: 0 60px; }
   .logo img { height: 24px; }
-  .gnb { display: flex; gap: 34px; margin-right: auto; margin-left: 46px; }
-  .gnb a { font-size: 15px; font-weight: 600; color: inherit; text-decoration: none; opacity: 0.92; transition: opacity 0.2s; }
+  .gnb { display: flex; align-items: center; gap: 34px; margin-right: auto; margin-left: 46px; }
+  .gnb a { font-size: 15px; font-weight: 600; color: inherit; text-decoration: none; white-space: nowrap; opacity: 0.92; transition: opacity 0.2s; }
+  .headerTel svg { flex: none; width: 20px; height: 20px; }
   .gnb a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
   .headerTel { display: flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
   .headerTel b { font-family: var(--en); font-size: 28px; font-weight: 400; letter-spacing: 0.01em; }
@@ -400,7 +450,7 @@ button.heroCircle { cursor: pointer; }
 
 /* 진입 팝업 — 공식 홈페이지 디자인(위 '팝업닫기 X', 흰 테두리 이미지, 아래 '오늘 하루동안 보지 않기' + 페이지 표시) */
 .popupDialog::backdrop { background: rgba(8, 14, 20, 0.72); }
-.popupDialog .popupBody { width: min(360px, calc(100vw - 40px)); }
+.popupDialog .popupBody { width: min(var(--pop-w, 360px), calc(100vw - 40px)); }
 .popupCloseTop { display: block; margin: 0 auto 10px; padding: 4px 8px; border: 0; background: none; color: #fff; font-size: 16px; font-weight: 600; letter-spacing: 0.02em; cursor: pointer; outline: none; }
 .popupCloseTop:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .popupTrack { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #fff; padding: 10px 0; }
@@ -408,6 +458,10 @@ button.heroCircle { cursor: pointer; }
 .popupImgBtn { flex: 0 0 100%; scroll-snap-align: start; display: block; padding: 0 10px; border: 0; background: none; cursor: pointer; outline: none; }
 .popupImgBtn:focus-visible { outline: 2px solid var(--slate); outline-offset: -2px; }
 .popupImgBtn img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 150px); object-fit: contain; }
+/* J.popup.frameless — 흰 테두리 없이 이미지만(이미지 속 X로 닫기). 낮은 화면에서도 img 상자 = 그림 크기가 되도록 width:auto(closeArea 비율 계산이 어긋나지 않게) */
+.popupFrameless .popupTrack { padding: 0; background: none; }
+.popupFrameless .popupImgBtn { padding: 0; background: none; }
+.popupFrameless .popupImgBtn img { width: auto; max-width: 100%; margin: 0 auto; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
 .popupBottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
 .popupToday { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 15px; cursor: pointer; }
 .popupToday input { width: 18px; height: 18px; margin: 0; accent-color: #fff; }
@@ -417,7 +471,7 @@ button.heroCircle { cursor: pointer; }
 .popupPager b { color: var(--ink); }
 .popupPager i { width: 1px; height: 13px; background: #b8bfc4; }
 @media (min-width: 1024px) {
-  .popupDialog .popupBody { width: min(calc(var(--pop-n) * 330px + (var(--pop-n) - 1) * 12px), calc(100vw - 48px)); }
+  .popupDialog .popupBody { width: min(calc(var(--pop-n) * var(--pop-w, 330px) + (var(--pop-n) - 1) * 12px), calc(100vw - 48px)); }
   .popupTrack { overflow: visible; gap: 12px; padding: 0; background: none; }
   .popupImgBtn { flex: 1 1 0; min-width: 0; padding: 10px; background: #fff; }
   .popupImgBtn img { max-height: calc(100dvh - 170px); }

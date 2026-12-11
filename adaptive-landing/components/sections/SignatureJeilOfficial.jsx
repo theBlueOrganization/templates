@@ -19,6 +19,7 @@ import styles from './SignatureJeilOfficial.module.css'
 //   J.theme(색 변수 덮어쓰기: --slate·--ink·--leaf 등), J.scrollTarget(히어로 SCROLL DOWN 이동 섹션), J.copyBlock(저작권 줄 블록명),
 //   brandLogo.alt/footerWidth/footerHeight, premium.num(숫자 이미지 대신 글자), city.mapLabel·wideMap 생략, offer item.icon 생략,
 //   brand.stats/prizes/source 생략, 섹션(complexPlan·premium·city·offer·brand·plans) 자체 생략,
+//   J.sales — 오피스텔·상가 등 상품별 분양안내 카드(세대안내 다음, 사용: cheongna-arkone-prugio-5),
 //   J.luxeBlocks — 신분평 에피트 더웨이시티(luxe 화면)의 브랜드 컨셉·패러다임·사업개요를 히어로 바로 다음에,
 //     입지(location)는 city 자리에 끼워 넣음(SignatureLuxeInsert, 형식은 luxe.* 와 동일 + palette)
 
@@ -254,6 +255,19 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
   }
   const closeForm = () => formDialogRef.current?.close()
   const closePopup = () => popupDialogRef.current?.close()
+  // 팝업 이미지 클릭 — 이미지에 X가 그려져 있으면(im.closeArea: 이미지 기준 비율 { x, y, w, h }) 그 자리를 누를 때 팝업 닫기, 나머지는 방문예약 폼
+  const onPopupImgClick = (e, im) => {
+    const img = e.currentTarget.querySelector('img')
+    if (im.closeArea && img) {
+      const r = img.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width
+      const y = (e.clientY - r.top) / r.height
+      const a = im.closeArea
+      if (x >= a.x && x <= a.x + a.w && y >= a.y && y <= a.y + a.h) { closePopup(); return }
+    }
+    openForm()
+  }
+
   // '오늘 하루동안 보지 않기' — 이 브라우저에서만 24시간 숨김(저장 실패 시 그냥 닫기만)
   const closePopupToday = () => {
     try { localStorage.setItem(POPUP_HIDE_KEY, String(Date.now() + 24 * 60 * 60 * 1000)) } catch {}
@@ -292,7 +306,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" precedence="default" />
 
       {/* HEADER — 히어로 위에서는 투명(흰 글씨), 스크롤하면 흰 배경(공식 홈페이지와 같은 구성: 로고 · 메뉴 · 전화번호 | 풍경채) */}
-      <header className={cn(styles.header, solid && styles.headerSolid)}>
+      <header className={cn(styles.header, solid && styles.headerSolid, J.headerCta && styles.withCta)}>
         <div className={styles.headerInner}>
           <a href="#hero" onClick={go('hero')} className={styles.logo} aria-label={`${site.projectName} 처음으로`}>
             <img className={styles.logoLight} src={logo.light.src} alt={logo.light.alt} width={logo.light.width} height={logo.light.height} />
@@ -303,6 +317,8 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
           </nav>
           <div className={styles.headerRight}>
             <a className={styles.headerTel} href={telHref}>{PHONE_ICON}<b>{telDots}</b></a>
+            {/* J.headerCta — 헤더 방문예약 버튼(누르면 방문예약 폼) */}
+            {J.headerCta && <button type="button" className={styles.headerCta} onClick={openForm}>{J.headerCta}</button>}
             <i className={styles.headerBar} aria-hidden="true" />
             <span className={styles.brandMark}>
               <img className={styles.logoLight} src={brandLogo.white} alt={brandLogo.alt ?? '풍경채'} width={68} height={40} />
@@ -527,6 +543,47 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
         </section>
         )}
 
+        {/* 7-1. 오피스텔·상가 분양 안내(J.sales) — 상품별 카드(사진·주요 사양·특징) + 분양문의 버튼 */}
+        {J.sales && (
+        <section id={J.sales.id ?? 'sales'} className={styles.sales}>
+          <div className={styles.inner}>
+            <div className={cn(styles.plansHead, styles.reveal)}>
+              <p>{J.sales.eyebrow}</p>
+              <h2>{J.sales.title}</h2>
+              <span><Lines text={J.sales.desc} /></span>
+            </div>
+            <div className={styles.salesGrid}>
+              {J.sales.items.map((it) => (
+                <article key={it.name} className={cn(styles.salesCard, styles.reveal)}>
+                  <div className={styles.salesImg}>
+                    <Image src={it.img} alt={it.alt} fill sizes="(max-width: 1023px) 92vw, 600px" />
+                    <span className={styles.salesBadge}>{it.badge}</span>
+                  </div>
+                  <div className={styles.salesBody}>
+                    <small>{it.en}</small>
+                    <h3>{it.name}</h3>
+                    <p className={styles.salesLead}><Lines text={it.lead} /></p>
+                    <dl className={styles.salesSpecs}>
+                      {it.specs.map((s) => (<div key={s.label}><dt>{s.label}</dt><dd><Lines text={s.value} /></dd></div>))}
+                    </dl>
+                    {it.points && (
+                      <ul className={styles.salesPoints}>
+                        {it.points.map((p) => (<li key={p}>{p}</li>))}
+                      </ul>
+                    )}
+                    <div className={styles.salesCta}>
+                      <button type="button" onClick={openForm}>{it.ctaLabel ?? '분양문의'}</button>
+                      <a href={telHref}>{PHONE_ICON}<b>{telDots}</b></a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            {J.sales.note && <p className={styles.note}>{J.sales.note}</p>}
+          </div>
+        </section>
+        )}
+
         {/* 8. 오시는 길 · 방문예약 */}
         <section id="contact" className={styles.contact}>
           <Image className={styles.bgCover} src={contact.bg} alt="" fill sizes="100vw" aria-hidden="true" />
@@ -587,11 +644,12 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
         <dialog ref={popupDialogRef} className={cn(styles.dialog, styles.popupDialog)} onClick={(e) => { if (e.target === popupDialogRef.current) closePopup() }}>
           {/* 공식 홈페이지 팝업 디자인 — 위 '팝업닫기 X', 흰 테두리 이미지(PC 가로 나란히 / 모바일 넘겨 보기),
               아래 '오늘 하루동안 보지 않기' + 모바일 페이지 표시(‹ 1 | 4 ›). 이미지를 누르면 방문예약 폼 */}
-          <div className={styles.popupBody} style={{ '--pop-n': J.popup.images.length }}>
-            <button type="button" className={styles.popupCloseTop} onClick={closePopup}>팝업닫기 X</button>
+          {/* J.popup.frameless — 이미지에 X가 그려진 팝업: 흰 테두리·'팝업닫기 X' 없이 이미지만(이미지 속 X가 닫기, closeArea) */}
+          <div className={cn(styles.popupBody, J.popup.frameless && styles.popupFrameless)} style={{ '--pop-n': J.popup.images.length, ...(J.popup.width && { '--pop-w': `${J.popup.width}px` }) }}>
+            {!J.popup.frameless && <button type="button" className={styles.popupCloseTop} onClick={closePopup}>팝업닫기 X</button>}
             <div ref={popupTrackRef} className={styles.popupTrack} onScroll={onPopupScroll}>
               {J.popup.images.map((im) => (
-                <button key={im.src} type="button" className={styles.popupImgBtn} onClick={openForm} aria-label={`${im.alt.split(' — ')[0]} · 방문예약 신청하기`}>
+                <button key={im.src} type="button" className={styles.popupImgBtn} onClick={(e) => onPopupImgClick(e, im)} aria-label={`${im.alt.split(' — ')[0]} · 방문예약 신청하기`}>
                   <Image src={im.src} alt={im.alt} width={im.width} height={im.height} sizes="(max-width: 1023px) 86vw, 330px" />
                 </button>
               ))}

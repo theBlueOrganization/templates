@@ -287,6 +287,7 @@ button.heroCircle { cursor: pointer; }
 .field input, .field select { width: 100%; min-width: 0; height: 50px; padding: 0 14px; border: 1px solid #d3d9de; border-radius: 0; background: #fff; font: inherit; font-size: 16px; color: var(--ink); }
 .field input:focus, .field select:focus { outline: none; border-color: var(--slate); box-shadow: 0 0 0 3px rgba(44, 70, 82, 0.14); }
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.choices3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .choice { position: relative; }
 .choice input { position: absolute; opacity: 0; }
 .choice i { display: grid; place-items: center; height: 46px; border: 1px solid #d3d9de; font-style: normal; font-size: 14.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s; }

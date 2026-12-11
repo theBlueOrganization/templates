@@ -79,7 +79,8 @@ function VisitForm({ site, form, idPrefix, onSuccess }) {
           visit_date: fd.get('visit_date')?.toString() ?? '',
           visit_time: fd.get('visit_time')?.toString() ?? '',
           privacy_agree: true,
-          serviceType: fd.get('service')?.toString() ?? '',
+          // form.productOptions(관심상품)가 있으면 '희망서비스'에 붙여 보냄 — 예) "견본주택 방문예약 / 오피스텔"
+          serviceType: [fd.get('service'), fd.get('product')].filter(Boolean).join(' / '),
           ageRange: fd.get('age')?.toString() ?? '',
           projectName: site.projectName,
           adminPhones: resolvedAdminPhones,
@@ -133,6 +134,19 @@ function VisitForm({ site, form, idPrefix, onSuccess }) {
             ))}
           </div>
         </div>
+        {form.productOptions && (
+          <div className={cn(styles.field, styles.fieldFull)}>
+            <span>관심상품</span>
+            <div className={cn(styles.choices, styles.choices3)}>
+              {form.productOptions.map((o, i) => (
+                <label key={o} className={styles.choice}>
+                  <input type="radio" name="product" value={o} defaultChecked={i === 0} />
+                  <i>{o}</i>
+                </label>
+              ))}
+            </div>
+          </div>
+        )}
         <label className={styles.field} htmlFor={id('date')}>
           <span>방문희망일</span>
           <input id={id('date')} name="visit_date" type="date" />

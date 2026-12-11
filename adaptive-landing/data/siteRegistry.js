@@ -50,6 +50,7 @@ import uijeongbuFeliztowerYangwoo from './sites/uijeongbu-feliztower-yangwoo'
 import namseongHernity from './sites/namseong-hernity'
 import yeowolJungangHeightsArbiche from './sites/yeowol-jungang-heights-arbiche'
 import seochoPh1603 from './sites/seocho-ph1603'
+import seochoPh16032 from './sites/seocho-ph1603-2'
 import deokeunDmcEileensGarden3 from './sites/deokeun-dmc-eileens-garden-3'
 import deokeunDmcEileensGarden32 from './sites/deokeun-dmc-eileens-garden-3-2'
 import jeilGwangjuForedu from './sites/jeil-gwangju-foredu'
@@ -126,6 +127,7 @@ const sites = [
   namseongHernity,
   yeowolJungangHeightsArbiche,
   seochoPh1603,
+  seochoPh16032,
   deokeunDmcEileensGarden3,
   deokeunDmcEileensGarden32,
   jeilGwangjuForedu,

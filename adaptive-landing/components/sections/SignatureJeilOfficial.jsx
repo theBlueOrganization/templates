@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import { isDirectLink } from '../../lib/directLink'
 import { useUtmSource } from '../../lib/useUtmSource'
 import { cn } from '../../lib/utils'
 import SignatureLightbox from '../ui/SignatureLightbox'
@@ -236,7 +237,8 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
   }, [])
 
   useEffect(() => {
-    if (!J.popup) return
+    // 다이렉트 링크(#앵커, 예: 관심고객 링크 #contact)로 들어오면 진입 팝업을 띄우지 않음 — 다른 템플릿과 동일
+    if (!J.popup || isDirectLink()) return
     try { if (Number(localStorage.getItem(POPUP_HIDE_KEY)) > Date.now()) return } catch {}
     let t
     const schedule = () => {

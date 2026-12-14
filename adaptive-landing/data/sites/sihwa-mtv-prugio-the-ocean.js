@@ -9,8 +9,7 @@
 //   - 분위기 이미지(야간 조감도·아트리움·테라스·웨이브파크 사진·복층 연출컷 등): 기존 홍보 사이트(시화mtv푸르지오.com)
 //     이미지. 이 사이트의 '26년 상반기 입주예정' 등 2022년 문구는 쓰지 않음(현재 준공, 2026-11 실제 촬영본 있음).
 //   - 로고: 카톡으로 받은 "시화 로고.png"(흰색 PRUGIO + 시화MTV 푸르지오 디오션), 헤더 한 줄 로고는 PDF 워드마크.
-// 대표번호·상담 알림 번호·견본주택(홍보관) 주소는 아직 받지 못함 — telNumber는 임시값, adminPhones가 비어 있으면
-//   /api/sms가 환경변수 ADMIN_PHONE으로 보냄. 번호를 받으면 telNumber·adminPhones·contact.places만 바꾸면 됨.
+// 대표번호·상담 알림 모두 010-9294-0223(2026-12-14 요청). 견본주택(홍보관) 주소는 자료에 없어 현장 주소만 표기.
 const IMG = '/apt/sihwa-mtv-prugio-the-ocean'
 const BRAND = '/apt/cheongna-arkone-prugio-5' // PRUGIO 심볼(흰색·딥그린) 공용
 
@@ -29,9 +28,9 @@ const config = {
   projectName: '시화MTV 푸르지오 디오션',
   metaTitle: '시화MTV 푸르지오 디오션',
   shortName: '시화MTV 푸르지오 디오션',
-  telNumber: '1800-0000', // 임시 — 대표번호 받으면 교체
+  telNumber: '010-9294-0223',
   ogImage: 'https://adaptive-landing-ochre.vercel.app/apt/sihwa-mtv-prugio-the-ocean/og.jpg', // 조감도
-  adminPhones: [],
+  adminPhones: ['01092940223'],
   sheetId: '',
   sheetTab: '시화MTV푸르지오디오션',
   showUtmInSms: true,

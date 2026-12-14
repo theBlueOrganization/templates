@@ -19,6 +19,7 @@ import styles from './SignatureJeilOfficial.module.css'
 //   J.theme(색 변수 덮어쓰기: --slate·--ink·--leaf 등), J.scrollTarget(히어로 SCROLL DOWN 이동 섹션), J.copyBlock(저작권 줄 블록명),
 //   brandLogo.alt/footerWidth/footerHeight, premium.num(숫자 이미지 대신 글자), city.mapLabel·wideMap 생략, offer item.icon 생략,
 //   brand.stats/prizes/source 생략, 섹션(complexPlan·premium·city·offer·brand·plans) 자체 생략,
+//   plans.tabCols·tabColsMobile — 탭이 많을 때 한 줄 탭 수(사용: sihwa-mtv-prugio-the-ocean),
 //   plans.groups — 평면도를 상품별 묶음({ label, desc, tabs })으로(plans.tabs 대신, 사용: cheongna-arkone-prugio-5),
 //   J.sales — 오피스텔·상가 등 상품별 분양안내 카드(세대안내 다음, 사용: cheongna-arkone-prugio-5),
 //   J.luxeBlocks — 신분평 에피트 더웨이시티(luxe 화면)의 브랜드 컨셉·패러다임·사업개요를 히어로 바로 다음에,
@@ -180,12 +181,13 @@ function VisitForm({ site, form, idPrefix, onSuccess }) {
 }
 
 // 단지·세대 안내 탭(누르면 확대)
-function TabGallery({ tabs, onZoom }) {
+// cols/colsMobile — 탭이 많을 때 PC·모바일 한 줄 탭 수(없으면 PC 탭 수만큼 한 줄, 모바일 3개). 예: sihwa-mtv-prugio-the-ocean 8·4
+function TabGallery({ tabs, onZoom, cols, colsMobile }) {
   const [active, setActive] = useState(0)
   const img = tabs[active].image
   return (
     <div className={styles.gallery}>
-      <div className={styles.tabs} role="tablist" style={{ '--tab-cols': tabs.length }}>
+      <div className={styles.tabs} role="tablist" style={{ '--tab-cols': cols ?? tabs.length, ...(colsMobile && { '--tab-cols-m': colsMobile }) }}>
         {tabs.map((t, i) => (
           <button key={t.label} type="button" role="tab" aria-selected={i === active} className={cn(styles.tab, i === active && styles.tabOn)} onClick={() => setActive(i)}>
             {t.label}
@@ -570,7 +572,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
               <h2>{plans.title}</h2>
               <span><Lines text={plans.desc} /></span>
             </div>
-            {plans.groups ? <PlanGroups groups={plans.groups} onZoom={setZoom} /> : <TabGallery tabs={plans.tabs} onZoom={setZoom} />}
+            {plans.groups ? <PlanGroups groups={plans.groups} onZoom={setZoom} /> : <TabGallery tabs={plans.tabs} onZoom={setZoom} cols={plans.tabCols} colsMobile={plans.tabColsMobile} />}
             <p className={styles.note}>{plans.note}</p>
           </div>
         </section>

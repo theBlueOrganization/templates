@@ -213,7 +213,7 @@ button.heroCircle { cursor: pointer; }
 .plansHead h2 { margin: 10px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--slate); }
 .plansHead span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.7; color: var(--muted); }
 .gallery { margin-top: 36px; }
-.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--slate); }
+.tabs { display: grid; grid-template-columns: repeat(var(--tab-cols-m, 3), minmax(0, 1fr)); border-top: 2px solid var(--slate); }
 .tab { height: 50px; border: 0; border-bottom: 1px solid #d6dbdf; background: #fff; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; transition: background 0.2s, color 0.2s; }
 .tabOn { background: var(--slate); color: #fff; }
 .tabInfo { margin: 18px 0 0; text-align: center; font-size: 14px; line-height: 1.7; color: var(--slate); font-weight: 600; }

@@ -29,6 +29,9 @@ const config = {
   telNumber: '1833-7608',
   ogImage: 'https://adaptive-landing-ochre.vercel.app/apt/hyangnam-grove-switzen/og.jpg', // 투시도(풍경공원 쪽)
   adminPhones: ['01023932284'],
+  // 상담 알림 — 카톡 알림톡(공통 템플릿 KAKAO_TEMPLATE_ID)과 문자 둘 다 발송(2026-12-15 요청)
+  kakao: true,
+  kakaoAndSms: true,
   sheetId: '',
   sheetTab: '향남역그로브스위첸',
   showUtmInSms: true,

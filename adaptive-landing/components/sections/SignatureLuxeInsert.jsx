@@ -7,8 +7,8 @@ import styles from './SignatureLuxeOfficial.module.css'
 
 // 신분평 에피트 더웨이시티 등 luxe 공식 홈페이지형 화면(SignatureLuxeOfficial)의 섹션 일부를
 // 다른 화면 안에 끼워 넣을 때 쓰는 블록 — 같은 CSS(SignatureLuxeOfficial.module.css)를 그대로 사용.
-//   blocks: ['concept', 'paradigm', 'overview', 'location'] 중 그릴 것(순서대로)
-//   data: { palette, concept, paradigm, overview, location } — 각 항목 형식은 SignatureLuxeOfficial의 luxe.* 와 동일
+//   blocks: ['concept', 'paradigm', 'overview', 'location', 'premium'] 중 그릴 것(순서대로)
+//   data: { palette, concept, paradigm, overview, location, premium } — 각 항목 형식은 SignatureLuxeOfficial의 luxe.* 와 동일
 //   onZoom: 위치도 확대(부모의 라이트박스)
 // 사용 현장: cheongna-arkone-prugio-5(SignatureJeilOfficial 안에서 jeil.luxeBlocks로).
 // (같은 CSS를 쓰는 SignatureLuxeBlocks.jsx는 기존 섹션형 페이지용 LuxeOverview·LuxePremium — 별개)
@@ -134,6 +134,46 @@ function Location({ location, onZoom }) {
   )
 }
 
+// 신분평 에피트 더웨이시티 PREMIUM — 배경 사진 머리(headBg 있을 때만) + 소개 + 3열 카드(사진 위 PREMIUM 0N 태그)
+function Premium({ premium }) {
+  return (
+    <section id="premium" className={styles.premium}>
+      {premium.headBg && (
+        <div className={styles.premiumHead}>
+          <Image className={styles.bgCover} src={premium.headBg.src} alt="" fill sizes="100vw" aria-hidden="true" />
+          <div className={cn(styles.premiumHeadText, styles.reveal)}>
+            <span className={styles.sparkle} aria-hidden="true">✦</span>
+            <h2><Lines text={premium.headTitle} /></h2>
+            {premium.headSub && <p>{premium.headSub}</p>}
+          </div>
+        </div>
+      )}
+      <div className={styles.premiumBody}>
+        {premium.introTitle && (
+          <div className={cn(styles.premiumIntro, styles.reveal)}>
+            <h3><Lines text={premium.introTitle} /></h3>
+            {premium.introLines?.map((l) => (<p key={l}><Lines text={l} /></p>))}
+          </div>
+        )}
+        <ul className={styles.premiumCards}>
+          {premium.cards.map((p) => (
+            <li key={p.num} className={styles.reveal}>
+              <div className={styles.premiumCardImg}>
+                <Image src={p.image} alt={p.alt} fill sizes="(max-width: 1023px) 92vw, 33vw" />
+                <span>PREMIUM {p.num}</span>
+              </div>
+              <em>{p.en}</em>
+              <strong>{p.title}</strong>
+              <span>{p.desc}</span>
+            </li>
+          ))}
+        </ul>
+        {premium.note && <p className={styles.aiNote}>{premium.note}</p>}
+      </div>
+    </section>
+  )
+}
+
 export default function SignatureLuxeInsert({ blocks, data, onZoom }) {
   const rootRef = useRef(null)
 
@@ -154,6 +194,7 @@ export default function SignatureLuxeInsert({ blocks, data, onZoom }) {
     paradigm: () => data.paradigm && <Paradigm key="paradigm" paradigm={data.paradigm} />,
     overview: () => data.overview && <Overview key="overview" overview={data.overview} />,
     location: () => data.location && <Location key="location" location={data.location} onZoom={onZoom} />,
+    premium: () => data.premium && <Premium key="premium" premium={data.premium} />,
   }
 
   return (

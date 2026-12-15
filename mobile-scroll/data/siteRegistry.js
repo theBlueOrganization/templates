@@ -173,6 +173,8 @@ const adaptiveLandingPointers = [
   { slug: "acmer-dongtan-2", subdomain: "아크메르동탄-2", template: "adaptive-landing" },
   // 시화MTV 푸르지오 디오션(2026-12-14) — 한글도메인 시화mtv푸르지오.addupapt.kr
   { slug: "sihwa-mtv-prugio-the-ocean", subdomain: "시화mtv푸르지오", template: "adaptive-landing" },
+  // 향남역 그로브 스위첸(2026-12-15) — 한글도메인 향남역그로브스위첸.addupapt.kr, 대표번호 1833-7608
+  { slug: "hyangnam-grove-switzen", subdomain: "향남역그로브스위첸", template: "adaptive-landing" },
 ];
 
 const allSites = [...sites, ...adaptiveLandingPointers];

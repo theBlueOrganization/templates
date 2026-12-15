@@ -23,7 +23,8 @@ import styles from './SignatureJeilOfficial.module.css'
 //   plans.groups — 평면도를 상품별 묶음({ label, desc, tabs })으로(plans.tabs 대신, 사용: cheongna-arkone-prugio-5),
 //   J.sales — 오피스텔·상가 등 상품별 분양안내 카드(세대안내 다음, 사용: cheongna-arkone-prugio-5),
 //   J.luxeBlocks — 신분평 에피트 더웨이시티(luxe 화면)의 브랜드 컨셉·패러다임·사업개요를 히어로 바로 다음에,
-//     입지(location)는 city 자리에 끼워 넣음(SignatureLuxeInsert, 형식은 luxe.* 와 동일 + palette)
+//     입지(location)는 city 자리에 끼워 넣음(SignatureLuxeInsert, 형식은 luxe.* 와 동일 + palette),
+//     premium 대신 luxeBlocks.premium을 주면 신분평 PREMIUM 카드형(사용: hyangnam-grove-switzen)
 
 function Lines({ text }) {
   const parts = String(text).split('\n')
@@ -461,6 +462,9 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
           </div>
         </section>
         )}
+
+        {/* premium이 없고 J.luxeBlocks.premium이 있으면 신분평 구조의 PREMIUM 카드(사용: hyangnam-grove-switzen) */}
+        {!premium && J.luxeBlocks?.premium && <SignatureLuxeInsert blocks={['premium']} data={J.luxeBlocks} onZoom={setZoom} />}
 
         {/* 4. 광주가 빠르게 변할지도 — 탄벌지구 도시개발사업 */}
         {city && (

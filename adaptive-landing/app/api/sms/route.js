@@ -256,6 +256,10 @@ export async function POST(request) {
         return false
       })
 
+    // kakaoAndSms: true인 현장은 카톡 알림톡이 성공해도 같은 수신번호로 문자(SMS)도 함께 보냄
+    // (사용: hyangnam-grove-switzen, 2026-12-15 요청). 카톡이 성공했으면 문자 실패는 발송 실패로 치지 않음
+    const alsoSms = siteConfig?.kakaoAndSms === true
+
     const sendResults = await Promise.allSettled(
       recipients.map(async (to) => {
         if (useKakao) {
@@ -274,6 +278,9 @@ export async function POST(request) {
                 '#{연령대}': ageRange || '미입력',
               },
             })
+            if (alsoSms) {
+              await sendSms({ to, text: buildMessage(to) }).catch((e) => console.warn(`[SMS] 카톡 발송 후 문자 실패: ${to}`, e.message))
+            }
             return
           } catch (kakaoError) {
             console.warn(`[카카오] 실패 → SMS 폴백: ${to}`, kakaoError.message)

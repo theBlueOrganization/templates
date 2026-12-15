@@ -292,7 +292,10 @@ const config = {
       agencySlogan: '분양완판 전문가 그룹, (주) 더블루파트너스',
       companyLines: [
         { label: '현장', value: '경기도 시흥시 정왕동 2715' },
-        { label: '시공', value: '(주)대우건설' },
+        { label: '시행', value: '주식회사 휴레스코' },
+        { label: '대표자', value: '송원종' },
+        { label: '사업자등록번호', value: '215-87-16973' },
+        { label: '주소', value: '서울특별시 강남구 강남대로 310, 602호(역삼동, 유니온센터오피스텔)' },
         { label: '광고 운영·관리 대행사', value: '더블루파트너스', dividerBefore: true },
         { label: '전화번호', value: '1666-1755' },
         { label: '사업자등록번호', value: '789-81-03093' },

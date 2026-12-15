@@ -108,21 +108,6 @@ const config = {
         ],
         note: NOTE,
       },
-      premium: {
-        bg: `${IMG}/site-top.webp`,
-        kicker: '스위첸이기에 가능한 입지 · 상품 프리미엄',
-        title: 'PREMIUM',
-        num: '6',
-        cards: [
-          { num: '01', img: `${IMG}/pre-01.webp`, alt: '향남역 그로브 스위첸 광역 위치도', small: '향남-여의도 60분 생활권(계획)', title: '신안산선 연장 교통비전', desc: '신안산선 연장(계획) 향남역과 서해선 · KTX 연계로 서울 접근성이 크게 좋아지는 교통 비전' },
-          { num: '02', img: `${IMG}/pre-02.webp`, alt: '단지 내 상가 투시도', small: '도보거리 초 · 중 · 고', title: '안심 학군', desc: '화원초 · 하길중 · 하길고가 약 500m 도보 통학권, 단지 내 상가 종로엠스쿨 입점 확정' },
-          { num: '03', img: `${IMG}/pre-03.webp`, alt: 'H-테크노밸리 조감도', small: '산업단지 가까운', title: '직주근접 입지', desc: '향남제약산단 · 발안산단이 가깝고, 삼성전자 CDC가 확정된 H-테크노밸리 조성 계획' },
-          { num: '04', img: `${IMG}/pre-04.webp`, alt: '향남역 그로브 스위첸 투시도', small: '희소성 높은', title: '일반분양 신축 아파트', desc: '향남 신규 공급이 귀한 시기에 선보이는 933세대 브랜드 대단지 일반분양' },
-          { num: '05', img: `${IMG}/pre-05.webp`, alt: '향남역 그로브 스위첸 조감도', small: '세대당 약 1.5대', title: '쾌적한 주차 계획', desc: '총 1,400대, 세대당 약 1.5대 주차 · 더 넓어진 주차폭으로 여유로운 주차 환경' },
-          { num: '06', img: `${IMG}/pre-06.webp`, alt: '스위첸 문주 투시도', small: 'KCC건설', title: '스위첸 브랜드 자부심', desc: '2025 시공능력평가 20위 KCC건설의 주거 브랜드 스위첸, 굿디자인 어워드 3년 연속 수상' },
-        ],
-        note: NOTE,
-      },
       luxeBlocks: {
         // luxe 색 변수 — 네이비·베이지 톤
         palette: {
@@ -187,6 +172,23 @@ const config = {
             { label: '시공', value: 'KCC건설' },
           ],
           notice: '※ 상기 사업개요의 수치는 소비자의 이해를 돕기 위한 것으로 사업 진행 과정에서 변경될 수 있으니 계약 전 반드시 확인하시기 바랍니다.',
+        },
+        // PREMIUM 6 — 교육자료 40쪽, 신분평 에피트 더웨이시티와 같은 카드형(SignatureLuxeInsert premium)
+        premium: {
+          headBg: { src: `${IMG}/site-top.webp` },
+          headTitle: 'GROVE SWITZEN\nPREMIUM',
+          headSub: '스위첸이기에 가능한 입지 · 상품 프리미엄 6',
+          introTitle: '교통 · 학군 · 직주근접 · 상품 · 브랜드,\n향남역 그로브 스위첸을 선택하는 이유',
+          introLines: ['풍경공원과 직접 이어진 933세대 브랜드 대단지, KCC건설 스위첸이 향남의 새로운 주거중심을 엽니다.'],
+          cards: [
+            { num: '01', image: `${IMG}/premium-01.webp`, alt: '향남역 그로브 스위첸 광역 위치도', en: 'TRAFFIC', title: '신안산선 연장(계획)의 교통비전', desc: '향남-여의도 60분 생활권(계획), 서해선 · KTX 연계 강화' },
+            { num: '02', image: `${IMG}/premium-02.webp`, alt: '단지 내 상가 투시도', en: 'EDUCATION', title: '도보거리 초 · 중 · 고 안심 학군', desc: '화원초 · 하길중 · 하길고 약 500m, 상가 종로엠스쿨 입점 확정' },
+            { num: '03', image: `${IMG}/premium-03.webp`, alt: 'H-테크노밸리 조감도', en: 'WORK & LIFE', title: '산업단지 가까운 직주근접 입지', desc: '향남제약 · 발안산단 인접, 삼성전자 CDC 확정 H-테크노밸리 계획' },
+            { num: '04', image: `${IMG}/premium-04.webp`, alt: '향남역 그로브 스위첸 투시도', en: 'NEW APARTMENT', title: '희소성 높은 일반분양 신축 아파트', desc: '신규 공급이 귀한 향남에 들어서는 933세대 브랜드 대단지' },
+            { num: '05', image: `${IMG}/premium-05.webp`, alt: '향남역 그로브 스위첸 조감도', en: 'PARKING', title: '세대당 약 1.5대 쾌적한 주차', desc: '총 1,400대 · 더 넓어진 주차폭으로 여유로운 주차 환경' },
+            { num: '06', image: `${IMG}/premium-06.webp`, alt: '스위첸 문주 투시도', en: 'BRAND', title: 'KCC건설 스위첸의 브랜드 자부심', desc: '2025 시공능력평가 20위, 굿디자인 어워드 3년 연속 수상' },
+          ],
+          note: NOTE,
         },
         // 입지 — 교육자료 5·21~31쪽, 광역 위치도는 홍보 사이트 이미지
         location: {

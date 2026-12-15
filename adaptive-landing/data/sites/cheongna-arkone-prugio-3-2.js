@@ -1,5 +1,7 @@
 // 청라 아크원 푸르지오c2 (청라아크원푸르지오c2.addupapt.kr) — cheongna-arkone-prugio-3(청라아크원푸르지오c)을 복제한 추가 링크(2026-11-24).
 // 원본과 다른 점: 진입 팝업 교체(12월 4일 GRAND OPEN 전단 → 닫으면 관심고객등록, 2026-11-25), 오피스텔 섹션·메뉴를 맨 앞으로, 관심고객등록 폼의 청약 항목 삭제, "청약안내" 메뉴/섹션 → "오피스텔", "사전 청약 이벤트 금1돈" 배너 삭제.
+// 요청 반영(2026-12-15) — 담당자별 링크(A~E) 진입 팝업을 'GTX-D,E 반영 · 12월 26일 아파트 선착순' 전단(popup3)으로, 히어로 원형 배지 '아파트, 오피스텔 선착순 분양',
+//   '아파트' 메뉴·섹션(선착순 배너 + 공식 홈페이지 단지배치도·평면도) 추가, 아파트 70%·오피스텔 30% 비중이 되게 오피스텔 섹션을 프리미엄 뒤로.
 // ↓ 원본 주석
 // 청라 아크원 푸르지오3 (청라아크원푸르지오c.addupapt.kr) — 푸르지오2를 복제한 3차 분양팀 사이트.
 // 대표번호 1666-1050·상담 알림 진의원(2026-10-26 변경), 유입경로 SKT/OK캐쉬백은 아래 *ByUtm 참고.
@@ -40,7 +42,7 @@ const config = {
     A: '1666-1050', // 임동주 (기존 032-320-2982)
     B: '1666-1050', // 이수지 (요청 반영 2026-12-01, 기존 032-860-2956 → 1666-1500 → 1666-1050)
     C: '1800-2261', // 최현정 (기존 032-860-2955)
-    D: '1666-4691', // 김태금 (기존 032-860-2943)
+    D: '1688-2054', // 김태금 (요청 반영 2026-12-15, 기존 032-860-2943 → 1666-4691 → 1688-2054)
     E: '032-290-5478', // 김소현
   },
   // 문자 제목 "[청라 아크원 푸르지오 +SKT] 신규 상담 신청"
@@ -60,9 +62,9 @@ const config = {
     lotteon2: ['01048086474', '01090447402', '01071901052'], // 이수지, 최현정, 진의원 (2026-10-27 추가)
     // 담당자별 추가 링크(2026-11-25)
     A: ['01045395344', '01048086474', '01090447402', '01071901052'],
-    B: ['01045395344', '01048086474', '01090447402', '01071901052'],
+    B: ['01071901052', '01048086474', '01090447402'], // 진의원, 이수지, 최현정 (요청 반영 2026-12-15)
     C: ['01045395344', '01048086474', '01090447402', '01071901052'],
-    D: ['01089383020', '01062722221', '01071901052'],
+    D: ['01071901052', '01089383020'], // 진의원, 김태금 (요청 반영 2026-12-15)
     E: ['01047398587', '01087770583'],
   },
   // 문자에 "매체+담당자"(예: SKT+진의원, utm 없으면 직접유입+진의원) 표기용
@@ -70,6 +72,7 @@ const config = {
     '01071901052': '진의원',
     '01048086474': '이수지',
     '01090447402': '최현정',
+    '01089383020': '김태금',
   },
   sheetId: '',
   sheetTab: '청라아크원푸르지오',
@@ -117,10 +120,10 @@ const config = {
     header: {
       logo: { src: '/apt/cheongna-arkone-prugio-3-2/logo-white.svg', alt: '청라 아크원 푸르지오', width: 161, height: 26 },
       logoSize: { base: 96, lg: 130, xl: 150 },
-      // 요청 반영(2026-11-25) — 오피스텔을 메뉴 맨 앞으로(섹션도 히어로 바로 다음)
-      gnb: ['오피스텔', '입지환경', '교통호재', '청라핵심', '프리미엄', '관심고객등록'],
+      // 요청 반영(2026-12-15) — '아파트'를 메뉴 맨 앞(섹션도 히어로 바로 다음)에, 오피스텔은 프리미엄 뒤로(아파트 70%·오피스텔 30%)
+      gnb: ['아파트', '입지환경', '교통호재', '청라핵심', '프리미엄', '오피스텔', '관심고객등록'],
       // gnb 라벨과 같은 순서로 이동할 섹션 id (청라핵심 = 첫 랜드마크 스타필드)
-      gnbTargetIds: ['subscription', 'location', 'network', 'starfield', 'premium-value', 'vip-reservation'],
+      gnbTargetIds: ['apartment', 'location', 'network', 'starfield', 'premium-value', 'subscription', 'vip-reservation'],
       quickCtaLabel: '관심고객등록',
       phone: '1666-1050',
     },
@@ -137,12 +140,13 @@ const config = {
       tagline: 'ABSOLUTE REMARKABLE ONE',
       items: [
         { num: '01', label: 'MAIN', sub: '메인페이지', targetId: 'hero' },
-        { num: '02', label: 'OFFICETEL', sub: '오피스텔', targetId: 'subscription' },
+        { num: '02', label: 'APARTMENT', sub: '아파트', targetId: 'apartment' },
         { num: '03', label: 'LOCATION', sub: '입지환경', targetId: 'location' },
         { num: '04', label: 'TRAFFIC', sub: '교통호재', targetId: 'network' },
         { num: '05', label: 'VALUE', sub: '청라핵심', targetId: 'starfield' },
         { num: '06', label: 'PREMIUM', sub: '프리미엄', targetId: 'premium-value' },
-        { num: '07', label: 'CONTACT', sub: '관심고객등록', targetId: 'vip-reservation' },
+        { num: '07', label: 'OFFICETEL', sub: '오피스텔', targetId: 'subscription' },
+        { num: '08', label: 'CONTACT', sub: '관심고객등록', targetId: 'vip-reservation' },
       ],
     },
 
@@ -183,7 +187,8 @@ const config = {
       eyebrowLine1: '청라의 절대적 기준이 될',
       eyebrowLine2: '단 하나의 주거명작을 상징',
       // 요청 반영(2026-11-25) — "분양가 상한제 적용단지" → "12월 4일 오피스텔 GRAND OPEN"
-      badge: { small: '12월 4일', lines: ['오피스텔', 'GRAND OPEN'] },
+      // 요청 반영(2026-12-15) — '아파트, 오피스텔 선착순 분양'
+      badge: { small: '아파트 · 오피스텔', lines: ['선착순', '분양'] },
       // 요청 반영(2026-11-26) — 히어로 배경을 새 조감도(KakaoTalk_20261126_141010507.jpg)로 교체, PC/모바일 크롭본 -v2
       bgImageMobile: { src: '/apt/cheongna-arkone-prugio-3-2/hero-bg-mobile-v2.webp', alt: '청라 아크원 푸르지오 대표 조감도(모바일) — ABSOLUTE REMARKABLE ONE' },
       bgImage: { src: '/apt/cheongna-arkone-prugio-3-2/hero-bg-v2.webp', alt: '청라 아크원 푸르지오 대표 조감도 — ABSOLUTE REMARKABLE ONE' },
@@ -411,11 +416,51 @@ const config = {
 
     // 요청 반영(2026-11-24) — "사전 청약 이벤트 금1돈" 배너(goldEvent) 삭제
 
+    // 요청 반영(2026-12-15) — "아파트" 섹션(히어로 바로 다음, 메뉴 '아파트'). 선착순 배너 + 단지배치도 + 평면도.
+    //   단지배치도: 공식 홈페이지(arkone-prugio.com) 동호배치도 페이지 배치도(dongho/map.v100.jpg → webp)
+    //   평면도: 아크원5 사이트(cheongna-arkone-prugio-5)에 쓴 공식 홈페이지 세대안내 확장기본형 이미지·세대수·면적 그대로
+    aptInfo: {
+      id: 'apartment',
+      eyebrow: 'APARTMENT',
+      title: '아파트',
+      desc: 'APT 868세대 · 전용 84㎡ · 103㎡\n청라 분양가상한제 아파트',
+      banner: {
+        kicker: '청라 아크원 푸르지오',
+        headline: ['청라아크원푸르지오', 'GTX-D,E 반영'],
+        date: '12월 26일',
+        dateText: '아파트 선착순 시작',
+        chips: ['청라 분양가상한제 아파트', '7호선 + 스타필드 + 아산병원'],
+        cta: '방문예약 신청하기',
+        ctaTargetId: 'vip-reservation',
+      },
+      siteMap: {
+        title: '단지배치도',
+        desc: '지하 5층 ~ 지상 49층 · 아파트 201~203동, 오피스텔 301~303동',
+        image: { src: '/apt/cheongna-arkone-prugio-3-2/apt-sitemap.webp', width: 2000, height: 1314, alt: '청라 아크원 푸르지오 단지배치도' },
+      },
+      plans: {
+        title: '평면도',
+        desc: '타입을 선택하면 확장기본형 평면도를 볼 수 있습니다.',
+        tabs: [
+          ['84A', 1153, 248, '84.9443'],
+          ['84B', 1395, 124, '84.9210'],
+          ['84C', 1143, 124, '84.8592'],
+          ['84D', 1416, 124, '84.9540'],
+          ['103A', 1257, 124, '103.8518'],
+          ['103B', 1464, 124, '103.9916'],
+        ].map(([type, h, count, area]) => ({
+          label: `${type.replace(/[A-D]$/, '')}㎡${type.slice(-1)}`,
+          info: `APT ${type} · 일반분양 ${count}세대\n주거전용 ${area}㎡ · 확장기본형`,
+          image: { src: `/apt/cheongna-arkone-prugio-3-2/apt-unit-${type.toLowerCase()}.webp`, width: 2600, height: h, alt: `APT ${type} 타입 평면도(확장기본형)` },
+        })),
+        note: '※ 상기 배치도·평면도는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있으며, 제작 과정상 오류가 있을 수 있으니 반드시 견본주택에서 확인하시기 바랍니다.',
+      },
+    },
+
     // 요청 반영(2026-11-24) — 청약안내 대신 "오피스텔" 섹션(메뉴 '오피스텔'이 이 섹션으로 이동).
     // 「청라아크원_2036_데스크상담북_v1.pdf」 24p(세 가지 혜택)·26p(가격 판단 5가지 기준)를 이미지 캡처 대신 HTML 카드로(사진만 PDF에서 추출)
     officetelInfo: {
-      // 요청 반영(2026-11-25) — 히어로 바로 다음에 배치
-      afterHero: true,
+      // 요청 반영(2026-12-15) — 히어로 바로 다음(2026-11-25) 대신 프리미엄 뒤로(아파트 섹션이 히어로 바로 다음)
       id: 'subscription',
       eyebrow: 'OFFICETEL',
       title: '오피스텔',
@@ -551,12 +596,20 @@ const config = {
         },
         // 담당자별 추가 링크 A~D는 popup1(요청 반영 2026-11-30). A·B·C는 기본·OK캐쉬백 번호와 같아
         // 번호로는 구분이 안 되므로 utm으로 지정(B 2026-12-01, A·C·D 2026-12-02)
-        posterByUtm: {
-          A: '/apt/cheongna-arkone-prugio-3-2/popup1.png',
-          B: '/apt/cheongna-arkone-prugio-3-2/popup1.png',
-          C: '/apt/cheongna-arkone-prugio-3-2/popup1.png',
-          D: '/apt/cheongna-arkone-prugio-3-2/popup1.png',
-        },
+        // 요청 반영(2026-12-15) — A~E 모두 "GTX-D,E 반영 · 12월 26일 아파트 선착순 시작" 전단(popup3)으로 교체.
+        //   전단 하단 "방문예약 후 방문 상담 고객 3만원 상당 고급와인 증정" 박스를 누르면 방문예약 팝업으로
+        posterByUtm: Object.fromEntries(
+          ['A', 'B', 'C', 'D', 'E'].map((utm) => [
+            utm,
+            {
+              src: '/apt/cheongna-arkone-prugio-3-2/popup3.png',
+              width: 1047,
+              height: 1502,
+              alt: '청라 아크원 푸르지오 GTX-D,E 반영 — 12월 26일 아파트 선착순 시작, 방문예약 후 방문 상담 고객 3만원 상당 고급와인 증정(소진시까지)',
+              cta: { left: 3, top: 84, width: 94, height: 15, label: '방문예약 신청' },
+            },
+          ])
+        ),
         // 요청 반영(2026-11-25) — 전단 하단 "사전 방문 예약 / 청약 상담 문의" 버튼 영역(이미지 대비 %)을 누르면
         // 전단을 닫고 관심고객등록(방문예약) 팝업으로 연결
         posterCta: { left: 16, top: 82.5, width: 68, height: 7.5, label: '사전 방문 예약 신청' },

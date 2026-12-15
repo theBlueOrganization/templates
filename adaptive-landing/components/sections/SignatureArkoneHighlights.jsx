@@ -269,7 +269,11 @@ export function SignatureArkonePopups({ popups, config }) {
   // notice.posterByUtm — 번호가 같은 유입경로끼리 전단을 다르게 할 때 utm_source로 직접 지정(posterByTel보다 우선)
   const utmSource = useUtmSource()
   const telNumber = config.telNumberByUtm?.[utmSource] ?? config.telNumber
-  const posterSrc = notice.posterByUtm?.[utmSource] ?? notice.posterByTel?.[telNumber]
+  //   posterByUtm 값은 경로 문자열 또는 { src, width, height, alt, cta } — 크기·대체텍스트·클릭 영역이 다른 전단일 때 객체로(예: cheongna-arkone-prugio-3-2 popup3)
+  const posterEntry = notice.posterByUtm?.[utmSource] ?? notice.posterByTel?.[telNumber]
+  const poster = typeof posterEntry === 'string' ? { src: posterEntry } : posterEntry
+  const posterSrc = poster?.src
+  const posterCta = poster?.cta ?? notice.posterCta
 
   useEffect(() => {
     const t = setTimeout(() => setNoticeOpen(true), notice.openDelayMs ?? 700)
@@ -294,18 +298,18 @@ export function SignatureArkonePopups({ popups, config }) {
           {posterSrc ? (
             <article className={styles.posterCard}>
               <button type="button" className={styles.noticeX} aria-label="닫기" onClick={closeNotice}>×</button>
-              <Image src={posterSrc} alt={`${notice.title} 사전 방문 예약 / 청약 상담 문의 ${telNumber}`} width={913} height={1284} sizes="420px" priority />
+              <Image src={posterSrc} alt={poster.alt ?? `${notice.title} 사전 방문 예약 / 청약 상담 문의 ${telNumber}`} width={poster.width ?? 913} height={poster.height ?? 1284} sizes="420px" priority />
               {/* notice.posterCta — 전단 속 버튼 그림 위에 투명 클릭 영역(%)을 얹어, 누르면 전단을 닫고 방문예약(관심고객) 팝업으로 */}
-              {notice.posterCta && (
+              {posterCta && (
                 <button
                   type="button"
                   className={styles.posterCta}
-                  aria-label={notice.posterCta.label ?? '사전 방문 예약'}
+                  aria-label={posterCta.label ?? '사전 방문 예약'}
                   style={{
-                    left: `${notice.posterCta.left}%`,
-                    top: `${notice.posterCta.top}%`,
-                    width: `${notice.posterCta.width}%`,
-                    height: `${notice.posterCta.height}%`,
+                    left: `${posterCta.left}%`,
+                    top: `${posterCta.top}%`,
+                    width: `${posterCta.width}%`,
+                    height: `${posterCta.height}%`,
                   }}
                   onClick={closeNotice}
                 />

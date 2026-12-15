@@ -37,6 +37,7 @@ import SignatureTransitDetail from '../../../components/sections/SignatureTransi
 import SignatureUnitPlan from '../../../components/sections/SignatureUnitPlan'
 import SignatureUnitPlanTabs from '../../../components/sections/SignatureUnitPlanTabs'
 import ArkoneOfficetelInfo from '../../../components/sections/ArkoneOfficetelInfo'
+import ArkoneAptInfo from '../../../components/sections/ArkoneAptInfo'
 import SignatureClub from '../../../components/sections/SignatureClub'
 import SignatureClubSimple from '../../../components/sections/SignatureClubSimple'
 import SignatureClubZones from '../../../components/sections/SignatureClubZones'
@@ -413,6 +414,8 @@ export default async function AptPage({ params }) {
           <SignatureNewsImage key={img.src} id={img.id} image={img} title={img.title} maxWidth={img.maxWidth} />
         ))}
         {/* goldEvent — 히어로 바로 아래 "사전 청약 이벤트 금1돈" 배너(누르면 관심고객등록으로). 예: cheongna-arkone-prugio-3 */}
+        {/* aptInfo — 아파트 섹션(선착순 배너 + 단지배치도 + 평면도 탭)을 히어로 바로 다음에. 예: cheongna-arkone-prugio-3-2 */}
+        {sig.aptInfo && <ArkoneAptInfo info={sig.aptInfo} />}
         {/* officetelInfo.afterHero — 오피스텔 섹션을 히어로 바로 다음에. 예: cheongna-arkone-prugio-3-2 */}
         {sig.officetelInfo?.afterHero && <ArkoneOfficetelInfo info={sig.officetelInfo} />}
         {sig.goldEvent && <ArkoneGoldEvent event={sig.goldEvent} href={`#${sig.vipForm.id}`} />}

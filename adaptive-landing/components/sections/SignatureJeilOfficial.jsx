@@ -256,6 +256,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
   const rootRef = useRef(null)
   const formDialogRef = useRef(null)
   const popupDialogRef = useRef(null)
+  const chainPopupRef = useRef(false)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [zoom, setZoom] = useState(null)
@@ -278,7 +279,15 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
     try { if (Number(localStorage.getItem(POPUP_HIDE_KEY)) > Date.now()) return } catch {}
     let t
     const schedule = () => {
-      t = setTimeout(() => { const d = popupDialogRef.current; if (d && !d.open) d.showModal() }, holdForIntro ? 500 : (J.popup.delayMs ?? 1000))
+      t = setTimeout(() => {
+        // J.popup.formFirst — 방문예약상담 폼을 먼저 띄우고, 폼을 닫으면(신청 완료 포함) 이미지 팝업으로 이어짐(onFormClose)
+        if (J.popup.formFirst) {
+          const f = formDialogRef.current
+          if (f && !f.open) { chainPopupRef.current = true; f.showModal() }
+          return
+        }
+        const d = popupDialogRef.current; if (d && !d.open) d.showModal()
+      }, holdForIntro ? 500 : (J.popup.delayMs ?? 1000))
     }
     if (holdForIntro && !window.__circleIntroEnded) window.addEventListener('circleintro:end', schedule, { once: true })
     else schedule()
@@ -292,6 +301,13 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
     setMenuOpen(false)
   }
   const closeForm = () => formDialogRef.current?.close()
+  // 진입 순서 폼 → 이미지 팝업(formFirst): 첫 진입 때 한 번만 이어 띄움. 이미지 클릭으로 다시 연 폼을 닫을 때는 이어지지 않음
+  const onFormClose = () => {
+    if (!chainPopupRef.current) return
+    chainPopupRef.current = false
+    const d = popupDialogRef.current
+    if (d && !d.open) d.showModal()
+  }
   const closePopup = () => popupDialogRef.current?.close()
   // 팝업 이미지 클릭 — 이미지에 X가 그려져 있으면(im.closeArea: 이미지 기준 비율 { x, y, w, h }) 그 자리를 누를 때 팝업 닫기, 나머지는 방문예약 폼
   const onPopupImgClick = (e, im) => {
@@ -712,8 +728,8 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
         </dialog>
       )}
 
-      <dialog ref={formDialogRef} className={styles.dialog} onClick={(e) => { if (e.target === formDialogRef.current) closeForm() }}>
-        <div className={styles.dialogBody}>
+      <dialog ref={formDialogRef} className={styles.dialog} onClose={onFormClose} onClick={(e) => { if (e.target === formDialogRef.current) closeForm() }}>
+        <div className={cn(styles.dialogBody, J.popup?.formFirst && styles.dialogCompact)}>
           <button type="button" className={styles.dialogClose} onClick={closeForm} aria-label="닫기">✕</button>
           <VisitForm site={site} form={contact.form} idPrefix="jeilPopup" onSuccess={() => { closeForm(); alert('방문예약이 접수되었습니다. 확인 후 연락드리겠습니다.') }} />
         </div>

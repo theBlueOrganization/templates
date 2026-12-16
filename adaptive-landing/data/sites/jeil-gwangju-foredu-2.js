@@ -14,11 +14,17 @@ const withPopups = withDecEventPopup(withInterestFree(original))
 
 // 2026-12-09: 히어로 우측 '11.13 GRAND OPEN' 원형 제거(2차 요청) — open이 없으면 SignatureJeilOfficial이 원을 렌더하지 않음
 const { open: _grandOpen, ...heroWithoutOpen } = withPopups.signature.jeil.hero
+// 2026-12-16: 인트로(bandIntro) 제거 + 진입 팝업 순서 '방문예약상담 폼 → 기존 이미지 팝업 3종'(popup.formFirst)
+const { bandIntro: _bandIntro, ...signatureWithoutIntro } = withPopups.signature
 const base = {
   ...withPopups,
   signature: {
-    ...withPopups.signature,
-    jeil: { ...withPopups.signature.jeil, hero: heroWithoutOpen },
+    ...signatureWithoutIntro,
+    jeil: {
+      ...withPopups.signature.jeil,
+      hero: heroWithoutOpen,
+      popup: { ...withPopups.signature.jeil.popup, formFirst: true },
+    },
   },
 }
 

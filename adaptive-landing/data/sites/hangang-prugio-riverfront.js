@@ -58,6 +58,16 @@ const config = {
       theme: { '--slate': '#004F51', '--ink': '#0A2B2D', '--leaf': '#7FA7C9' },
       scrollTarget: 'paradigm',
       copyBlock: '| APARTMENT |',
+      // 진입 팝업(2026-12-17 요청) — 동·호지정 선착순 계약중 + 핵심 조건 4가지. 요청 때 받은 참고 팝업 내용을 HTML로 만들어
+      //   2배 해상도(1342x1596)로 렌더링한 이미지. 참고 팝업의 '대표 유사홈페이지 주의'는 빼고 방문예약·대표번호로 바꿈.
+      //   이미지를 누르면 방문예약 폼이 열림.
+      popup: {
+        delayMs: 1200,
+        width: 460, // PC에서 글씨가 읽히도록 기본(330px)보다 크게
+        images: [
+          { src: `${IMG}/popup-dongho.webp`, width: 1342, height: 1596, alt: '한강 푸르지오 리버프론트 동·호지정 선착순 계약중 — 총 2,432세대, 일부세대 한강 조망, 분양가상한제 적용 단지, 약 1,800평 대형광장. 대표번호 1668-4968' },
+        ],
+      },
       // 헤더 왼쪽 — 푸르지오 심볼 + RIVER FRONT 한 줄 워드마크(625x72). 히어로 위 흰색, 스크롤 후 딥그린
       logo: {
         light: { src: `${IMG}/logo-line-white.png`, alt: '한강 푸르지오 리버프론트', width: 625, height: 72 },

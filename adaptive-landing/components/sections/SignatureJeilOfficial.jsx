@@ -21,11 +21,15 @@ import styles from './SignatureJeilOfficial.module.css'
 //   brandLogo.alt/footerWidth/footerHeight, premium.num(숫자 이미지 대신 글자), city.mapLabel·wideMap 생략, offer item.icon 생략,
 //   brand.stats/prizes/source 생략, 섹션(complexPlan·premium·city·offer·brand·plans) 자체 생략,
 //   plans.tabCols·tabColsMobile — 탭이 많을 때 한 줄 탭 수(사용: sihwa-mtv-prugio-the-ocean),
-//   plans.groups — 평면도를 상품별 묶음({ label, desc, tabs })으로(plans.tabs 대신, 사용: cheongna-arkone-prugio-5),
+//   plans.groups — 평면도를 상품별 묶음({ label, en?, desc, tabs, tabCols?, tabColsMobile? })으로
+//     (plans.groupStyle: 'card' — 묶음 버튼을 좌우 카드형 세그먼트로, 사용: hangang-prugio-riverfront)(plans.tabs 대신, 사용: cheongna-arkone-prugio-5),
 //   J.sales — 오피스텔·상가 등 상품별 분양안내 카드(세대안내 다음, 사용: cheongna-arkone-prugio-5),
 //   J.luxeBlocks — 신분평 에피트 더웨이시티(luxe 화면)의 브랜드 컨셉·패러다임·사업개요를 히어로 바로 다음에,
 //     입지(location)는 city 자리에 끼워 넣음(SignatureLuxeInsert, 형식은 luxe.* 와 동일 + palette),
 //     premium 대신 luxeBlocks.premium을 주면 신분평 PREMIUM 카드형(사용: hyangnam-grove-switzen)
+//   hero.align: 'left' — 히어로 문구를 왼쪽 정렬(PC는 화면 왼쪽 세로 가운데), hero.script — 문구 위 필기체 로고 이미지
+//     { src, alt, width, height }, hero.block 생략 가능, hero.open.words — 아래 원에 날짜 대신 굵은 단어 줄(예: ['GRAND', 'OPEN'])
+//     (사용: hangang-prugio-riverfront)
 
 function Lines({ text }) {
   const parts = String(text).split('\n')
@@ -206,19 +210,20 @@ function TabGallery({ tabs, onZoom, cols, colsMobile }) {
 }
 
 // plans.groups — 상품(아파트·오피스텔·상가)별로 평면도 탭 묶음을 나눔. 위 버튼으로 상품을 고르고 아래는 TabGallery 그대로
-function PlanGroups({ groups, onZoom }) {
+function PlanGroups({ groups, onZoom, variant }) {
   const [g, setG] = useState(0)
   return (
     <>
-      <div className={styles.planGroups} role="tablist" aria-label="상품 선택">
+      <div className={cn(styles.planGroups, variant === 'card' && styles.planGroupsCard)} role="tablist" aria-label="상품 선택">
         {groups.map((gr, i) => (
           <button key={gr.label} type="button" role="tab" aria-selected={i === g} className={cn(styles.planGroup, i === g && styles.planGroupOn)} onClick={() => setG(i)}>
-            {gr.label}
+            {gr.en && <small>{gr.en}</small>}
+            <span>{gr.label}</span>
           </button>
         ))}
       </div>
       {groups[g].desc && <p className={styles.planGroupDesc}><Lines text={groups[g].desc} /></p>}
-      <TabGallery key={g} tabs={groups[g].tabs} onZoom={onZoom} />
+      <TabGallery key={g} tabs={groups[g].tabs} onZoom={onZoom} cols={groups[g].tabCols} colsMobile={groups[g].tabColsMobile} />
     </>
   )
 }
@@ -400,11 +405,12 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             <img src={hero.bg} alt={hero.alt} fetchPriority="high" />
           </picture>
           <div className={styles.heroShade} aria-hidden="true" />
-          <div className={styles.heroCopy}>
+          <div className={cn(styles.heroCopy, hero.align === 'left' && styles.heroCopyLeft)}>
+            {hero.script && <img className={styles.heroScript} src={hero.script.src} alt={hero.script.alt} width={hero.script.width} height={hero.script.height} />}
             <p className={styles.heroLead}>{hero.lead}</p>
             <h1 className={styles.heroTitle}>{hero.title}</h1>
             <p className={styles.heroName}><b>{hero.nameBold}</b> {hero.nameLight}</p>
-            <p className={styles.heroBlock}>{hero.block}</p>
+            {hero.block && <p className={styles.heroBlock}>{hero.block}</p>}
           </div>
           {/* 공식 홈페이지 메인 우측 원형 2개 — 위: 흰 원 '관심고객등록'(누르면 상담 폼), 아래: 오픈 날짜. 둘 다 PUNGKYEONGCHAE 회전 문구 + 금색 호 */}
           <div className={styles.heroCircles}>
@@ -415,7 +421,9 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             {hero.open && (
               <div className={styles.heroCircle}>
                 <CircleDeco id="jeilRingB" text={hero.ringText} />
-                <span className={styles.heroCircleCore}><b>{hero.open.date}</b><small>{hero.open.label}</small></span>
+                <span className={styles.heroCircleCore}>{hero.open.words
+                  ? hero.open.words.map((w) => <b key={w} className={styles.heroCircleWord}>{w}</b>)
+                  : <><b>{hero.open.date}</b><small>{hero.open.label}</small></>}</span>
               </div>
             )}
           </div>
@@ -594,7 +602,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
               <h2>{plans.title}</h2>
               <span><Lines text={plans.desc} /></span>
             </div>
-            {plans.groups ? <PlanGroups groups={plans.groups} onZoom={setZoom} /> : <TabGallery tabs={plans.tabs} onZoom={setZoom} cols={plans.tabCols} colsMobile={plans.tabColsMobile} />}
+            {plans.groups ? <PlanGroups groups={plans.groups} onZoom={setZoom} variant={plans.groupStyle} /> : <TabGallery tabs={plans.tabs} onZoom={setZoom} cols={plans.tabCols} colsMobile={plans.tabColsMobile} />}
             <p className={styles.note}>{plans.note}</p>
           </div>
         </section>

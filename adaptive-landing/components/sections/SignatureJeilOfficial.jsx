@@ -26,6 +26,9 @@ import styles from './SignatureJeilOfficial.module.css'
 //   J.luxeBlocks — 신분평 에피트 더웨이시티(luxe 화면)의 브랜드 컨셉·패러다임·사업개요를 히어로 바로 다음에,
 //     입지(location)는 city 자리에 끼워 넣음(SignatureLuxeInsert, 형식은 luxe.* 와 동일 + palette),
 //     premium 대신 luxeBlocks.premium을 주면 신분평 PREMIUM 카드형(사용: hyangnam-grove-switzen)
+//   hero.align: 'left' — 히어로 문구를 왼쪽 정렬(PC는 화면 왼쪽 세로 가운데), hero.script — 문구 위 필기체 로고 이미지
+//     { src, alt, width, height }, hero.block 생략 가능, hero.open.words — 아래 원에 날짜 대신 굵은 단어 줄(예: ['GRAND', 'OPEN'])
+//     (사용: hangang-prugio-riverfront)
 
 function Lines({ text }) {
   const parts = String(text).split('\n')
@@ -400,11 +403,12 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             <img src={hero.bg} alt={hero.alt} fetchPriority="high" />
           </picture>
           <div className={styles.heroShade} aria-hidden="true" />
-          <div className={styles.heroCopy}>
+          <div className={cn(styles.heroCopy, hero.align === 'left' && styles.heroCopyLeft)}>
+            {hero.script && <img className={styles.heroScript} src={hero.script.src} alt={hero.script.alt} width={hero.script.width} height={hero.script.height} />}
             <p className={styles.heroLead}>{hero.lead}</p>
             <h1 className={styles.heroTitle}>{hero.title}</h1>
             <p className={styles.heroName}><b>{hero.nameBold}</b> {hero.nameLight}</p>
-            <p className={styles.heroBlock}>{hero.block}</p>
+            {hero.block && <p className={styles.heroBlock}>{hero.block}</p>}
           </div>
           {/* 공식 홈페이지 메인 우측 원형 2개 — 위: 흰 원 '관심고객등록'(누르면 상담 폼), 아래: 오픈 날짜. 둘 다 PUNGKYEONGCHAE 회전 문구 + 금색 호 */}
           <div className={styles.heroCircles}>
@@ -415,7 +419,9 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             {hero.open && (
               <div className={styles.heroCircle}>
                 <CircleDeco id="jeilRingB" text={hero.ringText} />
-                <span className={styles.heroCircleCore}><b>{hero.open.date}</b><small>{hero.open.label}</small></span>
+                <span className={styles.heroCircleCore}>{hero.open.words
+                  ? hero.open.words.map((w) => <b key={w} className={styles.heroCircleWord}>{w}</b>)
+                  : <><b>{hero.open.date}</b><small>{hero.open.label}</small></>}</span>
               </div>
             )}
           </div>

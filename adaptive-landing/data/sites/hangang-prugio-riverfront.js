@@ -8,6 +8,8 @@
 //   평면도(사이버 모델하우스 기본형 부분만 잘라 씀)·타입별 면적·세대수(getCyber.json, 합계 2,432세대).
 //   로고: 홍보 사이트 헤더 RIVERFRONT 워드마크 + 푸르지오 심볼 SVG를 PNG로 만든 것.
 //   사이트의 분양문의 번호(1877-9896)는 쓰지 않음.
+// 이미지 화질(2026-12-17 요청): 배경은 홍보 사이트의 큰 원본(조감 영상 4000x2000 프레임, 서브 상단 배경 1920px,
+//   조경 1851px)으로 교체. 프리미엄 카드는 880x480 — 교통·학군 2장만 원본(440px)이 작아 2배 보간.
 // 대표번호 1668-4968, 상담 알림 010-5178-0565(2026-12-17 요청). 견본주택 주소는 자료에 없어 현장 주소만 표기.
 const IMG = '/apt/hangang-prugio-riverfront'
 
@@ -81,17 +83,19 @@ const config = {
       hero: {
         bg: `${IMG}/hero-bg.webp`,
         bgMobile: `${IMG}/hero-bg-mobile.webp`,
-        // 왼쪽이 한강, 오른쪽이 단지 — 단지 쪽 기준
-        bgPosition: '70% 60%',
+        // 4000x2000 조감 영상(main_visual_video_2) 프레임 — 단지가 가운데, 왼쪽 한강
+        bgPosition: 'center 55%',
         alt: '한강 푸르지오 리버프론트 투시도',
+        // 공식 홈페이지 메인 비주얼처럼 왼쪽 정렬: 필기체 Riverfront → 리드 → 굵은 타이틀 → 현장명
+        align: 'left',
+        script: { src: `${IMG}/hero-script.png`, alt: 'Riverfront', width: 944, height: 266 },
         lead: '김포의 시선을 바꿀 단 하나의 이름',
-        title: 'RIVERFRONT',
-        nameBold: '한강',
-        nameLight: '푸르지오 리버프론트',
-        block: '| 마침내 한강 앞에 서다 · 2,432세대 대단지 |',
+        title: '마침내 한강 앞에 서다',
+        nameBold: '',
+        nameLight: '한강 푸르지오 리버프론트',
         ringText: 'HANGANG PRUGIO RIVERFRONT · ',
         registerLabel: '관심고객등록',
-        open: { date: '2,432', label: '세대 대단지' },
+        open: { words: ['GRAND', 'OPEN'] },
         note: NOTE,
       },
       complexPlan: {
@@ -140,7 +144,7 @@ const config = {
         },
         // 패러다임 — 조감도 전체 화면, 문구는 홍보 사이트 메인
         paradigm: {
-          bg: { src: `${IMG}/aerial-day.webp` },
+          bg: { src: `${IMG}/sea-sunset.webp` },
           title: 'RIVERFRONT',
           script: 'of Hangang',
           lead: '김포가 기다린 한강,\n푸르지오가 완성할 프리미엄',
@@ -148,7 +152,7 @@ const config = {
         },
         // 사업개요 — 홍보 사이트 사업개요
         overview: {
-          bg: { src: `${IMG}/river-path.webp` },
+          bg: { src: `${IMG}/aerial-sunset.webp` },
           small: '경기도 김포시 고촌읍 향산리 588-45번지 일원\n공동주택 · 오피스텔',
           lead: '마침내 한강 앞에 서다\n2,432세대 압도적 대단지',
           word: 'RIVERFRONT',
@@ -171,24 +175,24 @@ const config = {
         },
         // PREMIUM 6 — 홍보 사이트 프리미엄, 향남역 그로브 스위첸과 같은 카드형(SignatureLuxeInsert premium)
         premium: {
-          headBg: { src: `${IMG}/hero-bg.webp` },
+          headBg: { src: `${IMG}/sea-blue.webp` },
           headTitle: 'RIVERFRONT\nPREMIUM',
           headSub: '한강 앞에서 완성되는 프리미엄 6',
           introTitle: '한강 · 교통 · 분양가 · 학군 · 미래가치,\n한강 푸르지오 리버프론트를 선택하는 이유',
           introLines: ['김포의 한강라인을 새롭게 바꿀 2,432세대 대단지, 푸르지오가 한강 앞의 새로운 기준을 엽니다.'],
           cards: [
-            { num: '01', image: `${IMG}/premium-01.webp`, alt: '한강 물결 이미지', en: 'LANDMARK', title: '한강라인은 더 웅장하게', desc: '김포의 한강라인을 새롭게 바꿀 압도적 사이즈의 2,432세대 대단지 랜드마크' },
+            { num: '01', image: `${IMG}/premium-01.webp`, alt: '한강 수면 이미지', en: 'LANDMARK', title: '한강라인은 더 웅장하게', desc: '김포의 한강라인을 새롭게 바꿀 압도적 사이즈의 2,432세대 대단지 랜드마크' },
             { num: '02', image: `${IMG}/premium-02.webp`, alt: '도로 교통 이미지', en: 'TRAFFIC', title: '서울 접근은 더 신속하게', desc: '서울 5호선(예타 통과), 인천 2호선(계획)과 김포한강로(올림픽대로) · 48번 국도' },
-            { num: '03', image: `${IMG}/premium-03.webp`, alt: '거실 인테리어 이미지', en: 'VALUE', title: '내 집 마련은 더 현명하게', desc: '분양가 상한제 적용으로 경제적 부담을 낮춘 분양가(입주 전 전매 가능)' },
+            { num: '03', image: `${IMG}/premium-03.webp`, alt: '서재 인테리어 이미지', en: 'VALUE', title: '내 집 마련은 더 현명하게', desc: '분양가 상한제 적용으로 경제적 부담을 낮춘 분양가(입주 전 전매 가능)' },
             { num: '04', image: `${IMG}/premium-04.webp`, alt: '학생 이미지', en: 'EDUCATION', title: '안심 통학은 더 안전하게', desc: '단지 앞 유치원(계획), 초등학교(29년 예정), 중학교(계획)의 도보권 통학' },
-            { num: '05', image: `${IMG}/premium-05.webp`, alt: '건축물 이미지', en: 'FUTURE', title: '내일의 기대는 더 크게', desc: '한강시네폴리스 산업단지 개발과 메디컬캠퍼스 계획으로 더 눈부신 미래가치' },
-            { num: '06', image: `${IMG}/premium-06.webp`, alt: '숲길 이미지', en: 'HEALING', title: '힐링 라이프는 더 특별하게', desc: '단지 내 약 5,950㎡ 대형 광장과 실내 체육관을 갖춘 다채로운 커뮤니티' },
+            { num: '05', image: `${IMG}/premium-05.webp`, alt: '건축 디테일 이미지', en: 'FUTURE', title: '내일의 기대는 더 크게', desc: '한강시네폴리스 산업단지 개발과 메디컬캠퍼스 계획으로 더 눈부신 미래가치' },
+            { num: '06', image: `${IMG}/premium-06.webp`, alt: '정원 산책로 이미지', en: 'HEALING', title: '힐링 라이프는 더 특별하게', desc: '단지 내 약 5,950㎡ 대형 광장과 실내 체육관을 갖춘 다채로운 커뮤니티' },
           ],
           note: '※ 세부사항은 추후 확정되는 입주자 모집공고문 및 견본주택에서 직접 확인하시기 바라며, 인허가 및 실제 시공 시 다르게 변경될 수 있습니다.',
         },
         // 입지 — 홍보 사이트 입지환경
         location: {
-          band: { src: `${IMG}/landscape-plaza.webp` },
+          band: { src: `${IMG}/garden-path.webp` },
           bandTop: 'GIMPO · GOCHON · HANGANG',
           bandWord: 'HANGANG',
           eyebrow: 'LOCATION',
@@ -205,7 +209,7 @@ const config = {
         },
       },
       brand: {
-        bg: `${IMG}/river-path.webp`,
+        bg: `${IMG}/brand-lawn.webp`,
         title: 'PRUGIO',
         lead: 'PRUGIO × HANGANG\nTHE NATURAL NOBILITY',
         since: 'BRAND STORY',
@@ -245,7 +249,7 @@ const config = {
         note: '※ 상기 평면도·배치도·커뮤니티 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있으니 반드시 현장에서 확인하시기 바랍니다.',
       },
       contact: {
-        bg: `${IMG}/aerial-day.webp`,
+        bg: `${IMG}/aerial-sunset-2.webp`,
         title: '한강 푸르지오 리버프론트 방문예약',
         sub: '모델하우스 방문은 예약제로 운영됩니다.\n간단한 정보를 남겨주시면 가장 빠르게 안내해 드립니다.',
         scale: '지하 4층 ~ 지상 38층 · 12개동 2,432세대',

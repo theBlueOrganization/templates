@@ -87,6 +87,14 @@
 .heroName { margin: 12px 0 0; font-size: 22px; font-weight: 300; }
 .heroName b { font-weight: 800; }
 .heroBlock { margin: 4px 0 0; font-size: 15px; font-weight: 400; letter-spacing: 0.04em; }
+/* hero.align: left — 왼쪽 정렬 + 필기체 로고(hero.script), 공식 홈페이지 메인 비주얼처럼 굵은 한글 타이틀 */
+.heroCopyLeft { padding-left: 24px; padding-right: 24px; text-align: left; }
+.heroScript { display: block; width: 190px; height: auto; margin: 0 0 4px 34px; filter: drop-shadow(0 2px 18px rgba(10, 40, 80, 0.35)); }
+.heroCopyLeft .heroLead { font-weight: 400; }
+.heroCopyLeft .heroTitle { margin-top: 8px; font-size: 32px; font-weight: 600; letter-spacing: -0.03em; }
+.heroCopyLeft .heroName { margin-top: 14px; font-size: 17px; font-weight: 600; }
+.heroCopyLeft .heroName b { font-weight: inherit; }
+.heroCircleCore .heroCircleWord { display: block; font-size: calc(var(--c) * 0.13); font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; }
 /* 우측 원형 2개(공식 홈페이지 메인과 같은 구성) */
 .heroCircles { position: absolute; z-index: 2; right: 14px; bottom: 120px; display: flex; flex-direction: column; gap: 6px; --c: 112px; }
 .heroCircle { position: relative; width: var(--c); height: var(--c); border: 0; padding: 0; background: none; color: #fff; display: grid; place-items: center; font: inherit; }
@@ -505,4 +513,19 @@ button.heroCircle { cursor: pointer; }
   .popupImgBtn img { max-height: calc(100dvh - 170px); }
   .popupCloseTop { margin-right: 0; }
   .popupPager { display: none; }
+}
+
+/* hero.align: left — 768px 이상 */
+@media (min-width: 768px) {
+  .heroCopyLeft .heroTitle { font-size: 46px; }
+  .heroCopyLeft .heroName { font-size: 22px; }
+  .heroScript { width: 300px; margin-left: 60px; }
+}
+/* hero.align: left — PC: 화면 왼쪽, 세로 가운데 */
+@media (min-width: 1024px) {
+  .heroCopyLeft { position: absolute; left: 10vw; right: auto; top: 50%; padding: 0; transform: translateY(-50%); }
+  .heroCopyLeft .heroLead { font-size: 22px; }
+  .heroCopyLeft .heroTitle { margin-top: 14px; font-size: 56px; }
+  .heroCopyLeft .heroName { margin-top: 26px; font-size: 24px; }
+  .heroScript { width: min(400px, 26vw); margin: 0 0 18px 12vw; }
 }

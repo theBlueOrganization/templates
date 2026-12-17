@@ -175,6 +175,8 @@ const adaptiveLandingPointers = [
   { slug: "sihwa-mtv-prugio-the-ocean", subdomain: "시화mtv푸르지오", template: "adaptive-landing" },
   // 향남역 그로브 스위첸(2026-12-15) — 한글도메인 향남역그로브스위첸.addupapt.kr, 대표번호 1833-7608
   { slug: "hyangnam-grove-switzen", subdomain: "향남역그로브스위첸", template: "adaptive-landing" },
+  // 한강 푸르지오 리버프론트(2026-12-17) — 한글도메인 한강푸르지오리버프론트.addupapt.kr, 대표번호 1668-4968
+  { slug: "hangang-prugio-riverfront", subdomain: "한강푸르지오리버프론트", template: "adaptive-landing" },
 ];
 
 const allSites = [...sites, ...adaptiveLandingPointers];

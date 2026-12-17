@@ -59,12 +59,12 @@ const config = {
       theme: { '--slate': '#1D2547', '--ink': '#10162E', '--leaf': '#C2A988' },
       scrollTarget: 'paradigm',
       copyBlock: '| APARTMENT |',
-      // 진입 팝업 — 요청 반영(2026-12-17) 동·호 지정 → 경품 순. 누르면 방문예약 폼
+      // 진입 팝업 — 요청 반영(2026-12-17) 경품 → 동·호 지정 순. 누르면 방문예약 폼
       popup: {
         delayMs: 1200,
         images: [
-          { src: `${IMG}/popup-dongho.webp`, width: 671, height: 1026, alt: '향남역 그로브 스위첸 잔여세대 선착순 동·호 지정 계약중 — 향남의 새로운 주거중심, 대표번호 1833-7608' },
           { src: `${IMG}/popup-gift.webp`, width: 671, height: 1026, alt: '홈페이지 방문예약 고객 한정 — 방문고객 신세계상품권 증정, 계약고객 황금열쇠 증정. 대표번호 1833-7608' },
+          { src: `${IMG}/popup-dongho.webp`, width: 671, height: 1026, alt: '향남역 그로브 스위첸 잔여세대 선착순 동·호 지정 계약중 — 향남의 새로운 주거중심, 대표번호 1833-7608' },
         ],
       },
       // 헤더 왼쪽 — 한 줄 워드마크(695x72). 히어로 위 흰색, 스크롤 후 네이비

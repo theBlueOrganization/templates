@@ -228,9 +228,11 @@ const config = {
         title: '단지 · 세대안내',
         desc: '12개동 총 2,432세대 · 전용 84~180㎡ 12개 타입\n실내체육관 · 골프클럽 · 피트니스 · 그리너리 스튜디오 · 그리너리 카페 커뮤니티',
         // 홍보 사이트 메뉴처럼 단지안내(배치도·동호수표·조경·커뮤니티) / 세대안내(평면 12타입)로 나눔
+        groupStyle: 'card',
         groups: [
           {
             label: '단지안내',
+            en: 'COMPLEX',
             desc: '12개동 총 2,432세대 · 약 5,950㎡ 중앙광장 · 그리너리 라운지 커뮤니티',
             tabCols: 5,
             tabColsMobile: 3,
@@ -244,6 +246,7 @@ const config = {
           },
           {
             label: '세대안내',
+            en: 'UNIT PLAN',
             desc: '전용 84~180㎡ 12개 타입 · 기본형 평면',
             tabCols: 6,
             tabColsMobile: 4,

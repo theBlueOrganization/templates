@@ -21,7 +21,8 @@ import styles from './SignatureJeilOfficial.module.css'
 //   brandLogo.alt/footerWidth/footerHeight, premium.num(숫자 이미지 대신 글자), city.mapLabel·wideMap 생략, offer item.icon 생략,
 //   brand.stats/prizes/source 생략, 섹션(complexPlan·premium·city·offer·brand·plans) 자체 생략,
 //   plans.tabCols·tabColsMobile — 탭이 많을 때 한 줄 탭 수(사용: sihwa-mtv-prugio-the-ocean),
-//   plans.groups — 평면도를 상품별 묶음({ label, desc, tabs, tabCols?, tabColsMobile? })으로(plans.tabs 대신, 사용: cheongna-arkone-prugio-5),
+//   plans.groups — 평면도를 상품별 묶음({ label, en?, desc, tabs, tabCols?, tabColsMobile? })으로
+//     (plans.groupStyle: 'card' — 묶음 버튼을 좌우 카드형 세그먼트로, 사용: hangang-prugio-riverfront)(plans.tabs 대신, 사용: cheongna-arkone-prugio-5),
 //   J.sales — 오피스텔·상가 등 상품별 분양안내 카드(세대안내 다음, 사용: cheongna-arkone-prugio-5),
 //   J.luxeBlocks — 신분평 에피트 더웨이시티(luxe 화면)의 브랜드 컨셉·패러다임·사업개요를 히어로 바로 다음에,
 //     입지(location)는 city 자리에 끼워 넣음(SignatureLuxeInsert, 형식은 luxe.* 와 동일 + palette),
@@ -209,14 +210,15 @@ function TabGallery({ tabs, onZoom, cols, colsMobile }) {
 }
 
 // plans.groups — 상품(아파트·오피스텔·상가)별로 평면도 탭 묶음을 나눔. 위 버튼으로 상품을 고르고 아래는 TabGallery 그대로
-function PlanGroups({ groups, onZoom }) {
+function PlanGroups({ groups, onZoom, variant }) {
   const [g, setG] = useState(0)
   return (
     <>
-      <div className={styles.planGroups} role="tablist" aria-label="상품 선택">
+      <div className={cn(styles.planGroups, variant === 'card' && styles.planGroupsCard)} role="tablist" aria-label="상품 선택">
         {groups.map((gr, i) => (
           <button key={gr.label} type="button" role="tab" aria-selected={i === g} className={cn(styles.planGroup, i === g && styles.planGroupOn)} onClick={() => setG(i)}>
-            {gr.label}
+            {gr.en && <small>{gr.en}</small>}
+            <span>{gr.label}</span>
           </button>
         ))}
       </div>
@@ -600,7 +602,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
               <h2>{plans.title}</h2>
               <span><Lines text={plans.desc} /></span>
             </div>
-            {plans.groups ? <PlanGroups groups={plans.groups} onZoom={setZoom} /> : <TabGallery tabs={plans.tabs} onZoom={setZoom} cols={plans.tabCols} colsMobile={plans.tabColsMobile} />}
+            {plans.groups ? <PlanGroups groups={plans.groups} onZoom={setZoom} variant={plans.groupStyle} /> : <TabGallery tabs={plans.tabs} onZoom={setZoom} cols={plans.tabCols} colsMobile={plans.tabColsMobile} />}
             <p className={styles.note}>{plans.note}</p>
           </div>
         </section>

@@ -30,6 +30,8 @@ import styles from './SignatureJeilOfficial.module.css'
 //   hero.align: 'left' — 히어로 문구를 PC(1024px 이상)에서 화면 왼쪽 세로 가운데로(모바일·태블릿은 가운데 정렬), hero.script — 문구 위 필기체 로고 이미지
 //     { src, alt, width, height }, hero.block 생략 가능, hero.open.words — 아래 원에 날짜 대신 굵은 단어 줄(예: ['GRAND', 'OPEN'])
 //     (사용: hangang-prugio-riverfront)
+//   J.popup.noToday — '오늘 하루동안 보지 않기' 숨김, J.popup.width — 숫자(px) 또는 CSS 값(예: 'min(600px, 70vh)'),
+//     J.popup.edge — 모바일 화면 좌우 여백 합(px, 기본 40)(사용: hangang-prugio-riverfront)
 
 function Lines({ text }) {
   const parts = String(text).split('\n')
@@ -710,7 +712,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
           {/* 공식 홈페이지 팝업 디자인 — 위 '팝업닫기 X', 흰 테두리 이미지(PC 가로 나란히 / 모바일 넘겨 보기),
               아래 '오늘 하루동안 보지 않기' + 모바일 페이지 표시(‹ 1 | 4 ›). 이미지를 누르면 방문예약 폼 */}
           {/* J.popup.frameless — 이미지에 X가 그려진 팝업: 흰 테두리·'팝업닫기 X' 없이 이미지만(이미지 속 X가 닫기, closeArea) */}
-          <div className={cn(styles.popupBody, J.popup.frameless && styles.popupFrameless)} style={{ '--pop-n': J.popup.images.length, ...(J.popup.width && { '--pop-w': `${J.popup.width}px` }) }}>
+          <div className={cn(styles.popupBody, J.popup.frameless && styles.popupFrameless)} style={{ '--pop-n': J.popup.images.length, ...(J.popup.width && { '--pop-w': typeof J.popup.width === 'number' ? `${J.popup.width}px` : J.popup.width }), ...(J.popup.edge && { '--pop-edge': `${J.popup.edge}px` }) }}>
             {!J.popup.frameless && <button type="button" className={styles.popupCloseTop} onClick={closePopup}>팝업닫기 X</button>}
             <div ref={popupTrackRef} className={styles.popupTrack} onScroll={onPopupScroll}>
               {J.popup.images.map((im) => (
@@ -719,11 +721,14 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
                 </button>
               ))}
             </div>
+            {(!J.popup.noToday || J.popup.images.length > 1) && (
             <div className={styles.popupBottom}>
+              {!J.popup.noToday && (
               <label className={styles.popupToday}>
                 <input type="checkbox" onChange={(e) => { if (e.target.checked) closePopupToday() }} />
                 <span>오늘 하루동안 보지 않기</span>
               </label>
+              )}
               {J.popup.images.length > 1 && (
                 <div className={styles.popupPager}>
                   <button type="button" onClick={() => movePopup(-1)} aria-label="이전 팝업">‹</button>
@@ -732,6 +737,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
                 </div>
               )}
             </div>
+            )}
           </div>
         </dialog>
       )}

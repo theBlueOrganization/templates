@@ -48,6 +48,7 @@ import elifGeomdanForedu from './sites/elif-geomdan-foredu'
 import geomdanCentrevilleEducity from './sites/geomdan-centreville-educity'
 import uijeongbuFeliztowerYangwoo from './sites/uijeongbu-feliztower-yangwoo'
 import namseongHernity from './sites/namseong-hernity'
+import namseongHernity2 from './sites/namseong-hernity-2'
 import yeowolJungangHeightsArbiche from './sites/yeowol-jungang-heights-arbiche'
 import seochoPh1603 from './sites/seocho-ph1603'
 import seochoPh16032 from './sites/seocho-ph1603-2'
@@ -128,6 +129,7 @@ const sites = [
   geomdanCentrevilleEducity,
   uijeongbuFeliztowerYangwoo,
   namseongHernity,
+  namseongHernity2,
   yeowolJungangHeightsArbiche,
   seochoPh1603,
   seochoPh16032,

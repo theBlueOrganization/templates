@@ -32,6 +32,8 @@ import styles from './SignatureJeilOfficial.module.css'
 //     (사용: hangang-prugio-riverfront)
 //   J.popup.noToday — '오늘 하루동안 보지 않기' 숨김, J.popup.width — 숫자(px) 또는 CSS 값(예: 'min(600px, 70vh)'),
 //     J.popup.edge — 모바일 화면 좌우 여백 합(px, 기본 40)(사용: hangang-prugio-riverfront)
+//   brandLogo.white/color 생략 — 헤더 오른쪽 시공사 마크(와 구분선)를 숨김, J.logoHeight { mobile, pc } — 헤더 로고 높이(px, 기본 18·24)
+//     (두 줄 워드마크 로고용, 사용: namseong-hernity-2)
 
 function Lines({ text }) {
   const parts = String(text).split('\n')
@@ -362,7 +364,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
   const solid = scrolled || menuOpen
 
   return (
-    <div ref={rootRef} className={styles.page} style={J.theme}>
+    <div ref={rootRef} className={styles.page} style={{ ...J.theme, ...(J.logoHeight && { '--logo-h': `${J.logoHeight.mobile}px`, '--logo-h-pc': `${J.logoHeight.pc}px` }) }}>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Nanum+Myeongjo:wght@400;700&display=swap" precedence="default" />
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" precedence="default" />
 
@@ -380,11 +382,15 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             <a className={styles.headerTel} href={telHref}>{PHONE_ICON}<b>{telDots}</b></a>
             {/* J.headerCta — 헤더 방문예약 버튼(누르면 방문예약 폼) */}
             {J.headerCta && <button type="button" className={styles.headerCta} onClick={openForm}>{J.headerCta}</button>}
-            <i className={styles.headerBar} aria-hidden="true" />
-            <span className={styles.brandMark}>
-              <img className={styles.logoLight} src={brandLogo.white} alt={brandLogo.alt ?? '풍경채'} width={68} height={40} />
-              <img className={styles.logoDark} src={brandLogo.color} alt="" width={68} height={40} aria-hidden="true" />
-            </span>
+            {brandLogo.white && (
+              <>
+                <i className={styles.headerBar} aria-hidden="true" />
+                <span className={styles.brandMark}>
+                  <img className={styles.logoLight} src={brandLogo.white} alt={brandLogo.alt ?? '풍경채'} width={68} height={40} />
+                  <img className={styles.logoDark} src={brandLogo.color} alt="" width={68} height={40} aria-hidden="true" />
+                </span>
+              </>
+            )}
             <a className={styles.mTel} href={telHref} aria-label={`전화 ${telNumber}`}>{PHONE_ICON}</a>
             <button type="button" className={cn(styles.burger, menuOpen && styles.burgerOpen)} onClick={() => setMenuOpen((v) => !v)} aria-label="전체 메뉴" aria-expanded={menuOpen}>
               <i /><i /><i />

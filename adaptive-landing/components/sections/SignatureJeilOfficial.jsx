@@ -34,6 +34,7 @@ import styles from './SignatureJeilOfficial.module.css'
 //     J.popup.edge — 모바일 화면 좌우 여백 합(px, 기본 40)(사용: hangang-prugio-riverfront)
 //   brandLogo.white/color 생략 — 헤더 오른쪽 시공사 마크(와 구분선)를 숨김, J.logoHeight { mobile, pc } — 헤더 로고 높이(px, 기본 18·24)
 //     (두 줄 워드마크 로고용, 사용: namseong-hernity-2)
+//   J.navCenter — PC 헤더 메뉴를 화면 가운데 정렬(로고 왼쪽·전화번호 오른쪽 고정)(사용: namseong-hernity-2)
 
 function Lines({ text }) {
   const parts = String(text).split('\n')
@@ -369,7 +370,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" precedence="default" />
 
       {/* HEADER — 히어로 위에서는 투명(흰 글씨), 스크롤하면 흰 배경(공식 홈페이지와 같은 구성: 로고 · 메뉴 · 전화번호 | 풍경채) */}
-      <header className={cn(styles.header, solid && styles.headerSolid, J.headerCta && styles.withCta)}>
+      <header className={cn(styles.header, solid && styles.headerSolid, J.headerCta && styles.withCta, J.navCenter && styles.navCenter)}>
         <div className={styles.headerInner}>
           <a href="#hero" onClick={go('hero')} className={styles.logo} aria-label={`${site.projectName} 처음으로`}>
             <img className={styles.logoLight} src={logo.light.src} alt={logo.light.alt} width={logo.light.width} height={logo.light.height} />

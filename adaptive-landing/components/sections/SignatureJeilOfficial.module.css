@@ -409,6 +409,11 @@ button.heroCircle { cursor: pointer; }
   .brandMark img { display: block; width: 68px; height: 40px; object-fit: contain; }
   .mTel, .burger { display: none; }
   .mMenu { display: none; }
+  /* J.navCenter — 메뉴를 화면 정중앙에(좌·우 칸을 같은 폭으로 두어 로고·전화번호 길이와 무관) */
+  .navCenter .headerInner { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .navCenter .logo { justify-self: start; }
+  .navCenter .gnb { margin: 0; }
+  .navCenter .headerRight { justify-self: end; }
 
   .heroCopy { padding-top: calc(92px + 6vh); }
   .heroLead { font-size: 20px; }

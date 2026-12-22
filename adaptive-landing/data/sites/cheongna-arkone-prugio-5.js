@@ -59,6 +59,9 @@ const config = {
     email: 'contact@addup.kr',
   },
 
+  // 방문예약 폼 방문희망일에서 지난 날짜 선택 불가 — 요청 반영(2026-12-22, 아크원 전 현장 공통)
+  blockPastVisitDate: true,
+
   visitTimeOptions: [
     '10:00 ~ 11:00',
     '11:00 ~ 12:00',

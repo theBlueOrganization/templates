@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { isDirectLink } from '../../lib/directLink'
 import { useUtmSource } from '../../lib/useUtmSource'
 import { cn } from '../../lib/utils'
+import { rejectPastVisitDate, useVisitDateMin } from '../../lib/visitDate'
 import SignatureLightbox from '../ui/SignatureLightbox'
 import SignatureLuxeInsert from './SignatureLuxeInsert'
 import styles from './SignatureJeilOfficial.module.css'
@@ -74,11 +75,14 @@ function VisitForm({ site, form, idPrefix, onSuccess }) {
   const resolvedAdminPhones = site.adminPhonesByUtm?.[utmSource] ?? site.adminPhones
   const [submitting, setSubmitting] = useState(false)
   const [showPrivacy, setShowPrivacy] = useState(false)
+  // site.blockPastVisitDate — 방문희망일에서 오늘(한국 시간) 이전 날짜 선택 불가. 예: cheongna-arkone-prugio-5
+  const minDate = useVisitDateMin(!!site.blockPastVisitDate)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     const el = e.currentTarget
     const fd = new FormData(el)
+    if (site.blockPastVisitDate && rejectPastVisitDate(fd.get('visit_date')?.toString())) return
     if (fd.get('privacy_agree') !== 'on') { alert('개인정보 수집 및 이용에 동의해 주세요.'); return }
     setSubmitting(true)
     try {
@@ -161,7 +165,7 @@ function VisitForm({ site, form, idPrefix, onSuccess }) {
         )}
         <label className={styles.field} htmlFor={id('date')}>
           <span>방문희망일</span>
-          <input id={id('date')} name="visit_date" type="date" />
+          <input id={id('date')} name="visit_date" type="date" min={minDate} />
         </label>
         <label className={styles.field} htmlFor={id('time')}>
           <span>방문희망시간</span>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { useUtmSource } from '../../lib/useUtmSource'
 import { cn } from '../../lib/utils'
+import { rejectPastVisitDate, useVisitDateMin } from '../../lib/visitDate'
 import styles from './SignatureArkoneImmersive.module.css'
 import ArkoneApplyForm from './ArkoneApplyForm'
 import ArkoneGoldEvent from './ArkoneGoldEvent'
@@ -1262,9 +1263,12 @@ function LeadForm({ kind, idPrefix, site, onSubmit, showTerms = true }) {
   const checks = kind === 'visit' ? consultChecksFor(site.signature.arkoneImmersiveContent) : REQUEST_CHECKS
   const visitTimeOptions = site.visitTimeOptions
   const privacyText = site.signature.vipForm.privacyText
+  // 방문희망일 — 오늘(한국 시간) 이전 날짜 선택 불가 (요청 반영 2026-12-22)
+  const minDate = useVisitDateMin(kind === 'visit')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (kind === 'visit' && rejectPastVisitDate(new FormData(e.currentTarget).get('visit_date')?.toString())) return
     setSubmitting(true)
     await onSubmit(kind, e.currentTarget)
     setSubmitting(false)
@@ -1288,7 +1292,7 @@ function LeadForm({ kind, idPrefix, site, onSubmit, showTerms = true }) {
         <>
           <div className={styles.field}>
             <label htmlFor={`${idPrefix}-date`}>방문희망일</label>
-            <input id={`${idPrefix}-date`} className={styles.input} name="visit_date" type="date" />
+            <input id={`${idPrefix}-date`} className={styles.input} name="visit_date" type="date" min={minDate} />
           </div>
           <div className={styles.field}>
             <label htmlFor={`${idPrefix}-time`}>방문희망시간</label>

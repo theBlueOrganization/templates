@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useUtmSource } from '../../lib/useUtmSource'
 import { cn } from '../../lib/utils'
+import { rejectPastVisitDate, useVisitDateMin } from '../../lib/visitDate'
 import styles from './ArkoneApplyForm.module.css'
 
 // 청라 아크원 푸르지오(원본·3) 관심고객등록 섹션/팝업 공용 "방문예약 신청" 폼 — 요청 반영(2026-10-23),
@@ -26,11 +27,14 @@ export default function ArkoneApplyForm({ config, idPrefix, variant = 'section',
   const utmSource = useUtmSource() ?? '직접유입'
   const resolvedAdminPhones = adminPhonesByUtm?.[utmSource] ?? adminPhones
   const [submitting, setSubmitting] = useState(false)
+  // 방문희망일 — 오늘(한국 시간) 이전 날짜 선택 불가, 매일 자동으로 기준이 바뀜
+  const minDate = useVisitDateMin()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     const form = e.currentTarget
     const fd = new FormData(form)
+    if (rejectPastVisitDate(fd.get('visit_date')?.toString())) return
     if (fd.get('privacy_agree') !== 'on') {
       alert('개인정보 수집 및 이용에 동의해 주세요.')
       return
@@ -111,7 +115,7 @@ export default function ArkoneApplyForm({ config, idPrefix, variant = 'section',
 
         <div className={cn(styles.field, styles.fDate)}>
           <label htmlFor={`${idPrefix}-date`} className={styles.label}>방문희망일 <em>*</em></label>
-          <input id={`${idPrefix}-date`} className={styles.input} name="visit_date" type="date" required />
+          <input id={`${idPrefix}-date`} className={styles.input} name="visit_date" type="date" min={minDate} required />
         </div>
 
         <div className={cn(styles.field, styles.fTime)}>

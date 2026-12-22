@@ -154,7 +154,6 @@ const config = {
         // 사업개요 — 참고 홈페이지 사업개요
         overview: {
           bg: { src: `${IMG}/overview-photo.webp` },
-          small: '서울특별시 동작구 솔밭로 98\n지역주택조합 공동주택',
           lead: '7호선 남성역 초역세권\n1,210세대 대단지',
           word: 'HERNITY',
           catch: '지하 4층 ~ 지상 최고 37층 7개 동\n총 1,210세대',

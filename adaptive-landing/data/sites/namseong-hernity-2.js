@@ -97,7 +97,6 @@ const config = {
         nameLight: '남성역 헤르니티',
         ringText: 'NAMSEONG HERNITY · VISIT RESERVATION · ',
         registerLabel: '관심고객등록',
-        open: { words: ['선착순', '모집중'] },
         note: NOTE,
       },
       complexPlan: {
@@ -171,7 +170,6 @@ const config = {
             { label: '세대수', value: '총 1,210세대' },
             { label: '주택형', value: '59A 502세대 · 84A 198세대 · 84B 262세대\n84C 206세대 · 106 42세대' },
             { label: '타입별 가격대', value: '59㎡ 7억대 · 84㎡ 8억대 · 106㎡ 10억대' },
-            { label: '사업 진행', value: '지구단위계획 완료(2024년 12월)\n교통영향평가 완료(2025년 12월)' },
             { label: '대지/연면적', value: '31,856.80㎡ / 199,162.94㎡' },
             { label: '주차대수', value: '1,616대' },
           ],

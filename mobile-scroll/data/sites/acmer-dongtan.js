@@ -29,6 +29,22 @@ const config = {
     },
   },
 
+  // 하단 시공사 + 분양대행사 사업자 정보(사업자등록증 기준) — 2026-12-23 사용자 요청
+  // ClientFooter가 더블루파트너스(운영대행사) 정보 위에 표시
+  clientCompany: [
+    {
+      roleLabel: "시공",
+      name:      "(주)포스코이앤씨",
+    },
+    {
+      roleLabel:      "분양대행사",
+      name:           "신림피앤디 주식회사",
+      representative: "김상열",
+      bizNumber:      "129-81-38048",
+      address:        "서울특별시 서초구 강남대로27길 7-12, 6층 601호(양재동, 범아빌딩)",
+    },
+  ],
+
   company: {
     name:      "주식회사 더블루파트너스",
     bizNumber: "789-81-03093",

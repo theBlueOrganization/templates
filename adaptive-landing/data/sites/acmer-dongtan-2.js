@@ -258,6 +258,11 @@ const config = {
       companyLines: [
         { label: '현장', value: '경기도 화성시 동탄구 반송동 95, 99번지' },
         { label: '시공', value: '㈜포스코이앤씨' },
+        // 분양대행사 사업자 정보(사업자등록증 기준) — 2026-12-23 사용자 요청
+        { label: '분양대행사', value: '신림피앤디 주식회사', dividerBefore: true },
+        { label: '대표자', value: '김상열' },
+        { label: '사업자등록번호', value: '129-81-38048' },
+        { label: '사업장주소', value: '서울특별시 서초구 강남대로27길 7-12, 6층 601호(양재동, 범아빌딩)' },
         { label: '광고 운영·관리 대행사', value: '더블루파트너스', dividerBefore: true },
         { label: '전화번호', value: '1666-1755' },
         { label: '사업자등록번호', value: '789-81-03093' },

@@ -74,6 +74,26 @@ export default async function AptPage({ params }) {
       adminPhonesByUtm={site.adminPhonesByUtm}
       defaultAdminPhones={site.adminPhones}
       contactConfig={contactConfig}
+      heading={site.extraContactFormHeading}
+    />
+  );
+
+  // image.withForm: true인 팝업이 하나라도 있으면(기본·유입경로별 포함) 팝업 안에 넣을 압축형 상담폼을 준비
+  const popupItems = [
+    ...(Array.isArray(site.popup) ? site.popup : site.popup ? [site.popup] : []).map((p) => p?.image),
+    ...Object.values(site.popupByUtm ?? {}).flatMap((v) => (Array.isArray(v) ? v : [v])),
+  ];
+  const popupFormImage = popupItems.find((img) => img?.withForm);
+  const popupForm = popupFormImage && (
+    <ExtraContactForm
+      excludeUtmValues={[]}
+      offices={site.offices ?? null}
+      adminPhonesByUtm={site.adminPhonesByUtm}
+      defaultAdminPhones={site.adminPhones}
+      contactConfig={contactConfig}
+      instanceId="popup"
+      variant="popup"
+      heading={popupFormImage.formHeading}
     />
   );
 
@@ -119,7 +139,7 @@ export default async function AptPage({ params }) {
       <HashScrollFix />
 
       {site.popup && (
-        <PopupBanner popup={site.popup} popupByUtm={site.popupByUtm} popupHideOnHash={site.popupHideOnHash} />
+        <PopupBanner popup={site.popup} popupByUtm={site.popupByUtm} popupHideOnHash={site.popupHideOnHash} formSlot={popupForm || null} waitForIntro={Boolean(site.hero?.intro && site.popupAfterIntro)} />
       )}
     </>
   );

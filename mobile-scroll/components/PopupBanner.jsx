@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { cloneElement, isValidElement, useEffect, useRef, useState } from "react";
 import styles from "./PopupBanner.module.css";
 
-export default function PopupBanner({ popup, popupByUtm, popupHideOnHash }) {
+// formSlot: page.jsx가 넘겨주는 상담폼 엘리먼트 — image.withForm: true인 팝업에서만 이미지 아래에 함께 렌더링
+// (이벤트 이미지 + 관심고객 등록을 한 화면에). 접수에 성공하면 팝업을 닫음
+// waitForIntro: true면(site.popupAfterIntro) 히어로 인트로가 끝난 뒤에 팝업을 띄움 — 미지정 시 기존처럼 2.9초 후
+export default function PopupBanner({ popup, popupByUtm, popupHideOnHash, formSlot, waitForIntro }) {
   // popup은 단일 객체(기존 방식) 또는 배열(순차 표시, 여러 개)을 모두 지원
   const basePopups = (Array.isArray(popup) ? popup : popup ? [popup] : []).filter((p) => p?.enabled);
   const baseImages = basePopups.map((p) => p.image ?? null);
@@ -43,6 +46,17 @@ export default function PopupBanner({ popup, popupByUtm, popupHideOnHash }) {
     }
     setImages(resolvedImages);
     if (resolvedImages.length === 0) return;
+    // 인트로를 기다리는 현장 — 인트로 종료 신호(HeroIntro) 후 히어로 등장 애니메이션이 어느 정도 진행된 뒤 표시
+    if (waitForIntro) {
+      let t;
+      const openAfterIntro = () => { t = setTimeout(() => setOpen(true), 1500); };
+      if (window.__heroIntroDone) openAfterIntro();
+      else window.addEventListener("hero-intro-done", openAfterIntro, { once: true });
+      return () => {
+        clearTimeout(t);
+        window.removeEventListener("hero-intro-done", openAfterIntro);
+      };
+    }
     // 히어로 settled 시점(2850ms) 직후 팝업 표시
     const t = setTimeout(() => setOpen(true), 2900);
     return () => clearTimeout(t);
@@ -125,6 +139,49 @@ export default function PopupBanner({ popup, popupByUtm, popupHideOnHash }) {
 
   // 이미지 안에 X가 그려진 팝업 — closeRect(% 기준) 위치에 보이지 않는 닫기 버튼을 두고 기본 ✕ 버튼은 숨김
   const closeRect = currentImage.closeRect ?? null;
+
+  // withForm 팝업 — 상단 headline(선택) + 이벤트 이미지 + 압축형 상담폼을 한 카드에 세로로 배치
+  if (currentImage.withForm && isValidElement(formSlot)) {
+    const headline = currentImage.headline ?? null;
+    return (
+      <div
+        className={styles.overlay}
+        style={currentImage.overlayPadding ? { padding: currentImage.overlayPadding } : undefined}
+        onClick={handleClose}
+      >
+        <div
+          className={`${styles.card} ${styles.formCard}`}
+          style={{
+            ...(currentImage.maxWidth ? { maxWidth: currentImage.maxWidth } : {}),
+            ...(currentImage.cardBackground ? { background: currentImage.cardBackground } : {}),
+          }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className={styles.closeBtnWrap}>
+            {images.length > 1 && (
+              <span className={styles.pageIndicator}>{index + 1}/{images.length}</span>
+            )}
+            <button className={styles.closeBtn} onClick={handleClose} aria-label="팝업 닫기">
+              ✕
+            </button>
+          </div>
+          {headline && (
+            <div
+              className={styles.headline}
+              style={{ background: headline.background, color: headline.color }}
+            >
+              {headline.sub && <span className={styles.headlineSub} style={{ color: headline.subColor }}>{headline.sub}</span>}
+              <strong className={styles.headlineTitle}>{headline.title}</strong>
+            </div>
+          )}
+          {currentImage.src && (
+            <img src={currentImage.src} alt={currentImage.alt ?? ""} className={styles.img} />
+          )}
+          {cloneElement(formSlot, { onSuccess: () => setOpen(false) })}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

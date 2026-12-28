@@ -5,7 +5,10 @@ import styles from "./ContactForm.module.css";
 
 const PHONE_FIELDS = ["phone1", "phone2", "phone3"];
 
-export default function ContactForm({ config, instanceId }) {
+// variant: "popup"이면 팝업 카드 안에 들어가는 압축형(여백·글자 축소, 방문일·시간 2열, 문의 배지 숨김) — 미지정 시 기존과 동일
+// heading: 폼 제목 덮어쓰기(미지정 시 "상담신청 및 방문예약") / onSuccess: 접수 성공 후 호출(팝업 닫기 등)
+export default function ContactForm({ config, instanceId, variant, heading, onSuccess }) {
+  const isPopup = variant === "popup";
   const { projectName, visitTimeOptions, privacyText, adminPhones, sheetId, sheetTab, theme, kakao, slug, officeLabel, disabled, inquiryCountOffset } = config;
   // 현장별 선택 동의 체크박스(미설정 현장은 기존과 동일하게 필수 동의만 노출)
   const optionalConsents = config.optionalConsents ?? [];
@@ -48,7 +51,7 @@ export default function ContactForm({ config, instanceId }) {
   const fieldId = (base) => (instanceId ? `${base}-${instanceId}` : base);
   const [inquiryCount, setInquiryCount] = useState(null);
   const [submitting, setSubmitting] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(isPopup);
   const sectionRef = useRef(null);
   // 연락처 3칸은 의도적으로 비제어(uncontrolled) 입력 — controlled로 두면 이름 등 다른 필드
   // 입력으로 리렌더링될 때마다 React가 DOM 값을 state 값(빈 문자열)으로 되돌려버려서,
@@ -156,6 +159,7 @@ export default function ContactForm({ config, instanceId }) {
         setConsents({});
         // 비제어 입력이라 state 초기화로는 안 지워지므로 DOM 값을 직접 비움
         phoneRefs.forEach((r) => { if (r.current) r.current.value = ""; });
+        onSuccess?.();
       } else {
         alert(data.message ?? "오류가 발생했습니다. 다시 시도해주세요.");
       }
@@ -167,13 +171,18 @@ export default function ContactForm({ config, instanceId }) {
   };
 
   return (
-    <section id={sectionId} className={styles.section} style={{ background: th.contactSection?.background }} ref={sectionRef}>
+    <section
+      id={sectionId}
+      className={isPopup ? `${styles.section} ${styles.popup}` : styles.section}
+      style={isPopup ? undefined : { background: th.contactSection?.background }}
+      ref={sectionRef}
+    >
       <form
         className={`${styles.box} ${visible ? styles.visible : ""}`}
         onSubmit={handleSubmit}
         noValidate
       >
-        <h2 className={styles.heading}>상담신청 및 방문예약</h2>
+        <h2 className={styles.heading}>{heading ?? "상담신청 및 방문예약"}</h2>
 
         <div className={styles.group}>
           <label className={styles.label} htmlFor={fieldId("name")}>1. 성명 <span className={styles.required}>*</span></label>
@@ -191,12 +200,12 @@ export default function ContactForm({ config, instanceId }) {
           </div>
         </div>
 
-        <div className={styles.group}>
+        <div className={isPopup ? `${styles.group} ${styles.half}` : styles.group}>
           <label className={styles.label} htmlFor={fieldId("visit_date")}>3. 방문예약일자</label>
           <input className={styles.input} id={fieldId("visit_date")} name="visit_date" type="date" value={form.visit_date} onChange={handleChange} />
         </div>
 
-        <div className={styles.group}>
+        <div className={isPopup ? `${styles.group} ${styles.half}` : styles.group}>
           <label className={styles.label} htmlFor={fieldId("visit_time")}>4. 방문예약시간</label>
           <select className={styles.input} id={fieldId("visit_time")} name="visit_time" value={form.visit_time} onChange={handleChange}>
             <option value="">-방문시간선택-</option>
@@ -299,11 +308,11 @@ export default function ContactForm({ config, instanceId }) {
           >
             {submitting ? "전송 중..." : "지금 신청하고 혜택 받기"}
           </button>
-          <div className={styles.badge}>
+          {!isPopup && <div className={styles.badge}>
             <span className={styles.badgeText}>
               🔥 오늘까지 <strong>{inquiryCount !== null ? inquiryCount : "..."}</strong>명이 문의했습니다
             </span>
-          </div>
+          </div>}
         </div>
       </form>
     </section>

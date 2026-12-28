@@ -4,7 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import ContactForm from "./ContactForm";
 
-function ExtraContactFormInner({ utmValues, excludeUtmValues, offices, adminPhonesByUtm, defaultAdminPhones, contactConfig }) {
+// instanceId/variant/heading/onSuccess는 ContactForm으로 그대로 전달 — 팝업 안 상담폼(PopupBanner formSlot)도 이 컴포넌트를 재사용
+function ExtraContactFormInner({ utmValues, excludeUtmValues, offices, adminPhonesByUtm, defaultAdminPhones, contactConfig, instanceId = "top", variant, heading, onSuccess }) {
   const searchParams = useSearchParams();
   const utmSource = searchParams.get("utm_source");
 
@@ -21,7 +22,15 @@ function ExtraContactFormInner({ utmValues, excludeUtmValues, offices, adminPhon
   const adminPhones = officeData?.adminPhones ?? adminPhonesByUtm?.[utmSource] ?? defaultAdminPhones;
   const officeLabel = officeData ? `${officeData.id} (${officeData.telNumber})` : "";
 
-  return <ContactForm config={{ ...contactConfig, adminPhones, officeLabel }} instanceId="top" />;
+  return (
+    <ContactForm
+      config={{ ...contactConfig, adminPhones, officeLabel }}
+      instanceId={instanceId}
+      variant={variant}
+      heading={heading}
+      onSuccess={onSuccess}
+    />
+  );
 }
 
 export default function ExtraContactForm(props) {

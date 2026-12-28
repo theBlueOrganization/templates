@@ -46,6 +46,7 @@ import cityOciel9M  from "./sites/city-ociel-9-m.js";
 import sangokXiHillstateHanulche  from "./sites/sangok-xi-hillstate-hanulche.js";
 import eumseongPrugioCenterpeak  from "./sites/eumseong-prugio-centerpeak.js";
 import acmerDongtan  from "./sites/acmer-dongtan.js";
+import cheongnaArkonePrugioM  from "./sites/cheongna-arkone-prugio-m.js";
 
 
 /** @type {SiteConfig[]} */
@@ -71,6 +72,8 @@ const sites = [
   sangokXiHillstateHanulche,
   eumseongPrugioCenterpeak,
   acmerDongtan,
+  // 청라 아크원 푸르지오 mobile-scroll 버전(2026-12-28) — 한글도메인 m청라아크원푸르지오.addupapt.kr
+  cheongnaArkonePrugioM,
 ];
 
 // adaptive-landing 프로젝트가 실제로 렌더링하는 현장의 "포인터" 항목 — 이 앱은 이 현장들을

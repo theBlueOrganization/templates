@@ -312,3 +312,81 @@
     font-size: 1.25rem;
   }
 }
+
+/* ─── 팝업 압축형 (variant="popup") ─────────────────────
+   PopupBanner 카드 안에 이벤트 이미지와 한 화면에 들어가도록 여백·글자를 줄이고
+   방문예약일자/시간을 2열로 배치. 일반 상담 섹션에는 영향 없음 */
+.popup.section {
+  padding: 0;
+  background: transparent;
+  display: block;
+}
+.popup .box {
+  max-width: none;
+  padding: 14px 16px 16px;
+  border-radius: 0;
+  box-shadow: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8px;
+}
+.popup .box > * {
+  grid-column: 1 / -1;
+}
+.popup .box > .half {
+  grid-column: auto;
+  min-width: 0;
+}
+.popup .heading {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+.popup .group {
+  margin-bottom: 8px;
+}
+.popup .label {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+.popup .input,
+.popup .telInput {
+  min-height: 40px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 0.95rem;
+}
+.popup .checkLabel {
+  margin: 6px 0;
+  font-size: 0.85rem;
+}
+.popup .privacySection {
+  margin-top: 6px;
+}
+.popup .privacyTitle {
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+.popup .privacyText {
+  height: 58px;
+  padding: 8px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.popup .submitWrap {
+  margin-top: 8px;
+}
+.popup .submitBtn {
+  padding: 13px;
+  font-size: 1.05rem;
+}
+
+/* 세로가 짧은 폰(갤럭시 S 소형 등) — 제출 버튼까지 스크롤 없이 보이도록 한 번 더 압축 */
+@media (max-height: 700px) {
+  .popup .heading { margin-bottom: 6px; font-size: 1.05rem; }
+  .popup .group { margin-bottom: 5px; }
+  .popup .input,
+  .popup .telInput { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
+  .popup .checkLabel { margin: 4px 0; }
+  .popup .privacyText { height: 40px; }
+  .popup .submitBtn { padding: 11px; }
+}

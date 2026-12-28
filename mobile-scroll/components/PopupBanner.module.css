@@ -179,3 +179,34 @@
   font-weight: 600;
   z-index: 1;
 }
+
+/* image.withForm 팝업 — 이벤트 이미지 아래에 상담폼이 붙는 카드(흰 배경, 화면보다 길면 카드 안에서 스크롤) */
+.formCard {
+  background: #ffffff;
+  max-height: calc(100% - 4px);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.headline {
+  padding: 16px 48px 12px;
+  text-align: center;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.headlineSub {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+.headlineTitle {
+  display: block;
+  font-size: clamp(1.35rem, 6.4vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}

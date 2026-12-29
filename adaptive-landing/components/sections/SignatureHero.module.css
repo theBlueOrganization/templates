@@ -364,6 +364,40 @@ img.bgImageMobileOnly {
   }
 }
 
+/* hero.badge.emphasis — 짧은 문구만 크게 강조하는 배지 */
+.badgeEmphasis {
+  /* 좁은 화면에서 큰 영문 제목과 겹치지 않게 조금 아래로 */
+  margin-top: 40px;
+  width: 116px;
+  height: 116px;
+  border: 3px solid #fff;
+  background: var(--visit-btn-bg, linear-gradient(135deg, #cfea77, #9bd3bd));
+  color: var(--visit-btn-color, #073a32);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.badgeEmphasis .badgeMain {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 1024px) {
+  .badgeEmphasis {
+    /* 우측 퀵메뉴(폭 약 120px)와 겹치지 않게 안쪽으로 */
+    right: max(10vw, 136px);
+    margin-top: 0;
+    width: 184px;
+    height: 184px;
+    border-width: 4px;
+  }
+
+  .badgeEmphasis .badgeMain {
+    font-size: 46px;
+  }
+}
+
 /* posterTitle 등 — hero.contentVariant === 'poster' 전용. 큰 3줄 영문 헤드라인 → 국문 서브타이틀 →
    스파클 구분선 → 작은 소제목 → 이니셜 강조 태그라인 → 하단 안내 카피 순서의 포스터형 레이아웃 */
 .posterTitle {

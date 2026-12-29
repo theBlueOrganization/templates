@@ -385,7 +385,8 @@ export default function SignatureHero({ hero, telNumber, telNumberByUtm, visitTa
           />
         )}
         {hero.badge && (
-          <div className={styles.badge}>
+          // hero.badge.emphasis — 배지를 밝은 CTA 색으로 채우고 문구를 크게. 예: cheongna-arkone-prugio-3-2
+          <div className={cn(styles.badge, hero.badge.emphasis && styles.badgeEmphasis)}>
             {hero.badge.small && <span className={styles.badgeSmall}>{hero.badge.small}</span>}
             {hero.badge.lines && (
               <span className={styles.badgeMain}>

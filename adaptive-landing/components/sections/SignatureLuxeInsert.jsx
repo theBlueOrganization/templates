@@ -106,7 +106,7 @@ function Location({ location, onZoom }) {
       <div className={styles.wordBand}>
         <Image className={styles.bgCover} src={location.band.src} alt="" fill sizes="100vw" aria-hidden="true" />
         <p className={styles.bandTop} aria-hidden="true">{location.bandTop}</p>
-        <p className={styles.bandWord} aria-hidden="true">{location.bandWord}</p>
+        <p className={styles.bandWord} style={location.bandWordStyle} aria-hidden="true"><Lines text={location.bandWord} /></p>
       </div>
       <div className={styles.central}>
         <div className={cn(styles.centralText, styles.reveal)}>

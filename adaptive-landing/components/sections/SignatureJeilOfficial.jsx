@@ -36,6 +36,9 @@ import styles from './SignatureJeilOfficial.module.css'
 //   brandLogo.white/color 생략 — 헤더 오른쪽 시공사 마크(와 구분선)를 숨김, J.logoHeight { mobile, pc } — 헤더 로고 높이(px, 기본 18·24)
 //     (두 줄 워드마크 로고용, 사용: namseong-hernity-2)
 //   J.navCenter — PC 헤더 메뉴를 화면 가운데 정렬(로고 왼쪽·전화번호 오른쪽 고정)(사용: namseong-hernity-2)
+//   J.popup.noBorder — 팝업 이미지의 흰 테두리를 없애고 그만큼 이미지를 키움(닫기 버튼은 유지)(사용: cheonwang-moaelga-treview-2)
+//   hero.impact — 광고형 히어로: { lines: [{ text, accent? }] } 큰 굵은 제목(줄별 강조색),
+//     hero.strip — 히어로 바로 아래 핵심 조건 띠 [{ icon?, small, strong }](사용: cheonwang-moaelga-treview-2)
 
 function Lines({ text }) {
   const parts = String(text).split('\n')
@@ -259,6 +262,14 @@ function CircleDeco({ text, id }) {
 }
 
 // holdForIntro — 인트로(SignatureBandIntro)가 앞에 뜰 때, 끝 신호(circleintro:end) 뒤에 진입 팝업을 연다
+// hero.strip 의 icon 값 → 선 아이콘(32×32)
+const STRIP_ICONS = {
+  price: 'M4 28h24M7 28V9l9-5v24M16 12l9 4v12M10.5 12.5h2M10.5 17h2M10.5 21.5h2M19.5 18.5h2M19.5 23h2',
+  key: 'M20 4a8 8 0 1 1-6.9 12L5 24v4h5v-3h3v-3h3l2.3-2.3M23 9.5a.8.8 0 1 1-1.6 0a.8.8 0 1 1 1.6 0',
+  pin: 'M16 29s9.5-9.2 9.5-16a9.5 9.5 0 0 0-19 0c0 6.8 9.5 16 9.5 16zM12 13l3 3l5.5-5.5',
+  wine: 'M10 3h12c1.5 7.5-.5 14-6 14S8.5 10.5 10 3zM16 17v11M10.5 28.5h11M9 10h14',
+};
+
 export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
   const J = site.jeil
   const footer = site.footer
@@ -418,10 +429,10 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
             <img src={hero.bg} alt={hero.alt} fetchPriority="high" />
           </picture>
           <div className={styles.heroShade} aria-hidden="true" />
-          <div className={cn(styles.heroCopy, hero.align === 'left' && styles.heroCopyLeft)}>
+          <div className={cn(styles.heroCopy, hero.align === 'left' && styles.heroCopyLeft, hero.impact && styles.heroImpact)}>
             {hero.script && <img className={styles.heroScript} src={hero.script.src} alt={hero.script.alt} width={hero.script.width} height={hero.script.height} />}
             <p className={styles.heroLead}>{hero.lead}</p>
-            <h1 className={styles.heroTitle}>{hero.title}</h1>
+            <h1 className={styles.heroTitle}>{hero.impact ? hero.impact.lines.map((l) => <span key={l.text} className={l.accent ? styles.heroAccent : undefined}>{l.text}</span>) : hero.title}</h1>
             <p className={styles.heroName}><b>{hero.nameBold}</b> {hero.nameLight}</p>
             {hero.block && <p className={styles.heroBlock}>{hero.block}</p>}
           </div>
@@ -443,6 +454,12 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
           <p className={styles.heroNote}>{hero.note}</p>
           <a className={styles.scrollCue} href={`#${J.scrollTarget ?? 'complex-plan'}`} onClick={go(J.scrollTarget ?? 'complex-plan')}><span>SCROLL DOWN</span><i aria-hidden="true" /></a>
         </section>
+
+        {hero.strip && (
+          <ul className={styles.heroStrip} aria-label="핵심 조건">
+            {hero.strip.map((s) => (<li key={s.strong}>{STRIP_ICONS[s.icon] && <svg viewBox="0 0 32 32" aria-hidden="true"><path d={STRIP_ICONS[s.icon]} /></svg>}<span>{s.small}</span><strong>{s.strong}</strong></li>))}
+          </ul>
+        )}
 
         {/* J.luxeBlocks — 신분평 에피트 더웨이시티 구조의 브랜드 컨셉·패러다임·사업개요 */}
         {J.luxeBlocks && <SignatureLuxeInsert blocks={['concept', 'paradigm', 'overview']} data={J.luxeBlocks} onZoom={setZoom} />}
@@ -684,6 +701,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
                 <a className={styles.contactTel} href={telHref}>{PHONE_ICON}<b>{telDots}</b></a>
               </div>
             </div>
+            {contact.note && <p className={cn(styles.note, styles.noteLight, styles.center)}>{contact.note}</p>}
           </div>
         </section>
       </main>
@@ -723,7 +741,7 @@ export default function SignatureJeilOfficial({ site, holdForIntro = false }) {
           {/* 공식 홈페이지 팝업 디자인 — 위 '팝업닫기 X', 흰 테두리 이미지(PC 가로 나란히 / 모바일 넘겨 보기),
               아래 '오늘 하루동안 보지 않기' + 모바일 페이지 표시(‹ 1 | 4 ›). 이미지를 누르면 방문예약 폼 */}
           {/* J.popup.frameless — 이미지에 X가 그려진 팝업: 흰 테두리·'팝업닫기 X' 없이 이미지만(이미지 속 X가 닫기, closeArea) */}
-          <div className={cn(styles.popupBody, J.popup.frameless && styles.popupFrameless)} style={{ '--pop-n': J.popup.images.length, ...(J.popup.width && { '--pop-w': typeof J.popup.width === 'number' ? `${J.popup.width}px` : J.popup.width }), ...(J.popup.edge && { '--pop-edge': `${J.popup.edge}px` }) }}>
+          <div className={cn(styles.popupBody, J.popup.frameless && styles.popupFrameless, J.popup.noBorder && styles.popupNoBorder)} style={{ '--pop-n': J.popup.images.length, ...(J.popup.width && { '--pop-w': typeof J.popup.width === 'number' ? `${J.popup.width}px` : J.popup.width }), ...(J.popup.edge && { '--pop-edge': `${J.popup.edge}px` }) }}>
             {!J.popup.frameless && <button type="button" className={styles.popupCloseTop} onClick={closePopup}>팝업닫기 X</button>}
             <div ref={popupTrackRef} className={styles.popupTrack} onScroll={onPopupScroll}>
               {J.popup.images.map((im) => (

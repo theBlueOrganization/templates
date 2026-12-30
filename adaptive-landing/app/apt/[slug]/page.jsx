@@ -149,6 +149,7 @@ export default async function AptPage({ params }) {
       sheetTab: site.sheetTab,
       showUtmInSms: site.showUtmInSms,
       visitTimeOptions: site.visitTimeOptions,
+      blockPastVisitDate: site.blockPastVisitDate,
       privacyText: sig.vipForm.privacyText,
       footer: { companyLines: sig.footer.companyLines, disclaimers: sig.footer.disclaimers, agencySlogan: sig.footer.agencySlogan },
       jeil: sig.jeil,

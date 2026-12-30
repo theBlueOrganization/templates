@@ -182,6 +182,8 @@ const adaptiveLandingPointers = [
   { slug: "hyangnam-grove-switzen", subdomain: "향남역그로브스위첸", template: "adaptive-landing" },
   // 한강 푸르지오 리버프론트(2026-12-17) — 한글도메인 한강푸르지오리버프론트.addupapt.kr, 대표번호 1668-4968
   { slug: "hangang-prugio-riverfront", subdomain: "한강푸르지오리버프론트", template: "adaptive-landing" },
+  // 천왕역 모아엘가 트레뷰(2026-12-30) — 한글도메인 천왕역모아엘가트레뷰.addupapt.kr, 대표번호 1688-0814
+  { slug: "cheonwang-moaelga-treview-2", subdomain: "천왕역모아엘가트레뷰", template: "adaptive-landing" },
 ];
 
 const allSites = [...sites, ...adaptiveLandingPointers];

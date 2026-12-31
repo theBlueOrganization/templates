@@ -33,7 +33,7 @@ const config = {
   metaTitle: '천왕역 모아엘가 트레뷰',
   shortName: '천왕역 모아엘가 트레뷰',
   telNumber: '1688-0814',
-  ogImage: 'https://adaptive-landing-ochre.vercel.app/apt/cheonwang-moaelga-treview-2/og.jpg',
+  ogImage: 'https://adaptive-landing-ochre.vercel.app/apt/cheonwang-moaelga-treview-2/og.jpg?v=1231',
   adminPhones: ['01094026953'],
   sheetId: '',
   sheetTab: '천왕역모아엘가트레뷰2',

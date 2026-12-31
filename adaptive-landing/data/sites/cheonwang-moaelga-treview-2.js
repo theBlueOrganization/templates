@@ -38,6 +38,7 @@ const config = {
   sheetId: '',
   sheetTab: '천왕역모아엘가트레뷰2',
   showUtmInSms: true,
+  kakao: true,
   blockPastVisitDate: true,
 
   company: {
